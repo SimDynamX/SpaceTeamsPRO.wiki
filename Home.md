@@ -31,10 +31,10 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 
 # The Fundamentals
 **Explanation of the building blocks of a SpaceCRAFT Platform simulation.**
-01.  ☑️ &#x2800;2023/1/25 &#x2800;[The Parameter](The-Parameter) ⭐
-01.  ☑️ &#x2800;2023/1/25 &#x2800;[The Entity / Entity Types](The-Entity) ⭐
-01.  🚧 &#x2800;2020/9/10 &#x2800;[The System](The-System)
-01.  ☑️ &#x2800;2021/11/2 &#x2800;[The Sim Config](The-Sim-Config) ⭐
+01.  ☑️ 2023/01/25 &#x2800;[The Parameter](The-Parameter) ⭐
+01.  ☑️ 2023/01/25 &#x2800;[The Entity / Entity Types](The-Entity) ⭐
+01.  🚧 2020/09/10 &#x2800;[The System](The-System)
+01.  ☑️ 2021/11/02 &#x2800;[The Sim Config](The-Sim-Config) ⭐
 01.  🚧 2021/10/18 &#x2800;[The Entity Config](The-Entity-Template) ⭐
 
 # Publications / Theses
