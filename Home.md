@@ -30,7 +30,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01.  ❌ `2023/09/05` [Installation & Setup](Installation-Setup)
 
 # The Fundamentals
-**Explanation of the building blocks of a SpaceCRAFT Platform simulation.**
+**Explanation of the building blocks of a Space Teams Platform simulation.**
 01.  ☑️ `2023/01/25` [The Parameter](The-Parameter) ⭐
 01.  ☑️ `2023/01/25` [The Entity / Entity Types](The-Entity) ⭐
 01.  🚧 `2020/09/10` [The System](The-System)
