@@ -27,7 +27,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 - **Items with** ✅ **next to them have been recently updated (~2 months).**
 
 # Installing Space Teams
-01.  ❌ `2023/09/05` [Installation & Setup](Installation-Setup)
+01.  ❌ `2023/09/05` [Installation & Setup](Installation-Setup) ⭐
 
 # The Fundamentals
 **Explanation of the building blocks of a Space Teams Platform simulation.**
