@@ -8,7 +8,7 @@ The Space Teams Platform, developed at the Texas A&M ASTRO Lab & SimDynamX LLC, 
 
 These pages will help you understand how certain aspects of Space Teams function. 
 
-The date next to the page is the last-edited date in YYYY/MM/DD format.
+The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 
 Note to page editors: the `&#x2800;` symbol is a unicode blank character for more consistent spacing than normal spaces. Change how many of these prefix your last-edited date: start with none for having 4 digits between the month and day numbers, then add one for each missing digit from a max of 4.
 
@@ -17,7 +17,7 @@ Note to page editors: the `&#x2800;` symbol is a unicode blank character for mor
 ## Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
 
-01. &#x2800;&#x2800;2023/9/5 &#x2800;(Initial migration of some docs from private to public wiki)
+01. `2023/09/05` (Initial migration of some docs from private to public wiki)
 ***
 
 - ### **Items with** ⭐ **next to them are "required reading" to work with Space Teams.**
@@ -27,25 +27,25 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 - **Items with** ✅ **next to them have been recently updated (~2 months).**
 
 # Installing Space Teams
-01.  ❌ &#x2800;&#x2800;2023/9/5 &#x2800;[Installation & Setup](Installation-Setup)
+01.  ❌ `2023/09/05` [Installation & Setup](Installation-Setup)
 
 # The Fundamentals
 **Explanation of the building blocks of a SpaceCRAFT Platform simulation.**
-01.  ☑️ 2023/01/25 &#x2800;[The Parameter](The-Parameter) ⭐
-01.  ☑️ 2023/01/25 &#x2800;[The Entity / Entity Types](The-Entity) ⭐
-01.  🚧 2020/09/10 &#x2800;[The System](The-System)
-01.  ☑️ 2021/11/02 &#x2800;[The Sim Config](The-Sim-Config) ⭐
-01.  🚧 2021/10/18 &#x2800;[The Entity Config](The-Entity-Template) ⭐
+01.  ☑️ `2023/01/25` [The Parameter](The-Parameter) ⭐
+01.  ☑️ `2023/01/25` [The Entity / Entity Types](The-Entity) ⭐
+01.  🚧 `2020/09/10` [The System](The-System)
+01.  ☑️ `2021/11/02` [The Sim Config](The-Sim-Config) ⭐
+01.  🚧 `2021/10/18` [The Entity Config](The-Entity-Template) ⭐
 
 # Publications / Theses
 **Various papers about Space Teams presented at technical conferences by ASTRO Lab & SimDynamX employees.**
-01.  ☑️ &#x2800;2020/12/1 &#x2800;[SpaceCRAFT Platform Paper (AIAA SciTech 2021)](Platform-Paper-AIAA-SciTech-2021) ⭐
-01.  ☑️ &#x2800;2020/12/5 &#x2800;[STEM Education Through Virtual Space System Design Competitions (AIAA SciTech 2021)](STEM-Education-Through-Virtual-Space-System-Design-Competitions-AIAA-SciTech-2021)
-01.  ☑️ &#x2800;2020/12/5 &#x2800;[Planet Rendering Paper (IEEE 2020)](Planet-Paper)
-01.  ❌ &#x2800;2022/0/00 &#x2800;[SimBAD IEEE Aerospace Conference Submission](SimBAD-Conf)
-01.  ❌ &#x2800;2022/0/00 &#x2800;[William Young Thesis - SimBAD](SimBAD-Thesis)
-01.  ❌ &#x2800;2021/0/00 &#x2800;[Michael McCarthy Thesis - Prox Ops w/ Obstacle Avoidance](Michael-McCarthy-Thesis)
-01.  ☑️ &#x2800;&#x2800;2022/8/1 &#x2800;[Nikita Beebe Thesis - Astrogation AR Interface](Nikita-Beebe-Thesis)
+01.  ☑️ `2020/12/01` [SpaceCRAFT Platform Paper (AIAA SciTech 2021)](Platform-Paper-AIAA-SciTech-2021) ⭐
+01.  ☑️ `2020/12/05` [STEM Education Through Virtual Space System Design Competitions (AIAA SciTech 2021)](STEM-Education-Through-Virtual-Space-System-Design-Competitions-AIAA-SciTech-2021)
+01.  ☑️ `2020/12/05` [Planet Rendering Paper (IEEE 2020)](Planet-Paper)
+01.  ❌ `2022/00/00` [SimBAD IEEE Aerospace Conference Submission](SimBAD-Conf)
+01.  ❌ `2022/00/00` [William Young Thesis - SimBAD](SimBAD-Thesis)
+01.  ❌ `2021/00/00` [Michael McCarthy Thesis - Prox Ops w/ Obstacle Avoidance](Michael-McCarthy-Thesis)
+01.  ☑️ `2022/08/01` [Nikita Beebe Thesis - Astrogation AR Interface](Nikita-Beebe-Thesis)
 
 # Simulation Development Workflow
 ### 0. **FAQ:** Issues marked [question](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=label%3Aquestion+) and [FAQ](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=+label%3AFAQ+)
