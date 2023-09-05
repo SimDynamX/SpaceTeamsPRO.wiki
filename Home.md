@@ -8,7 +8,7 @@ The Space Teams Platform, developed at the Texas A&M ASTRO Lab & SimDynamX LLC, 
 
 These pages will help you understand how certain aspects of Space Teams function. 
 
-The date next to the page is the last-edited date (Year/Month/Day).
+The date next to the page is the last-edited date in YYYY/MM/DD format.
 
 Note to page editors: the `&#x2800;` symbol is a unicode blank character for more consistent spacing than normal spaces. Change how many of these prefix your last-edited date: start with none for having 4 digits between the month and day numbers, then add one for each missing digit from a max of 4.
 
