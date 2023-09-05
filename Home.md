@@ -10,8 +10,6 @@ These pages will help you understand how certain aspects of Space Teams function
 
 The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 
-Note to page editors: the `&#x2800;` symbol is a unicode blank character for more consistent spacing than normal spaces. Change how many of these prefix your last-edited date: start with none for having 4 digits between the month and day numbers, then add one for each missing digit from a max of 4.
-
 ***
 
 ## Most Recent Additions/Changes
@@ -20,11 +18,11 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01. `2023/09/05` (Initial migration of some docs from private to public wiki)
 ***
 
-- ### **Items with** ⭐ **next to them are "required reading" to work with Space Teams.**
-- **Items with** ❌ **next to them have not yet been written.**
-- **Items with** 🚧 **next to them need additional work.**
-- **Items with** ☑️ **next to them are likely to be in a good state, at least for the time of writing.**
-- **Items with** ✅ **next to them have been recently updated (~2 months).**
+- ### **Pages with** ⭐ **next to them are "required reading" to work with Space Teams.**
+- **Pages with** ❌ **next to them have not yet been written.**
+- **Pages with** 🚧 **next to them need additional work.**
+- **Pages with** ☑️ **next to them are likely to be in a good state, at least for the time of writing.**
+- **Pages with** ✅ **next to them have been recently updated (~2 months).**
 
 # Installing Space Teams
 01.  ❌ `2023/09/05` [Installation & Setup](Installation-Setup) ⭐
