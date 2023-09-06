@@ -17,6 +17,8 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 
 01. `2023/09/05` (Initial migration of some docs from private to public wiki)
 ***
+> [!NOTE]
+> Pages with** ⭐ **next to them are "required reading" to work with Space Teams.
 
 - ### **Pages with** ⭐ **next to them are "required reading" to work with Space Teams.**
 - **Pages with** ❌ **next to them have not yet been written.**
