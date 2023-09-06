@@ -1,4 +1,4 @@
-| [Home](Home#publications--theses) → SpaceCRAFT Platform Paper (AIAA SciTech 2021)|
+| [Publications / Theses](Home#publications--theses) → SpaceCRAFT Platform Paper (AIAA SciTech 2021)|
 |------------------------------------|
 
 # SpaceCRAFT VR: an Event-Driven, Modular Simulation Platform with Fully-Asynchronous Physics
