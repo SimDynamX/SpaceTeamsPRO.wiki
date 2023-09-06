@@ -1,4 +1,4 @@
-| [Home](Home#the-fundamentals) → The Entity Config |
+| [The Fundamentals](Home#the-fundamentals) → The Entity Config |
 |------------------------------------|
 
 ### Up to date for Platform 0.16.0
