@@ -1,4 +1,4 @@
-| [Home](Home#the-fundamentals) → The System |
+| [The Fundamentals](Home#the-fundamentals) → The System |
 |------------------------------------|
 
 Up to date for Platform 0.7.3.
