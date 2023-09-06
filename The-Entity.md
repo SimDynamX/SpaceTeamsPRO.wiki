@@ -1,4 +1,4 @@
-| [Home](Home#the-fundamentals) → The Entity / Entity Types |
+| [The Fundamentals](Home#the-fundamentals) → The Entity / Entity Types |
 |------------------------------------|
 
 ### Up to date for Platform 0.16.0
