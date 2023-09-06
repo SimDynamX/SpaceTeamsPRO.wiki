@@ -32,7 +32,7 @@ An `Entity` ([Entity_Base.h](https://github.com/SimDynamX/SC_Platform/blob/maste
 
 # Entity Types
 
-Entities are spawned in different ways depending on their type. Different nodes (client & server programs) in the Platform handle Entity Types differently. The following describes the significance of each Entity Type as specified in a `Sim Config` or `Entity Template` / `Entity Config`.
+Entities are spawned in different ways depending on their type. Different nodes (client & server programs) in the Platform handle Entity Types differently. The following describes the significance of each Entity Type as specified in a `Sim Config` or `Entity Template` / `Entity Config`. Besides `Assembly`, these only become significant in our Unreal Engine (UE) client program.
 
 ### `Data`
   * Minimal, parameters only.
