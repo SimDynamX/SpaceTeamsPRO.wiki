@@ -58,9 +58,9 @@ Entities are spawned in different ways depending on their type. Different nodes 
   * `#Object_Loaded` required parameters:
     * `Mesh_Path`: a `string` with the filepath relative to the Platform root directory for where to look for this 3D model to load.
 ### `Planet`
-  * SpaceCRAFT Procedural-Mesh-Generation Planet.
+  * Procedural-Mesh-Generation Planet.
   * `#Planet` required parameters:
-    * There are TONS of required parameters; I recommend using a `FromTemplate` type and pointing its `Source_Path` to a Planet Entity Template.
+    * There are TONS of required parameters; I recommend using a `FromTemplate` type and pointing its `Source_Path` to a Planet Entity Config.
     * TODO list out the required parameters
 ### `BP`
   * Uses a Blueprint subclass of `Entity_Impl` (C++ `AEntity_Impl`) (or subclasses thereof) as its physical representation.
