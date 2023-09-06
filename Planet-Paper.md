@@ -1,4 +1,4 @@
-| [Home](Home#publications) → Planet Paper (? 2020)|
+| [Home](Home#publications--theses) → Planet Paper (? 2020)|
 |------------------------------------|
 
 # Accurate Planetary Mesh Generation in Full-Scale Simulation Environments
