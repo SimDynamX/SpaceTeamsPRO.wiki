@@ -9,6 +9,7 @@ Written by Connor Jakubik.
 > - J2000Frame
 > - GraphicsFrame
 > - Dynamics/IsRebaseCenter
+> - deprecated Advanced Parameters
 
 Feature Tracks: 
 - https://github.com/SimDynamX/SC_Platform/issues/379
