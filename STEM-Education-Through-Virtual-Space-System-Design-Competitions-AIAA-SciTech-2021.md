@@ -1,4 +1,4 @@
-| [Home](Home#publications--theses) → STEM Education Through Virtual Space System Design Competitions (AIAA SciTech 2021)|
+| [Publications / Theses](Home#publications--theses) → STEM Education Through Virtual Space System Design Competitions (AIAA SciTech 2021)|
 |------------------------------------|
 
 # STEM Education Through Virtual Space System Design Competitions
