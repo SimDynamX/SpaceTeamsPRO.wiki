@@ -8,7 +8,8 @@ Written by Connor Jakubik
 # Installation & Setup
 
 01. Download the `.zip` file of the latest version of SpaceTeamsPro.
-01. Unzip the downloaded folder into your `Documents` folder.
+01. Extract the contents of the `.zip` file into your `Documents` folder (or another folder you can modify files inside of).
+    01. If your `Documents` folder is hosted on a network, you may instead extract the `.zip` into `C:\Users\Public\` in order to make sure the Space Teams application files exist locally on your computer.
 01. Run the Prerequisites Installer (Double Click on `SpaceCRAFT/FirstTimeSetup.bat`).
 01. Run the `SpaceCRAFT` application (Double Click on `SpaceCRAFT/SpaceCRAFT.exe`).
 01. If you get a Windows Defender SmartScreen "Windows protected your PC" popup, click "More Info", then "Run anyway".
