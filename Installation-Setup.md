@@ -13,3 +13,5 @@ Written by Connor Jakubik
 01. Run the `SpaceCRAFT` application (Double Click on `SpaceCRAFT/SpaceCRAFT.exe`).
 01. If you get a Windows Defender SmartScreen "Windows protected your PC" popup, click "More Info", then "Run anyway".
 01. If you get a "Windows Firewall has blocked some features of this program" alert for letting Space Teams' connection to our servers through your firewall, press "Allow access".
+
+This process will change as we replace the zip download with an installer/updater program.
