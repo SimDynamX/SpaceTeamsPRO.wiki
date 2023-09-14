@@ -1,8 +1,6 @@
 | [Publications / Theses](Home#publications--theses) → Nikita Beebe Thesis - Astrogation AR Interface|
 |------------------------------------|
 
-**_SpaceCRAFT PROPRIETARY INFORMATION, DO NOT DISTRIBUTE (except for the papers that have already been presented)._**
-
 # Advanced Onboard Spacecraft Console Instrument and Interface for Spaceflight Guidance and Navigation
 
 ### Authors 
