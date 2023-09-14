@@ -7,3 +7,5 @@ Written by Connor Jakubik
 
 # Python Developer Setup
 
+> Prerequisites:
+> - https://github.com/SimDynamX/SpaceTeamsPro/wiki/Installation-Setup
