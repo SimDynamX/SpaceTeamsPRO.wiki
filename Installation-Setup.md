@@ -15,6 +15,4 @@ Written by Connor Jakubik
 01. If you get a Windows Defender SmartScreen "Windows protected your PC" popup, click "More Info", then "Run anyway".
 01. If you get a "Windows Firewall has blocked some features of this program" alert for letting Space Teams' connection to our servers through your firewall, press "Allow access".
 
-> TODO include Python API initial setup.
-
 This process will change when we replace the zip download with an installer/updater program.
