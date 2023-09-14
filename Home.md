@@ -39,6 +39,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 
 # Publications / Theses
 **Various papers about Space Teams presented at technical conferences by ASTRO Lab & SimDynamX employees.**
+> Note: Space Teams used to be called SpaceCRAFT.
 01.  ☑️ `2020/12/01` [SpaceCRAFT Platform Paper (AIAA SciTech 2021)](Platform-Paper-AIAA-SciTech-2021) ⭐
 01.  ☑️ `2020/12/05` [STEM Education Through Virtual Space System Design Competitions (AIAA SciTech 2021)](STEM-Education-Through-Virtual-Space-System-Design-Competitions-AIAA-SciTech-2021)
 01.  ☑️ `2020/12/05` [Planet Rendering Paper (IEEE 2020)](Planet-Paper)
