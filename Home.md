@@ -15,7 +15,7 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 ## Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
 
-01. `2023/09/12` [Installation & Setup](Installation-Setup)
+01. `2023/09/14` [Installation & Setup](Installation-Setup)
 01. `2023/09/05` (Initial migration of some docs from private to public wiki)
 
 ***
