@@ -1,4 +1,4 @@
-| [The Fundamentals](Home#simulation-development-workflow) → Python Developer Setup |
+| [Simulation Development Workflow](Home#simulation-development-workflow) → Python Developer Setup |
 |------------------------------------|
 
 ### Up to date for Platform 0.16.0
