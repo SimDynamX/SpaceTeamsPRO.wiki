@@ -32,3 +32,5 @@ Written by Connor Jakubik
 01. **Text editor / IDE of your choice**
     * (For lightweight editing of config files, etc)
     * I recommend Visual Studio Code <https://code.visualstudio.com/>
+
+> WORK IN PROGRESS 
