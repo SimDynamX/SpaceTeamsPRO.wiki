@@ -15,6 +15,7 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 ## Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
 
+01. `2023/09/18` [C++ Developer Setup](Cpp-Developer-Setup)
 01. `2023/09/18` [Python Developer Setup](Python-Developer-Setup)
 01. `2023/09/14` [Installation & Setup](Installation-Setup)
 01. `2023/09/05` (Initial migration of some docs from private to public wiki)
@@ -53,4 +54,4 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 ### 0. **FAQ:** Issues marked [question](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=label%3Aquestion+) and [FAQ](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=+label%3AFAQ+)
 01.  ❌ `2023/00/00` [Making Sim Configs](Making-Sim-Configs) ⭐
 01.  ✅ `2023/09/18` [Python Developer Setup](Python-Developer-Setup) ⭐
-01.  ❌ `2023/00/00` [C++ Developer Setup](Cpp-User-Setup) ⭐
+01.  ✅ `2023/09/18` [C++ Developer Setup](Cpp-Developer-Setup) ⭐
