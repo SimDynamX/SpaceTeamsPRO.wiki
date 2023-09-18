@@ -35,5 +35,14 @@ The header lettering / numbering is not in a logical sequence in this page in pa
     * I recommend Visual Studio Code <https://code.visualstudio.com/>
 
 # After completing setup
+General process for adding or modifying Python behavior in a Space Teams simulation:
+
+01. Editing Python scripts that use the `SC_Compute_Server` module to interface with either [SimConfig](The-Sim-Config) / [EntityConfig](The-Entity-Config) objects or [Entities](The-Entity) in a running simulation.
+01. Modifying a [Sim Config](The-Sim-Config) to:
+    01. Declare a [System](The-System) Instance of `Python` type that uses a particular python script as its `Source` path.
+    01. Assign that System Instance's `Nametag` to the `Systems` on any Entities it should "see"/affect.
+01. Run that simulation through one of a number of methods.
+
+## Further Documentation
 * [How To Start the Platform](How-To-Start-Platform)
 * [Python API Documentation](Python-API-Docs)
