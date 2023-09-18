@@ -34,8 +34,6 @@ The header lettering / numbering is not in a logical sequence in this page in pa
     * (For lightweight editing of config files, etc)
     * I recommend Visual Studio Code <https://code.visualstudio.com/>
 
-# D5) Server Setup (Platform repo directory/Compute_Server)
-
-## d) Server Usage instructions
+# After completing setup
 * [How To Start the Platform](How-To-Start-Platform)
 * [Python API Documentation](Python-API-Docs)
