@@ -16,7 +16,7 @@ The header lettering / numbering is not in a logical sequence in this page in pa
 
 ---
 # Changelog
-- `2023/09/14` Initial copy from internal developer documentation.
+- `2023/09/18` Initial copy from internal developer documentation.
 
 ---
 # First, change these OS settings
