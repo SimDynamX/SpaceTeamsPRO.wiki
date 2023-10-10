@@ -11,7 +11,7 @@ Written by Connor Jakubik.
 
 In order to greatly reduce the vector math code required to do dynamics work that involves lots of rotating and accelerating reference frames, the `SC_Math::ReferenceFrames::Frame` class was made. This class presents an interface to transform a Location, Velocity, Acceleration, Rotation, Angular Velocity, or (unitless) Vector from an original frame to the frame. With this interface, you can do things like get an Entity's acceleration with respect to an entirely separate entity's rotating and accelerating body-fixed frame. This is particularly useful for dynamics modeling and sensor space transformations.
 
-All entities in a Platform simulation have a body-fixed frame and a body-centered frame. All entities hold an `EntityRef` param (`"Dynamics"/"ResidentFrame"`)for their `ResidentFrame`, which points to an Entity to use the body-fixed frame of. An entity's `ResidentFrame` is the frame the state parameters like Location and Velocity are expressed in.
+All entities in a Platform simulation have a body-fixed frame and a body-centered frame. All entities hold an `EntityRef` param (`"Dynamics"/"ResidentFrame"`) for their `ResidentFrame`, which points to an Entity to use the body-fixed frame of. An entity's `ResidentFrame` is the frame the state parameters like Location and Velocity are expressed in.
 
 Transforming frames includes effects from 2nd derivative Transport Theorem. For example, all of this is applied for transforming an acceleration:
 - rotation
