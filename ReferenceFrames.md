@@ -47,69 +47,71 @@ This shows Spicy being configured with the Solar System Barycenter (`SSB`) as th
 ## Entity frame-based getters/setters
 These functions are declared in `Entity_Base.h`:
 ```c++
-	// Get time-extrapolated location of this entity wrt the specified frame, expressed in the specified frame (meters, right handed coordinates).
-	Eigen::Vector3d	getLocation(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetGlobalFrame(),
-		sc_tai_time simtime = SimGlobals::SimClock_GetTimeNow()) const;
-	// Get the quaternion corresponding to the time-extrapolated passive rotation transformation matrix from specified frame to this entity's body frame (quaternion, right handed coordinates).
-	Eigen::Quaterniond getRotation(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetGlobalFrame(),
-		sc_tai_time simtime = SimGlobals::SimClock_GetTimeNow()) const;
-	// Get the time-extrapolated passive rotation transformation matrix from specified frame to this entity's body frame (quaternion, right handed coordinates).
-	SC_Math::ReferenceFrames::DCM getRotationDCM(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetGlobalFrame(),
-		sc_tai_time simtime = SimGlobals::SimClock_GetTimeNow()) const;
-	// Get time-extrapolated location and velocity of this entity wrt the specified frame, expressed in the specified frame (meters, meters/second, right handed coordinates).
-	SC_Math::ReferenceFrames::rv_struct getRV(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetGlobalFrame(),
-		sc_tai_time simtime = SimGlobals::SimClock_GetTimeNow()) const;
-	// Get time-extrapolated velocity of this entity wrt the specified frame, expressed in the specified frame (meters/second, right handed coordinates).
-	Eigen::Vector3d getVelocity(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetGlobalFrame(),
-		sc_tai_time simtime = SimGlobals::SimClock_GetTimeNow()) const;
-	// Get time-extrapolated angular velocity of this entity wrt the specified frame, expressed in the specified frame (rad/second, right handed coordinates).
+	// Get time-extrapolated location of this entity (meters, right handed coordinates).
+	SC_Math::ReferenceFrames::FramedLoc getLocation(sc_tai_time simtime = SimGlobals::GetTimeInContext()) const;
+	// Get the orientation of this entity's body frame (right handed coordinates).
+	SC_Math::ReferenceFrames::FramedRot getRotation(sc_tai_time simtime = SimGlobals::GetTimeInContext()) const;
+	// Get time-extrapolated location and velocity of this entity (meters, meters/second, right handed coordinates).
+	SC_Math::ReferenceFrames::FramedLocVel getRV(sc_tai_time simtime = SimGlobals::GetTimeInContext()) const;
+	// Get time-extrapolated velocity of this entity (meters/second, right handed coordinates).
+	SC_Math::ReferenceFrames::FramedLocVel getVelocity(sc_tai_time simtime = SimGlobals::GetTimeInContext()) const;
+	// Get time-extrapolated angular velocity of this entity (rad/second, right handed coordinates).
 	// The vector direction is the axis of rotation, and the magnitude of the vector is the
 	// speed of the right-handed rotation around that axis.
-	Eigen::Vector3d	getAngVelocity(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetGlobalFrame(),
-		sc_tai_time simtime = SimGlobals::SimClock_GetTimeNow()) const;
+	SC_Math::ReferenceFrames::FramedAngVel getAngVelocity(sc_tai_time simtime = SimGlobals::GetTimeInContext()) const;
 
-	// Get time-extrapolated location, velocity, and acceleration of this entity wrt the specified frame, expressed in the specified frame (meters, meters/second, meters/second^2, right handed coordinates).
-	SC_Math::ReferenceFrames::rva_struct getRVA(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetGlobalFrame(),
-		sc_tai_time simtime = SimGlobals::SimClock_GetTimeNow()) const;
+	// Get time-extrapolated location, velocity, and acceleration of this entity (meters, meters/second, meters/second^2, right handed coordinates).
+	SC_Math::ReferenceFrames::FramedLocVelAcc getRVA(sc_tai_time simtime = SimGlobals::GetTimeInContext()) const;
 
-	// Get time-extrapolated acceleration of this entity wrt the specified frame, expressed in the specified frame (meters/second^2, right handed coordinates).
-	Eigen::Vector3d	getAcceleration(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetGlobalFrame(),
-		sc_tai_time simtime = SimGlobals::SimClock_GetTimeNow()) const;
-	// Get time-extrapolated angular acceleration of this entity wrt the specified frame, expressed in the specified frame (rad/second^2, right handed coordinates).
-	Eigen::Vector3d	getAngAcceleration(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetGlobalFrame(),
-		sc_tai_time simtime = SimGlobals::SimClock_GetTimeNow()) const;
+	// Get time-extrapolated acceleration of this entity (meters/second^2, right handed coordinates).
+	SC_Math::ReferenceFrames::FramedLocVelAcc getAcceleration(sc_tai_time simtime = SimGlobals::GetTimeInContext()) const;
+	// Get time-extrapolated angular acceleration of this entity (rad/second^2, right handed coordinates).
+	SC_Math::ReferenceFrames::FramedAngAcc getAngAcceleration(sc_tai_time simtime = SimGlobals::GetTimeInContext()) const;
 
 // .....
 
-	// Set Entity_Base Location (meters, right handed coordinates).
-	void setLocation(Eigen::Vector3d loc, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame(), bool transmit = true);
-	// Set Entity_Base Rotation (passive quaternion, right handed coordinates).
-	void setRotation(Eigen::Quaterniond rot, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame(), bool transmit = true);
-	// Set Entity_Base Rotation (passive DCM, right handed coordinates).
-	void setRotation(SC_Math::ReferenceFrames::DCM rot, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame(), bool transmit = true);
-	// Set Entity_Base Rotation (3-1-3 Euler angles (phi,theta,psi), radians, right handed coordinates).
-	void setRotation_Euler313(Eigen::Vector3d rot, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame(), bool transmit = true);
-	// Set Entity_Base Rotation (3-1-3 Euler angles (phi,theta,psi), radians, right handed coordinates).
-	void setRotation_DCM(Eigen::Matrix3d rot, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame(), bool transmit = true);
-	// Set Entity_Base Velocity (meters/second, right handed coordinates).
-	void setVelocity(Eigen::Vector3d vel, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame(), bool transmit = true);
-	// Set Entity_Base Angular Velocity (rad/second inertial frame rates, right handed coordinates).
+        // Set Entity Location (meters, right handed coordinates).
+	void setLocation(Eigen::Vector3d loc, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	// Set Entity Rotation (passive quaternion, right handed coordinates).
+	void setRotation(Eigen::Quaterniond rot, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	// Set Entity Rotation (passive DCM, right handed coordinates).
+	void setRotation(SC_Math::ReferenceFrames::DCM rot, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	// Set Entity Rotation (3-1-3 Euler angles (phi,theta,psi), radians, right handed coordinates).
+	void setRotation_Euler313(Eigen::Vector3d rot, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	// Set Entity Rotation (3-1-3 Euler angles (phi,theta,psi), radians, right handed coordinates).
+	void setRotation_DCM(Eigen::Matrix3d rot, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	// Set Entity Velocity (meters/second, right handed coordinates).
+	void setVelocity(Eigen::Vector3d vel, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	// Set Entity Angular Velocity (rad/second inertial frame rates, right handed coordinates).
 	// The vector direction is the axis of rotation, and the magnitude of the vector is the
 	// speed of the right-handed rotation around that axis.
 	// (TODO may change specification)
-	void setAngVelocity(Eigen::Vector3d angvel, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame(), bool transmit = true);
-	// Set Entity_Base Acceleration (meters/second^2, right handed coordinates).
-	void setAcceleration(Eigen::Vector3d acc, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame(), bool transmit = true);
-	//todo setAngularAcceleratioN?
+	void setAngVelocity(Eigen::Vector3d angvel, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	// Set Entity Acceleration (meters/second^2, right handed coordinates).
+	void setAcceleration(Eigen::Vector3d acc, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	//TODO setAngAcceleration?
+
+
+	// Offset Entity Location (meters, right handed coordinates).
+	void addLocationOffset(Eigen::Vector3d delta_loc, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	// Set Entity Velocity (meters/second, right handed coordinates).
+	void addVelocityOffset(Eigen::Vector3d delta_vel, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+
 
 ```
 
-These are the main way one should be interfacing with Entity dynamics. Using these functions, you can get and set state parameters with an arbitrary frame. You can typically ignore the `simtime` parameter, except in code for things like propagators (example: RigidBodyPropagator).
+These are the main way one should be interfacing with Entity dynamics. Using these functions, you can get and set state parameters with an arbitrary frame. You can typically ignore the `simtime` parameter; see [Timekeeping wiki page](Timekeeping) for more info on how there might be special cases where you use a different `time context` for computations.
+
+The return value of the `get_` functions are of type `FramedLoc`, `FramedLocVel`, `FramedLocVelAcc`, `FramedRot`, `FramedAngVel`, or `FramedAngAcc`. These classes contain a meaningful "state value" for the body by storing a vector value and a "with-respect-to" frame. To _express_ a state value as a 3-vector (or DCM), you need to use the `.WRT(some_frame)` to specify a which frame to transform the state value to. This transformation within `WRT()` is where the actual frame transformations happen, which take into account transport theorem (which is why for Acceleration we require a known Location and Velocity as well). The output of `.WRT()` is a `FramedVector`, which holds a vector quantity and a frame which has no remaining physical significance other than the orientation of its coordinate basis. To get a vector quantity out of a `FramedVector`, use the `ExprIn(some_frame)` function. This function only rotates the vector quantity to use a different coordinate basis (the directions of the x,y,z unit vectors).
+
+> TODO: describe differences between `.WRT()`, `.loc_WRT()`/`.vel_WRT()`/`.acc_WRT()`, and how angular forms of this don't need Transport Theorem.
+
+The result of this design is a very natural way to interact with dynamics transformation code. To get the state vector of an entity, `FramedLocVelAcc entity_rva = entity->getRVA()` or `entity->getAcceleration()`. To transform that state vector to be with respect to another frame, and express it in a third frame, `Eigen::Vector3d acceleration = entity_rva.acc_WRT(frame_1).ExprIn(frame_2)`.
 
 Usage example: moving an Entity 10 meters in the +x direction in Moon-fixed frame.
 ```c++
 auto moon_fixed = GetBodyFixedFrame(moon_en);
-auto loc_wrt_moon = en->getLocation(moon_fixed);
+auto loc_wrt_moon = en->getLocation().WRT(moon_fixed).ExprIn(moon_fixed);
 loc_wrt_moon += Vector3d{10,0,0};
 en->setLocation(loc_wrt_moon, moon_fixed);
 ```
@@ -117,27 +119,27 @@ This particular example can also be achieved with the `addLocationOffset()` func
 
 ## Physics Functions
 ```c++
-	// Get Entity_Base Mass (kilograms).
+	// Get Entity Mass (kilograms).
 	double getMass() const;
-	// Get Entity_Base Inertia Tensor (Newtons, right handed coordinates).
-	Eigen::Matrix3d	getInertiaTensor(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetGlobalFrame(),
-		sc_tai_time simtime = SimGlobals::SimClock_GetTimeNow()) const;
-	// Get Entity_Base Force (Newtons, right handed coordinates).
+	// Get Entity Inertia Tensor (Newtons, right handed coordinates).
+	Eigen::Matrix3d getInertiaTensor(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetGlobalFrame(),
+		sc_tai_time simtime = SimGlobals::GetTimeInContext()) const;
+	// Get Entity Force (Newtons, right handed coordinates).
 	// Interim solution for modular propagators before we have PhysicalEffects.
-	Eigen::Vector3d	getForce(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetGlobalFrame(),
-		sc_tai_time simtime = SimGlobals::SimClock_GetTimeNow()) const;
-	// Get Entity_Base Torque (Newton-meters, right handed coordinates).
+	Eigen::Vector3d getForce(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetGlobalFrame(),
+		sc_tai_time simtime = SimGlobals::GetTimeInContext()) const;
+	// Get Entity Torque (Newton-meters, right handed coordinates).
 	// Interim solution for modular propagators before we have PhysicalEffects.
-	Eigen::Vector3d	getTorque(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetGlobalFrame(),
-		sc_tai_time simtime = SimGlobals::SimClock_GetTimeNow()) const;
+	Eigen::Vector3d getTorque(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetGlobalFrame(),
+		sc_tai_time simtime = SimGlobals::GetTimeInContext()) const;
 //.....
-	// Set Entity_Base Force (Newtons, right handed coordinates).
+	
+        // Set Entity Force (Newtons, right handed coordinates).
 	// Interim solution for modular propagators before we have PhysicalEffects.
-	void setForce(Eigen::Vector3d force, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame(), bool transmit = true);
-	// Set Entity_Base Torque (Newton-meters, right handed coordinates).
+	void setForce(Eigen::Vector3d force, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	// Set Entity Torque (Newton-meters, right handed coordinates).
 	// Interim solution for modular propagators before we have PhysicalEffects.
-	void setTorque(Eigen::Vector3d torque, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame(), bool transmit = true);
-	//TODO more setters
+	void setTorque(Eigen::Vector3d torque, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
 ```
 There are a few more standardized Dynamics parameters besides the state variables. These define a common interface for piping force and torque values (and mass properties) into the `RigidBodyPropagator` System and other compatible things. `RigidBodyPropagator` relies on the Force and Torque values being set externally by, for example, a thruster firing System. In the `RigidBodyPropagator` loop it uses one of a few propagators (Free Body, Two-Body Gravity, etc) to propagate a body with the Force and Torque values taken as "control" input (in Dynamics terms).
 
