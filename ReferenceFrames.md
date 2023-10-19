@@ -1,8 +1,6 @@
 | [Home](Home#physics-and-propagation) → Reference Frames |
 |------------------------------------|
 
-**_SpaceCRAFT PROPRIETARY INFORMATION, DO NOT DISTRIBUTE._**
-
 ### Up to date for Platform 0.16.0.
 
 Written by Connor Jakubik.
