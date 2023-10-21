@@ -16,15 +16,15 @@ The Space Teams Platform has special requirements for timekeeping. During a mult
 01. Provide threadsafe async access to read the time and write timescale and time-jump clock modifications.
 01. Synchronize clock modifications across a network to for a multiuser sim.
 
-To fulfill these requirements, we implemented an eventual-consistency system which accumulates clock modifications over real-world time from all clients in the network, then recomputes the sim time from those modifications every time the clock is read. This means, with the assumption that all clients have a synchronized real-world time, they will have a synchronized sim-time (after clock modification messages have been received through the network). 
+To fulfill these requirements, we implemented an eventual-consistency system which accumulates clock modifications over real-world "wall" time from all clients in the network, then recomputes the sim time from those modifications every time the clock is read. This means, with the assumption that all clients have a synchronized real-world "wall" time, they will have a synchronized sim-time (after clock modification messages have been received through the network). 
 
 > Synchronization of real-world clocks is not guaranteed, so we have work-in-progress functionality to do our own synchronization through the Platform netcode.
 
 ## Time standards and variable types
 
-We have chosen the TAI (Earth atomic time) time standard for use in our timekeeping, as this differs from UTC in never having leapseconds. There is a minuscule difference between TAI and TDB which is significant for extremely precise planet ephemeris data, so we handle that in our implementation of NAIF SPICE to ensure we are providing millisecond accuracy or better for celestial body positions. 
+We have chosen the [International Atomic Time](https://en.wikipedia.org/wiki/International_Atomic_Time) time standard for use in our timekeeping, as this differs from UTC in never having leapseconds. There is a minuscule difference between TAI and TDB which is significant for extremely precise planet ephemeris data, so we handle that in our implementation of NAIF SPICE to ensure we are providing millisecond accuracy or better for celestial body positions. 
 
-We are using microseconds (1E-6 second) as our unit for timekeeping for time-points and durations. We use microseconds in particular because, with the C++ standard library `chrono`'s default setup, they use `long long` (`int64`) to encode durations and time_points. This results in being able to map up to +- 292,279 years, which should be sufficient for our purposes. Nanoseconds constrain us to +- 292 years, which is much more likely to be exceeded in long-term simulations.
+We are using microseconds (1E-6 second) as our unit for timekeeping for time-points and durations. We use microseconds in particular because, with the C++ standard library `chrono`'s default setup, they use `long long` (`int64`) to encode `duration`s and `time_point`s. This results in being able to map up to +- 292,279 years, which should be sufficient for our purposes. Nanoseconds constrain us to +- 292 years, which is much more likely to be exceeded in long-term simulations.
 
 > There is a marginal increase in precision in dynamics calculations from using nanoseconds for timekeeping instead of microseconds. We have all the infrastructure in place to perform this change with a single line of code, but we can't easily provide both timestamp modes in a single application. In the future, we may provide a nanosecond version of the Platform, which would be incompatible with the microsecond version.
 
