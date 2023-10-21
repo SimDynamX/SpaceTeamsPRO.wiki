@@ -170,13 +170,24 @@ sc.SimGlobals_SimClock_UnFreeze()
 sc.SimGlobals_SimClock_SetTimescale(timescale : float)
 sc.SimGlobals_SimClock_GetTimescale() -> float
 sc.SimGlobals_SimClock_GetTimeNow() -> sc.timestamp
-# In Platform versions 0.16.0 and lower, ResetTo uses a conversion from a normal Python datetime object for the setClockTo argument.
+# In Platform versions 0.16.0 and lower, ResetTo uses a conversion from 
+# a normal Python datetime object for the setClockTo argument, which
+# includes leapseconds and may include time zone changes! See below for more details.
 # In later Platform versions, the setClockTo argument is a sc.timestamp
 sc.SimGlobals_SimClock_ResetTo(setClockTo)
 
 # sc.timestamp class
-from_datetime(datetime) -> sc.timestamp
-as_tai_string() -> string
-as_utc_string() -> string
+sc.timestamp.from_datetime(datetime) -> sc.timestamp
+sc.timestamp.as_tai_string() -> string
+sc.timestamp.as_utc_string() -> string
 # You might also get a sc.timestamp from a parameter with "timestamp" type.
+```
+
+C++ Implementation of Python `SimGlobals_SimClock_ResetTo` in Platform Versions <= 0.16.0
+```C++
+// (In the pybind11 definition of the SC_Compute_Server module)
+compute.def("SimGlobals_SimClock_ResetTo", [](date::sys_time<std::chrono::microseconds> setClockTo) {
+	sc_tai_time setClockTo_tai = sc_tai::from_sys(std::chrono::time_point_cast<sc_duration>(setClockTo));
+	SimGlobals::SimClock_ResetTo(setClockTo_tai, sc_tai::now(), true);
+    };
 ```
