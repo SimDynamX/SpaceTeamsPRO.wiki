@@ -22,7 +22,7 @@ To fulfill these requirements, we implemented an eventual-consistency system whi
 
 ## Time standards and variable types
 
-We have chosen the [International Atomic Time](https://en.wikipedia.org/wiki/International_Atomic_Time) time standard for use in our timekeeping, as this differs from UTC in never having leapseconds. There is a minuscule difference between TAI and TDB which is significant for extremely precise planet ephemeris data, so we handle that in our implementation of NAIF SPICE to ensure we are providing millisecond accuracy or better for celestial body positions. 
+We have chosen the [International Atomic Time (TAI)](https://en.wikipedia.org/wiki/International_Atomic_Time) time standard for use in our timekeeping, as this differs from UTC in never having leapseconds. There is a minuscule difference between TAI and [Barycentric Dynamical Time (TDB)](https://en.wikipedia.org/wiki/Barycentric_Dynamical_Time) which is significant for extremely precise planet ephemeris data, so we handle that in our implementation of NAIF SPICE to ensure we are providing millisecond accuracy or better for celestial body positions. 
 
 We are using microseconds (1E-6 second) as our unit for timekeeping for time-points and durations. We use microseconds in particular because, with the C++ standard library `chrono`'s default setup, they use `long long` (`int64`) to encode `duration`s and `time_point`s. This results in being able to map up to +- 292,279 years, which should be sufficient for our purposes. Nanoseconds constrain us to +- 292 years, which is much more likely to be exceeded in long-term simulations.
 
