@@ -125,7 +125,7 @@ This particular example can also be achieved with the `addLocationOffset()` func
 ```c++
 	// Get Entity Mass (kilograms).
 	double getMass() const;
-	// Get Entity Inertia Tensor (Newtons, right handed coordinates).
+	// Get Entity Inertia Tensor (kilogram * meters^2, 3x3 symmetric matrix, right handed coordinates).
 	Eigen::Matrix3d getInertiaTensor(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetGlobalFrame(),
 		sc_tai_time simtime = SimGlobals::GetTimeInContext()) const;
 	// Get Entity Force (Newtons, right handed coordinates).
