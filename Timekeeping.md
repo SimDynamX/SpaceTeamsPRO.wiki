@@ -5,7 +5,7 @@
 
 Written by Connor Jakubik.
 
-SimDynamX internal Feature Track: https://github.com/SimDynamX/SC_Platform/issues/381
+[SimDynamX internal Feature Track](https://github.com/SimDynamX/SC_Platform/issues/381)
 
 # Timekeeping SimClock Design
 
