@@ -22,3 +22,8 @@ Written by Connor Jakubik
 01. To start the VR sim, open `SpaceCRAFT/e360_LunarLander.bat`
     01. (I might have not yet renamed this from `e360_sim.bat`)
 
+# e360-specific scripts and files
+- `Compute_Server/packages/Motion_e360/e360_Rotation.py`
+    - Takes relative state of lander and applies it to the NOVA motion base over a socket connection
+- `Compute_Server/packages/Motion_e360/sims/LL_Sim_e360.json`
+    - Sim Config containing sim initial conditions and definitions for System Instances, including the `e360` Python System which uses the above path `Motion_e360/e360_Rotation.py` as its `Source`
