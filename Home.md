@@ -20,7 +20,6 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01. `2023/10/19` [ReferenceFrames](ReferenceFrames)
 01. `2023/09/18` [C++ Developer Setup](Cpp-Developer-Setup)
 01. `2023/09/18` [Python Developer Setup](Python-Developer-Setup)
-01. `2023/09/05` (Initial migration of some docs from private to public wiki)
 
 ***
 - ### **Pages with** ⭐ **next to them are "required reading" to work with Space Teams.**
