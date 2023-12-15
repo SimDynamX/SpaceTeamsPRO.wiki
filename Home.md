@@ -54,10 +54,10 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 # Simulation Development Workflow
 ### 0. **FAQ:** Issues marked [question](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=label%3Aquestion+) and [FAQ](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=+label%3AFAQ+)
 01.  ❌ `2023/00/00` [Making Sim Configs](Making-Sim-Configs) ⭐
-01.  ✅ `2023/09/18` [Python Developer Setup](Python-Developer-Setup) ⭐
-01.  ✅ `2023/09/18` [C++ Developer Setup](Cpp-Developer-Setup) ⭐
+01.  ☑️ `2023/09/18` [Python Developer Setup](Python-Developer-Setup) ⭐
+01.  ☑️ `2023/09/18` [C++ Developer Setup](Cpp-Developer-Setup) ⭐
 
 # Physics and Propagation
 **Explanations of the methods and implementations of our physics and propagation systems.**
-01.  ✅ `2023/10/20` [Timekeeping](Timekeeping) ⭐
-01.  ✅ `2023/10/19` [ReferenceFrames](ReferenceFrames) ⭐
+01.  ☑️ `2023/10/20` [Timekeeping](Timekeeping) ⭐
+01.  ☑️ `2023/10/19` [ReferenceFrames](ReferenceFrames) ⭐
