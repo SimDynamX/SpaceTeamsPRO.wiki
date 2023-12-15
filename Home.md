@@ -15,11 +15,11 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 ## Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
 
+01. `2023/12/15` [Installation & Setup](Installation-Setup)
 01. `2023/10/20` [Timekeeping](Timekeeping)
 01. `2023/10/19` [ReferenceFrames](ReferenceFrames)
 01. `2023/09/18` [C++ Developer Setup](Cpp-Developer-Setup)
 01. `2023/09/18` [Python Developer Setup](Python-Developer-Setup)
-01. `2023/09/14` [Installation & Setup](Installation-Setup)
 01. `2023/09/05` (Initial migration of some docs from private to public wiki)
 
 ***
@@ -30,7 +30,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 - **Pages with** ✅ **next to them have been recently updated (~2 months).**
 
 # Installing Space Teams
-01.  ✅ `2023/09/12` [Installation & Setup](Installation-Setup) ⭐
+01.  ✅ `2023/12/15` [Installation & Setup](Installation-Setup) ⭐
 
 # The Fundamentals
 **Explanation of the building blocks of a Space Teams Platform simulation.**
