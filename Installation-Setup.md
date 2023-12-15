@@ -1,4 +1,4 @@
-| [The Fundamentals](Home#installing-space-teams) → Installation & Setup |
+| [Installing Space Teams](Home#installing-space-teams) → Installation & Setup |
 |------------------------------------|
 
 ### Up to date for Platform 0.17.0
