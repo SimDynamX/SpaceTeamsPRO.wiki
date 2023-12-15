@@ -16,7 +16,7 @@ Written by Connor Jakubik
 01. (Pending setup changes) ~~Check OpenXR Motion Compensation~~
 01. Open the `SpaceTeamsPro_x.x.x_e360` folder on the Desktop
 01. Every 24 hours, the user needs to reauthenticate:
-  01. Open `SpaceCRAFT/SpaceCRAFT.exe`
-  01. Sign in with your https://console.spacecraft-vr.com/ account.
-  01. Exit once you see the main menu.
+    01. Open `SpaceCRAFT/SpaceCRAFT.exe`
+    01. Sign in with your https://console.spacecraft-vr.com/ account.
+    01. Exit once you see the main menu.
 01. To start the VR sim, open `SpaceCRAFT/e360_LunarLander.bat`
