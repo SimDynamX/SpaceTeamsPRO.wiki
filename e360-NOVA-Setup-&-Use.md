@@ -20,3 +20,5 @@ Written by Connor Jakubik
     01. Sign in with your https://console.spacecraft-vr.com/ account.
     01. Exit once you see the main menu.
 01. To start the VR sim, open `SpaceCRAFT/e360_LunarLander.bat`
+    01. (I might have not yet renamed this from `e360_sim.bat`)
+
