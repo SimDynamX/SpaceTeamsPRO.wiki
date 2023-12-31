@@ -16,7 +16,14 @@ Written by Connor Jakubik
     - Double Click on `Compute_Server\tools\win_setup_sc_python.bat` or similar for your OS (requires internet access)
 01. Run the `SpaceCRAFT` application
     - Double Click on `SpaceCRAFT/SpaceCRAFT.exe`.
-01. If you get a Windows Defender SmartScreen "Windows protected your PC" popup, click "More Info", then "Run anyway".
+01. If you get a Windows Defender SmartScreen "Windows protected your PC" popup, click `More Info`, then `Run anyway`.
 01. If you get a "Windows Firewall has blocked some features of this program" alert for letting Space Teams' connection to our servers through your firewall, press "Allow access".
+01. You should now be presented with a login screen; follow instructions on screen.
 
 This process will change when we replace the zip download with an installer/updater program.
+
+## Next Steps
+- Do the [Starting your First Sim](Starting-your-First-Sim) tutorial.
+- If you want to start programming to create and modify simulation behaviors, go through the docs in the [Simulation Development Workflow section](Home#simulation-development-workflow).
+    - Space Teams works "out of the box" (precompiled binaries, etc) without this extra setup, but it's necessary before modifying code.
+- Go back to the [wiki homepage](Home#installing-space-teams) to learn more about Space Teams.
