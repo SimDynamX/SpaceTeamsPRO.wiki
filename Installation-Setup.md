@@ -5,7 +5,7 @@
 
 Written by Connor Jakubik
 
-# Installation & Setup
+---
 
 01. Download the `.zip` file of the latest version of SpaceTeamsPro.
 01. Extract the contents of the `.zip` file inside your `Downloads` folder (or another folder where you can modify files).
