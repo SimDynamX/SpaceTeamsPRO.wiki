@@ -30,6 +30,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 
 # Installing Space Teams
 01.  ✅ `2023/12/15` [Installation & Setup](Installation-Setup) ⭐
+01.  ❌ `2023/00/00` [How to Start a Sim](How-To-Start-a-Sim) ⭐
 
 # The Fundamentals
 **Explanation of the building blocks of a Space Teams Platform simulation.**
