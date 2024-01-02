@@ -15,6 +15,8 @@ Written by Connor Jakubik
 
 After some loading time, you should see the Earth from above. The entire solar system is explorable in this demo.
 
+> NOTE: This sim by default has raytracing off. You can experience it with full fidelity raytraced shadows by going `Sim`->`Singleuser`->Search `SolarSystemExplorer`->Click `SC_Demos/SolarSystemExplorer.json`.
+
 ## Controls & Tips (`UIP2D_Spectator` pawn)
 - Press `Tab` to cycle between view modes
 - Click the `Help` button on the top bar to display controls for the spectator pawn (the entity you are inhabiting).
