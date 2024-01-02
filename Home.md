@@ -15,6 +15,7 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 ## Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
 
+01. `2024/01/02` [Starting your First Sim](Starting-your-First-Sim)
 01. `2023/12/31` [Installation & Setup](Installation-Setup)
 01. `2023/10/20` [Timekeeping](Timekeeping)
 01. `2023/10/19` [ReferenceFrames](ReferenceFrames)
@@ -30,7 +31,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 
 # Installing Space Teams
 01.  ✅ `2023/12/31` [Installation & Setup](Installation-Setup) ⭐
-01.  ❌ `2023/00/00` [Starting your First Sim](Starting-your-First-Sim) ⭐
+01.  ✅ `2024/01/02` [Starting your First Sim](Starting-your-First-Sim) ⭐
 
 # The Fundamentals
 **Explanation of the building blocks of a Space Teams Platform simulation.**
