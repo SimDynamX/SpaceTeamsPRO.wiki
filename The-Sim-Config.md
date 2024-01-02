@@ -7,12 +7,14 @@ Written by Connor Jakubik.
 
 # The Sim Config
 
-> TODO for page version update to 0.16.0:
+> TODO for page version update to 0.17.1:
 > - IncludeSims
 > - J2000Frame
 > - GraphicsFrame
 > - Dynamics/IsRebaseCenter
 > - deprecated Advanced Parameters
+> - StartDateTAI
+> - EndDateTAI
 
 Feature Tracks: 
 - https://github.com/SimDynamX/SC_Platform/issues/379
