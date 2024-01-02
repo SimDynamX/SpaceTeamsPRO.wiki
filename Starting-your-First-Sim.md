@@ -13,7 +13,7 @@ Written by Connor Jakubik
 01. Click on `Solar System Explorer`
 01. Click `Start Demo` in the bottom right
 
-After some loading time, you should see the Earth from above, exactly how it should look if you were in space right now. The entire solar system is explorable in this demo.
+After some loading time, you should see the Earth from above, exactly how it should look if you were in space right now (besides the cloud coverage). The entire solar system is explorable in this demo.
 
 > NOTE: This sim by default has raytracing off. You can experience it with full fidelity raytraced shadows by going `Sim`->`Singleuser`->Search `SolarSystemExplorer`->Click `SC_Demos/SolarSystemExplorer.json`.
 
