@@ -15,7 +15,7 @@ Written by Connor Jakubik
 
 After some loading time, you should see the Earth from above. The entire solar system is explorable in this demo.
 
-## Controls & Tips
+## Controls & Tips (`UIP2D_Spectator` pawn)
 - Press `Tab` to cycle between view modes
 - Click the `Help` button on the top bar to display controls for the spectator pawn (the entity you are inhabiting).
 - Many of the UI elements have tooltips that explain more when hovered.
