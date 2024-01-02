@@ -40,6 +40,7 @@ After some loading time, you should see the Earth from above, exactly how it sho
   - Mt Everest
   - Hawaii
 - Look at the Earth city lights at nighttime
+- Watch the sun set over the mountains
 - Look away from bright objects and see the stars and milky way (low EV and 40-degree FOV help)
 - Find the moon in the sky, go to it
 - Look at one of our Moon sites with high fidelity data:
