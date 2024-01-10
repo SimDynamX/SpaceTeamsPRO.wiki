@@ -15,7 +15,7 @@ Written by Connor Jakubik
 
 After some loading time, you should see the Earth from above, exactly how it should look if you were in space right now (besides the cloud coverage). The entire solar system is explorable in this demo.
 
-> NOTE: This sim by default has raytracing off. You can experience it with full fidelity raytraced shadows by going `Sim`->`Singleuser`->Search `SolarSystemExplorer`->Click `SC_Demos/SolarSystemExplorer.json`.
+> NOTE: This sim by default has raytracing off. You can experience it with full fidelity raytraced shadows by going `Sim`->`Singleuser`->Search `SolarSystemExplorer`->Click `SC_Demos/SolarSystemExplorer.json`, then check `Raytracing`, then `Confirm`.
 
 ## Controls & Tips (`UIP2D_Spectator` pawn)
 - Press `Tab` to cycle between view modes
