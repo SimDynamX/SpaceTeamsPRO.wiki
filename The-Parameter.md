@@ -5,6 +5,8 @@
 
 Written by Connor Jakubik.
 
+---
+
 # Param Basics
 
 ## What is a Param?
