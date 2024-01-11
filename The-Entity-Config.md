@@ -10,6 +10,8 @@ Written by Connor Jakubik.
 - [The Parameter](The-Parameter)
 - [The Sim Config](The-Sim-Config)
 
+---
+
 # The Entity Config
 
 Feature Track: https://github.tamu.edu/SpaceCRAFT/Platform/issues/679
