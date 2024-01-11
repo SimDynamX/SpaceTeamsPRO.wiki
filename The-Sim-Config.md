@@ -5,6 +5,8 @@
 
 Written by Connor Jakubik.
 
+---
+
 # The Sim Config
 
 > TODO for page version update to 0.17.1:
