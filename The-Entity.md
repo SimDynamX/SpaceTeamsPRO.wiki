@@ -11,7 +11,7 @@ Written by Connor Jakubik.
 
 An `Entity` ([Entity_Base.h](https://github.com/SimDynamX/SC_Platform/blob/master/Compute_Server/server/Entity_Base.h)) is an object in the simulation. An Entity contains Parameters, which define everything there is to know about that Entity. Entities are either defined in the Sim Config or added during the simulation by an `AddEntity` function call.
 
-`Entity` is a subclass of `GenParamMap` (explained in `The Parameter` wiki doc). The parameters held in an Entity's ParamMap define the entire sim representation of that Entity.
+`Entity` is a subclass of `GenParamMap` (explained in [The Parameter wiki doc](The-Parameter)). The parameters held in an Entity's ParamMap define the entire sim representation of that Entity.
 
 ## Entity Member Variables
 
