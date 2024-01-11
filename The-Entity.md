@@ -5,6 +5,8 @@
 
 Written by Connor Jakubik.
 
+---
+
 # The Entity
 
 ## What is an Entity?
