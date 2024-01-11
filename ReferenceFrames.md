@@ -5,6 +5,8 @@
 
 Written by Connor Jakubik.
 
+---
+
 # ReferenceFrames Frame Transformation Engine
 
 In order to greatly reduce the vector math code required to do dynamics work that involves lots of rotating and accelerating reference frames, the `SC_Math::ReferenceFrames::Frame` class was made. This class presents an interface to transform a Location, Velocity, Acceleration, Rotation, Angular Velocity, or (unitless) Vector from an original frame to the frame represented by the Frame object. With this interface, you can do things like get an Entity's acceleration with respect to an entirely separate entity's rotating and accelerating body-fixed frame. This is particularly useful for dynamics modeling and sensor space transformations.
@@ -193,7 +195,7 @@ virtual Eigen::Vector3d get_rel_ang_acceleration() = 0;
 
 # Making your own Frame class
 
-For most applications, you'll probably be able to define your custom Frame class as a subclass of `DynamicFrame`. There are a few examples of this in `Entity_Base.h`. Read the DynamicFrame `get_rel_` comments carefully and fill out these functions. To do this properly often requires engineering masters-level dynamics knowledge or more. You will need to make many (5+) passing [unit tests](Testing-Framework) of transforming locations, velocities, rotations, etc before you should start to trust the new frame you made for engineering work.
+For most applications, you'll probably be able to define your custom Frame class as a subclass of `DynamicFrame`. There are a few examples of this in `Entity_Base.h`. Read the DynamicFrame `get_rel_` comments carefully and fill out these functions. To do this properly often requires engineering masters-level dynamics knowledge or more. You will need to make many (5+) passing unit tests of transforming locations, velocities, rotations, etc before you should start to trust the new frame you made for engineering work.
 
 # Issues of continuing concern
 
