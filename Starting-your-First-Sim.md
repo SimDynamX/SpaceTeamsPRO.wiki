@@ -7,6 +7,8 @@ Written by Connor Jakubik
 
 ---
 
+This guide will take you through the process to start the Solar System Explorer demo, which is a good first sim to try out in Space Teams.
+
 01. Open `SpaceCRAFT/SpaceCRAFT.exe`
 01. Log in to your account
 01. Click `Demos` on the top right
@@ -55,3 +57,4 @@ Post screenshots in the [Discussions section](https://github.com/SimDynamX/Space
   - Jezero Crater (Perseverance & Ingenuity)
   - Valles Marineris
   - Olympus Mons
+- Continue reading pages in this wiki and make your own sims!
