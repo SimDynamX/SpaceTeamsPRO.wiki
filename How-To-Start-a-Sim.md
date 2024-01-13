@@ -13,22 +13,33 @@ This guide will take you through the ways that you can start a Space Teams sim. 
 > Work in progress.
 
 ## Starting a Demo
-> Work in progress.
+01. `Demos` page from the main menu
+01. Select a demo
+01. `Confirm`
 
 ## Starting from a custom sim config
-> Work in progress.
+01. `Sim` page from the main menu
+01. `Singleuser` option on the top
+01. Select a sim config
+01. `Confirm`
 
 ## Creating a Multiuser Sim
-> Work in progress.
+> Multiuser sims are currently inoperative due to work in progress changes to our backend servers
 
 ## Differences for VR
 > Work in progress.
 
 # Command line scripted start of Unreal UI
+This skips the menus and starts the Unreal app directly into a simulation, with some options.
+01. From the `/SpaceCRAFT` directory
+01. `SpaceCRAFT.exe --sim=packages/path/to/your/sim.json`
 > Work in progress.
 
 # Starting the Compute_Server by itself
+01. From the `/Compute_Server` directory
+01. `run_Server.exe --sim=packages/path/to/your/sim.json`
 > Work in progress.
 
 # Running a sim through the Python API
+01. `sc.standalone_sim("packages/path/to/your/sim.json")`
 > Work in progress.
