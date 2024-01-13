@@ -27,7 +27,7 @@ After some loading time, you should see the Earth from above, exactly how it sho
   - Using the scrollbar or number input, set `EV` to about 15.3 for proper Earth daytime exposure.
 - If you leave the local area of a planet / moon, your pawn motion will be unconstrained from that planet. 
   - This means you can rotate any direction (including rolling).
-  - When you can rotate any direction, you still have a "rotation origin" that is used as your "straight ahead" direction, and pitching the camera near 90 degrees up or down from that will result in hitting the top and bottom rotation limits.
+  - When you can rotate any direction, you still have a "rotation origin" that is used as your "straight ahead" direction, and pitching the camera near 90 degrees up or down from that will result in hitting the top and bottom rotation limits. Press `v` to reset your rotation origin.
     - This may be changed in a future version of Space Teams (after 0.17.0).
   - Your velocity is now tied to solar system barycenter instead of the planet; the planet may leave you behind, especially at high timescale.
 - Time control is done with `,`, `.`, and `/`.
