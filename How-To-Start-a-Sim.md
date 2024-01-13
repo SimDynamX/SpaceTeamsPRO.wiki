@@ -7,6 +7,8 @@ Written by Connor Jakubik
 
 ---
 
+This guide will take you through the ways that you can start a Space Teams sim. Space Teams has many varied usage methods which vary in the amount of navigating menus or scripting command line arguments required.
+
 # In the Unreal UI (`SpaceCRAFT/SpaceCRAFT.exe`)
 
 ## Starting a Demo
