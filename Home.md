@@ -55,6 +55,9 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01.  ☑️ `2022/08/01` [Nikita Beebe Thesis - Astrogation AR Interface](Nikita-Beebe-Thesis)
 01.  ☑️ `2024/01/10` [Exploring Interaction Modalities for Hands-Free Menu
 Navigation: Insights from Immersive Experimentation (AIAA SciTech 2024)](Interaction-Modality-AIAA-SciTech-2024)
+01.  ☑️ `2024/01/10` [Asynchronous Multiphysics for Spacecraft System
+Modeling and Simulation (IEEE Aero 2024)](Asynchronous-Multiphysics-IEEE-Aero-2024)
+
 # Simulation Development Workflow
 ### 0. **FAQ:** Issues marked [question](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=label%3Aquestion+) and [FAQ](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=+label%3AFAQ+)
 01.  ❌ `2023/00/00` [Making Sim Configs](Making-Sim-Configs) ⭐
