@@ -15,7 +15,7 @@ This guide will take you through the ways that you can start a Space Teams sim. 
 ## Starting a Demo
 01. `Demos` page from the main menu
 01. Select a demo
-01. `Confirm`
+01. `Start Demo`
 
 ## Starting from a custom sim config
 01. `Sim` page from the main menu
