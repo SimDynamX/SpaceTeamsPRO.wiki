@@ -33,11 +33,19 @@ This guide will take you through the ways that you can start a Space Teams sim. 
 This skips the menus and starts the Unreal app directly into a simulation, with some options.
 01. From the `/SpaceCRAFT` directory
 01. `SpaceCRAFT.exe --sim=packages/path/to/your/sim.json`
+
+Optional arguments include:
+- `-vr`: Start in VR mode (can also be done by itself to open the menu in VR)
+- `-raytracing`: Run the sim with higher-fidelity raytraced shadows (as opposed to Cascaded Shadowmaps)
 > Work in progress.
 
 # Starting the Compute_Server by itself
 01. From the `/Compute_Server` directory
 01. `run_Server.exe --sim=packages/path/to/your/sim.json`
+
+Optional arguments include:
+- `-noCatchSystemExceptions`: Instead of wrapping C++ System `load()`, `init()`, `update()`, etc functions in try/catch blocks that will route exceptions to the logger, this option will leave the exceptions unhandled. If your debugger is attached to the `run_Server` process, you will be able to break-and-debug on the unhandled exceptions.
+
 > Work in progress.
 
 # Running a sim through the Python API
