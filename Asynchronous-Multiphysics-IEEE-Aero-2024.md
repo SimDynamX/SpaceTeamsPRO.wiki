@@ -2,7 +2,7 @@
 | [Publications / Theses](Home#publications--theses) → Asynchronous Multiphysics (IEEE Aero 2024)|
 |------------------------------------|
 
-# A
+# Asynchronous Multiphysics for Spacecraft System Modeling and Simulation
 
 ### Authors 
 - Connor Jakubik
