@@ -16,6 +16,7 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
 
 
+01. `2024/01/22` [Space Teams Platform Simulation Structure](Sim-Structure)
 01. `2024/03/03` [Asynchronous Multiphysics for Spacecraft System Modeling and Simulation (IEEE Aero 2024)](Asynchronous-Multiphysics-IEEE-Aero-2024)
 01. `2024/01/10` [Exploring Interaction Modalities for Hands-Free Menu Navigation: Insights from Immersive Experimentation (AIAA SciTech 2024)](Interaction-Modality-AIAA-SciTech-2024)
 01. `2024/01/14` [How to Start a Sim](How-To-Start-a-Sim)
@@ -38,7 +39,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 # The Fundamentals
 **Explanation of the building blocks of a Space Teams Platform simulation.**
 01.  ✅ `2024/01/14` [How to Start a Sim](How-To-Start-a-Sim) ⭐
-01.  ❌ `2023/09/06` [Space Teams Platform Simulation Structure](Sim-Structure) ⭐
+01.  🚧 `2024/01/22` [Space Teams Platform Simulation Structure](Sim-Structure) ⭐
 01.  ☑️ `2023/01/25` [The Parameter](The-Parameter) ⭐
 01.  ☑️ `2023/01/25` [The Entity / Entity Types](The-Entity) ⭐
 01.  🚧 `2020/09/10` [The System](The-System)
