@@ -43,8 +43,20 @@ This approach maximizes the benefits of a distributed-systems architecture by al
 
 The price of this parallelism is it requires threadsafe and asynchronously-replicated data structures to accomplish, which are much harder to develop than basic object-oriented data structures. Space Teams has a very well-matured solution to this in the GenParamMap data structure and related backend netcode.
 
+# Globals
+
+The _SimEntity_ is a singleton that is accessible from anywhere in the simulation. It is an entity with parameters like any other in the simulation. Other things accessible from the SimGlobals are the SimClock, and several implementation details for functionality like Atomic Logger. Adding new entities to the simulation or deleting entities are done through SimGlobals as well.
+
 # Making Simulations
 
 To make a simulation in Space Teams, one makes a Simulation Configuration (sim config) file. The Sim Config holds declarations of all the Entities that exist when the simulation starts, their initial conditions, System Instances that will be run, and tags for applying System Instances to certain Entities. On sim loading, programs in the Space Teams Platform independently parse the sim config to initialize their local copy of the simulation state.
+
+# Logging / Error Handling
+
+On the Compute_Server or any Python System, console output as well as logging to a file are all handled by our custom-made _Atomic Logger_ feature. This is a threadsafe logging framework that has configurable console and file outputs, does colored text output with ANSI escape sequences, and allows many separately-configured Logger objects to write to overlapping sets of outputs with proper mutual-exclusion locking.
+
+When an unhandled exception or other internal error occurs in either a C++ System or a Python System, unless a particular option is changed, the exception is caught and printed by the Fatal log function.
+
+In the Unreal Engine client, fatal errors are typically handled by popping up a modal window with the error message and asking if the user wants to quit or return to the menu. The Unreal Engine client doesn't have logging enabled in the User Release at this time (v0.17.0); that only happens in development builds.
 
 ### While it is quite out of date, the [AIAA 2021 paper about the Platform](Platform-Paper-AIAA-SciTech-2021) also treats this topic.
