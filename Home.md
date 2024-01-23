@@ -37,7 +37,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 # The Fundamentals
 **Explanation of the building blocks of a Space Teams Platform simulation.**
 01.  ✅ `2024/01/14` [How to Start a Sim](How-To-Start-a-Sim) ⭐
-01.  🚧 `2024/01/22` [Space Teams Platform Simulation Structure](Sim-Structure) ⭐
+01.  ✅ `2024/01/22` [Space Teams Platform Simulation Structure](Sim-Structure) ⭐
 01.  ☑️ `2023/01/25` [The Parameter](The-Parameter) ⭐
 01.  ☑️ `2023/01/25` [The Entity / Entity Types](The-Entity) ⭐
 01.  🚧 `2020/09/10` [The System](The-System)
