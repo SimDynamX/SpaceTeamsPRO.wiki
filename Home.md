@@ -66,5 +66,5 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 
 # Physics and Propagation
 **Explanations of the methods and implementations of our physics and propagation (dynamics integration) systems.**
-01.  ☑️ `2023/10/20` [Timekeeping](Timekeeping) ⭐
+01.  ☑️ `2023/10/20` [Timekeeping](Timekeeping)
 01.  ☑️ `2023/10/19` [ReferenceFrames](ReferenceFrames) ⭐
