@@ -13,7 +13,7 @@ The Space Teams Platform source code is a large, complex project, but the portio
 
 # Simulation Software Components
 
-The Space Teams Platform is structured as a distributed system of applications (nodes), where the simulation data is replicated on all nodes, and modifications to simulations state are transmitted to other nodes to be eventually consistent. The Compute_Server is where all C++-defined 
+The Space Teams Platform is structured as a distributed system of applications (nodes), where the simulation data is replicated on all nodes, and modifications to simulations state are transmitted to other nodes to be eventually consistent. The _Compute_Server_ is where all C++-defined simulation behavior (C++ Systems) is executed. _SpaceCRAFT_, the Unreal Engine client program, is where any 3D graphics and sim interaction happens, including flat-screen and VR. 
 
 > Work in progress.
 
