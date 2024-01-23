@@ -13,7 +13,9 @@ The Space Teams Platform source code is a large, complex project, but the portio
 
 # Simulation Software Components
 
-The Space Teams Platform is structured as a distributed system of programs (nodes), where the simulation data is replicated on all nodes, and modifications to simulation state are transmitted to other nodes to be eventually consistent. The _Compute_Server_ is where all C++-defined simulation behaviors (C++ Systems) are executed. _SpaceCRAFT_, the Unreal Engine client program, is where any 3D graphics and sim interaction happens, including flat-screen and VR. Additional programs are started for things such as Python Systems. In all programs in the Platform, a copy of all of the Entities / Parameters exists. The general assumption for programs is that they can treat their copy of the simulation Entities and Parameters as the up-to-date current state of the simulation, as the change-replication happens in the background.
+The Space Teams Platform is structured as a distributed system of programs, where the simulation data is replicated on all programs, and modifications to simulation state are transmitted to other programs to be eventually consistent. The _Compute_Server_ is where all C++-defined simulation behaviors (C++ Systems) are executed. _SpaceCRAFT_, the Unreal Engine client program, is where any 3D graphics and sim interaction happens, including flat-screen and VR. Additional programs are started for things such as Python Systems. In all programs in the Platform, a copy of all of the Entities / Parameters exists. The general assumption for programs is that they can treat their copy of the simulation Entities and Parameters as the up-to-date current state of the simulation, as the change-replication happens in the background.
+
+Any number of programs can join a simulation, which is agnostic to their properties besides being "another node". This means all Space Teams simulations are multiuser simulations, with zero modifications required, because one Unreal client and a Compute_Server is basically the same as an arbitrary number of Unreal clients being connected.
 
 To write simulation behavior in C++, a user duplicates our template System subclass through a tool to establish all the boilerplate code, then writes code inside the `load()`, `init()`, `update()` and other System member functions that will be called by the Compute_Server in a thread specific to that System during the simulation.
 
@@ -27,14 +29,10 @@ Space Teams differs from other simulation platforms in that it has no "main loop
 
 This approach maximizes the benefits of a distributed-systems architecture by allowing programs and threads to independently contribute to the simulation, and never wait on other programs. This also represents reality well by closely matching a real-world complex scenario with independent physical processes, device microcontrollers, and control loops. Want to run a System in a realtime sim at 100,000 Hz? It's possible in Space Teams.
 
-The price of this parallelism is it requires threadsafe and asynchronously-replicated data structures to accomplish, which are much harder to develop than basic object-oriented data structures. Space Teams has a very well matured solution to this in the GenParamMap data structure and related backend netcode.
+The price of this parallelism is it requires threadsafe and asynchronously-replicated data structures to accomplish, which are much harder to develop than basic object-oriented data structures. Space Teams has a very well-matured solution to this in the GenParamMap data structure and related backend netcode.
 
 # Making Simulations
 
 To make a simulation in Space Teams, one makes a Simulation Configuration (sim config) file. The Sim Config holds declarations of all the Entities that exist when the simulation starts, their initial conditions, System Instances that will be run, and tags for applying System Instances to certain Entities. On sim loading, programs in the Space Teams Platform independently parse the sim config to initialize their local copy of the simulation state.
-
-# Making Simulations
-
-> Work in progress.
 
 ### While it is a little out of date, for now you can read the [AIAA 2021 paper about the Platform](Platform-Paper-AIAA-SciTech-2021).
