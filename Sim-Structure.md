@@ -21,6 +21,18 @@ To write simulation behavior in C++, a user duplicates our template System subcl
 
 For writing simulation behavior in Python instead of C++, Space Teams includes a Python API library. This library encapsulates most of the functionality of the Compute_Server. The Python scripts that use it are 100% "normal" Python, as opposed to "embedded" python scripting where you can't install pip packages. We include a Python executable of a particular version (accessible in windows as `.\sc_python.bat`) alongside our application because we don't make prebuilt Python API versions for more than that one version. Python System scripts are spun off from the Compute_Server with special configuration options in order to connect to the running sim.
 
+# Timekeeping
+The Space Teams Platform has special requirements for timekeeping. During a multiuser simulation, it must be possible to:
+
+01. Change timescale to any value including zero and negative numbers.
+01. Do a time-jump to any other time point.
+01. Be able to represent time for any point in the relevant future and past.
+    - At least 1,000 years to cover past and future highly eccentric solar system object orbits.
+01. Provide threadsafe async access to read the time and write timescale and time-jump clock modifications.
+01. Synchronize clock modifications across a network to for a multiuser sim.
+
+To fulfill these requirements, we implemented an eventual-consistency system which accumulates clock modifications over real-world "wall" time from all clients in the network, then recomputes the sim time from those modifications every time the clock is read. This means, with the assumption that all clients have a synchronized real-world "wall" time, they will have a synchronized sim-time (after clock modification messages have been received through the network). 
+
 # Time-based Extrapolation
 
 Space Teams differs from other simulation platforms in that it has no "main loop", "tick numbers", or "synchronization points". All programs and threads within those programs are meant to operate with a completely independent timing scheme. To interact with the running sim, any thread establishes a "now simtime" by reading the sim clock, which is then used as the timestamp on any state changes that happen on that thread. For reading time-sensitive state such as location and orientation of an Entity, the thread uses time-based extrapolation to compensate for the difference between the now simtime and the timestamp of the existing state values. This timestamping and extrapolation approach results in time-corrected and smooth state values being available anywhere in the simulation platform, despite underlying network and compute time instability.
