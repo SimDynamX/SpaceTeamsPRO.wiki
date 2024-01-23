@@ -22,8 +22,6 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01. `2024/01/14` [How to Start a Sim](How-To-Start-a-Sim)
 01. `2024/01/02` [Starting your First Sim](Starting-your-First-Sim)
 01. `2023/12/31` [Installation & Setup](Installation-Setup)
-01. `2023/10/20` [Timekeeping](Timekeeping)
-01. `2023/10/19` [ReferenceFrames](ReferenceFrames)
 
 ***
 - ### **Pages with** ⭐ **next to them are "required reading" to work with Space Teams.**
