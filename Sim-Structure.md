@@ -35,4 +35,4 @@ The price of this parallelism is it requires threadsafe and asynchronously-repli
 
 To make a simulation in Space Teams, one makes a Simulation Configuration (sim config) file. The Sim Config holds declarations of all the Entities that exist when the simulation starts, their initial conditions, System Instances that will be run, and tags for applying System Instances to certain Entities. On sim loading, programs in the Space Teams Platform independently parse the sim config to initialize their local copy of the simulation state.
 
-### While it is a little out of date, for now you can read the [AIAA 2021 paper about the Platform](Platform-Paper-AIAA-SciTech-2021).
+### While it is quite out of date, the [AIAA 2021 paper about the Platform](Platform-Paper-AIAA-SciTech-2021) also treats this topic.
