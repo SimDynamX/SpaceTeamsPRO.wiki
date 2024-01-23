@@ -32,6 +32,27 @@ The Python API is as close as possible to the C++ API syntax. Instead of templat
 Take a look at how we make `packages/TestingTools/ParamWrangler.py`.
 > Work in progress
 
+# Order of Ops Guarantees
+
+**During a simulation, this is a timeline of events relevant to Systems in the Compute_Server:**
+- `SimState::Loading`
+- C++ Systems are constructed by loading from DLLs.
+- Python System processes are started but will hang on `sc.connect_to_sim()` until `SimState::Runtime` happens.
+- All Systems' `load()` functions get run.
+- `SimState::Lobby`
+- `SimState::Runtime`
+- All C++ Systems get put onto their own threads (special handling for Taskflows/TaskflowTasks).
+- **All subsequent bullet points can happen with no dependencies on order between System Instances (besides Taskflow specific stuff).**
+- All C++ Systems start `init()` in parallel at somewhat random time offset from each other.
+- `initPerEntity()` for each System.
+- `update()` then `updatePerEntity()` for each System, in a loop, with time calculations to try to maintain the given frequencies.
+- `SimState::Stopping`
+- Wait for an update/updatePerEntity loop to complete for each System.
+- `end()` for each System.
+- After all Systems `end()`, simulation program is allowed to terminate.
+
+If the program is terminated by other means such as a `Ctrl-C` in the terminal or through Task Manager, the program terminates immediately without finishing init/update stuff or calling the `end()` function.
+
 # Events
 
 Space Teams has an Event feature to fill the gap of modeling individual events such as a button being pushed instead of constantly-updating effects such as gravity. An Event Listener can be added with an ID it's listening for from anywhere in the program, and Events that were dispatched from anywhere in the sim with that ID execute a lambda function "delegate" that was supplied when adding the Listener. Events are dispatched with a ParamMap "payload", which is supplied to any delegates it executes.
