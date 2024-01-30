@@ -22,7 +22,7 @@ Transforming frames includes effects from 2nd derivative Transport Theorem. For 
 
 ## Sim Base Frame
 
-The default reference frame for the simulation is the Sim Base Frame (`SimGlobals::GetGlobalFrame()`). For convenience, the body-fixed frame of the SimEntity corresponds to the Sim Base Frame. If no `ResidentFrame` is set for an Entity (the param doesn't exist), the Entity's state parameters are expressed in Sim Base Frame.
+The default reference frame for the simulation is the Sim Base Frame (`SimGlobals::GetBaseFrame()`). For convenience, the body-fixed frame of the SimEntity corresponds to the Sim Base Frame. If no `ResidentFrame` is set for an Entity (the param doesn't exist), the Entity's state parameters are expressed in Sim Base Frame.
 
 The physical significance of the Sim Base Frame depends on the simulation. Commonly, the `Spicy` system is used to drive celestial body motion. Whatever NAIF Object ID the "observer" is set to will determine the origin of the Sim Base Frame, and the "observerframe" will determine the basis vectors (rotation).
 
@@ -73,31 +73,31 @@ These functions are declared in `Entity_Base.h`:
 // .....
 
         // Set Entity Location (meters, right handed coordinates).
-	void setLocation(Eigen::Vector3d loc, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	void setLocation(Eigen::Vector3d loc, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetBaseFrame());
 	// Set Entity Rotation (passive quaternion, right handed coordinates).
-	void setRotation(Eigen::Quaterniond rot, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	void setRotation(Eigen::Quaterniond rot, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetBaseFrame());
 	// Set Entity Rotation (passive DCM, right handed coordinates).
-	void setRotation(SC_Math::ReferenceFrames::DCM rot, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	void setRotation(SC_Math::ReferenceFrames::DCM rot, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetBaseFrame());
 	// Set Entity Rotation (3-1-3 Euler angles (phi,theta,psi), radians, right handed coordinates).
-	void setRotation_Euler313(Eigen::Vector3d rot, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	void setRotation_Euler313(Eigen::Vector3d rot, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetBaseFrame());
 	// Set Entity Rotation (3-1-3 Euler angles (phi,theta,psi), radians, right handed coordinates).
-	void setRotation_DCM(Eigen::Matrix3d rot, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	void setRotation_DCM(Eigen::Matrix3d rot, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetBaseFrame());
 	// Set Entity Velocity (meters/second, right handed coordinates).
-	void setVelocity(Eigen::Vector3d vel, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	void setVelocity(Eigen::Vector3d vel, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetBaseFrame());
 	// Set Entity Angular Velocity (rad/second inertial frame rates, right handed coordinates).
 	// The vector direction is the axis of rotation, and the magnitude of the vector is the
 	// speed of the right-handed rotation around that axis.
 	// (TODO may change specification)
-	void setAngVelocity(Eigen::Vector3d angvel, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	void setAngVelocity(Eigen::Vector3d angvel, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetBaseFrame());
 	// Set Entity Acceleration (meters/second^2, right handed coordinates).
-	void setAcceleration(Eigen::Vector3d acc, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	void setAcceleration(Eigen::Vector3d acc, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetBaseFrame());
 	//TODO setAngAcceleration?
 
 
 	// Offset Entity Location (meters, right handed coordinates).
-	void addLocationOffset(Eigen::Vector3d delta_loc, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	void addLocationOffset(Eigen::Vector3d delta_loc, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetBaseFrame());
 	// Set Entity Velocity (meters/second, right handed coordinates).
-	void addVelocityOffset(Eigen::Vector3d delta_vel, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	void addVelocityOffset(Eigen::Vector3d delta_vel, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetBaseFrame());
 
 
 ```
@@ -128,24 +128,24 @@ This particular example can also be achieved with the `addLocationOffset()` func
 	// Get Entity Mass (kilograms).
 	double getMass() const;
 	// Get Entity Inertia Tensor (kilogram * meters^2, 3x3 symmetric matrix, right handed coordinates).
-	Eigen::Matrix3d getInertiaTensor(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetGlobalFrame(),
+	Eigen::Matrix3d getInertiaTensor(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetBaseFrame(),
 		sc_tai_time simtime = SimGlobals::GetTimeInContext()) const;
 	// Get Entity Force (Newtons, right handed coordinates).
 	// Interim solution for modular propagators before we have PhysicalEffects.
-	Eigen::Vector3d getForce(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetGlobalFrame(),
+	Eigen::Vector3d getForce(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetBaseFrame(),
 		sc_tai_time simtime = SimGlobals::GetTimeInContext()) const;
 	// Get Entity Torque (Newton-meters, right handed coordinates).
 	// Interim solution for modular propagators before we have PhysicalEffects.
-	Eigen::Vector3d getTorque(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetGlobalFrame(),
+	Eigen::Vector3d getTorque(SC_Math::ReferenceFrames::Frame::owned inFrame = SimGlobals::GetBaseFrame(),
 		sc_tai_time simtime = SimGlobals::GetTimeInContext()) const;
 //.....
 	
         // Set Entity Force (Newtons, right handed coordinates).
 	// Interim solution for modular propagators before we have PhysicalEffects.
-	void setForce(Eigen::Vector3d force, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	void setForce(Eigen::Vector3d force, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetBaseFrame());
 	// Set Entity Torque (Newton-meters, right handed coordinates).
 	// Interim solution for modular propagators before we have PhysicalEffects.
-	void setTorque(Eigen::Vector3d torque, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetGlobalFrame());
+	void setTorque(Eigen::Vector3d torque, SC_Math::ReferenceFrames::Frame::owned fromFrame = SimGlobals::GetBaseFrame());
 ```
 There are a few more standardized Dynamics parameters besides the state variables. These define a common interface for piping force and torque values (and mass properties) into the `RigidBodyPropagator` System and other compatible things. `RigidBodyPropagator` relies on the Force and Torque values being set externally by, for example, a thruster firing System. In the `RigidBodyPropagator` loop it uses one of a few propagators (Free Body, Two-Body Gravity, etc) to propagate a body with the Force and Torque values taken as "control" input (in Dynamics terms).
 
