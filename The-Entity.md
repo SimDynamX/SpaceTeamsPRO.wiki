@@ -1,7 +1,7 @@
 | [The Fundamentals](Home#the-fundamentals) → The Entity / Entity Types |
 |------------------------------------|
 
-### Up to date for Platform 0.16.0
+### Up to date for Platform 0.18.0
 
 Written by Connor Jakubik.
 
@@ -82,6 +82,7 @@ Entities are spawned in different ways depending on their type. Different nodes 
     * `Role_Name`: a string, how this Pawn appears on a Role Picker.
     * `Is_Possessed`: a bool, set to `false` initially, that tracks whether any of the clients in a multiuser sim have taken ownership of this pawn.
     * `Username`: a string, set to `"(No User)"` initially, that indicates the username of the client that takes ownership of this pawn.
+    * `GraphicsFrame`: an EntityRef to the Entity which this Pawn uses the body-fixed frame of as a Graphics Frame. More details in [reference frames docs](ReferenceFrames).
 ### `Assembly`
   * This (WIP) type is similar to a `FromTemplate` type, except this `Assembly`-type Entity will be kept during the simulation.
   * Upon spawning its subparts, this Assembly will hold `EntityRef` parameters to them in each of the `#Assembly`/`Subparts`/`<subpart name>`/`Ref` locations.
