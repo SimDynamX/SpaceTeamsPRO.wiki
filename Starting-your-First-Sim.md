@@ -45,6 +45,8 @@ After some loading time, you should see the Earth from above, exactly how it sho
 ## What to Do
 Post screenshots in the [Discussions section](https://github.com/SimDynamX/SpaceTeamsPro/discussions/categories/screenshots-videos) of this repository!
 
+- If you have a gamepad connected to your computer, try using that to move around
+  - (controls instructions WIP)
 - Find your home town
 - Look at one of our Earth sites with high fidelity data:
   - Grand Canyon
