@@ -190,4 +190,4 @@ General process for adding or modifying C++ behavior in a Space Teams simulation
 ## Further Documentation
 * https://github.com/SimDynamX/SpaceTeamsPro/wiki/Python-Developer-Setup#after-completing-setup
 * [How To Start the Platform](How-To-Start-Platform)
-* [Python API Documentation](Python-API-Docs)
+* [C++ API Documentation](Cpp-API-Docs)
