@@ -44,7 +44,7 @@ This shows Spicy being configured with the Solar System Barycenter (`SSB`) as th
 
 ## GraphicsFrame
 
-`GraphicsFrame`, an optional EntityRef parameter on SimEntity, defines the frame that Unreal uses for its coordinate origin (before rebasing happens). At least for now, the GraphicsFrame in the simulation is just stored in a variable on a singleton in Unreal, which makes the GraphicsFrame unique per Unreal client. The parameter value for "GraphicsFrame" on the SimEntity only holds the initial value; the parameter is never updated through the Platform. Many of our Unreal pawns call functions for `ReevaluateGraphicsFrame` / `ReevaluateResidentFrame`, which change these frames locally based on the pawn's proximity to something like an `Entity_Planet`.
+`GraphicsFrame` (`#Pawn/GraphicsFrame`), an `EntityRef` parameter on each Pawn, defines the frame that Unreal uses for its coordinate origin (before rebasing happens). The GraphicsFrame is determined by checking the currently-possessed pawn, so it can be unique per Unreal client. The parameter value for "GraphicsFrame" in the sim config only holds the initial value; the parameter can be updated through the `ReevaluateGraphicsFrame` Blueprint function, which changes the frame based on the pawn's proximity to something like an `Entity_Planet`. `ReevaluateResidentFrame` works in a similar way.
 
 ## Entity frame-based getters/setters
 These functions are declared in `Entity_Base.h`:
