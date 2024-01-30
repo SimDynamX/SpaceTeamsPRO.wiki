@@ -1,7 +1,7 @@
 | [Installing Space Teams](Home#installing-space-teams) → Starting your First Sim |
 |------------------------------------|
 
-### Up to date for Platform 0.17.0
+### Up to date for Platform 0.18.0
 
 Written by Connor Jakubik
 
@@ -16,7 +16,7 @@ This guide will take you through the process to start the Solar System Explorer 
 01. Click on `Solar System Explorer`.
 01. Click `Start Demo` in the bottom right.
 
-After some loading time, you should see the Earth from above, exactly how it should look if you were in space right now (besides the cloud coverage). The entire solar system is explorable in this demo.
+After some loading time, you should see the Earth from above, exactly how it should look if you were in space right now (besides the cloud coverage). The screen may be black if the sun is on the other side of the Earth. The entire solar system is explorable in this demo.
 
 > NOTE: This sim by default has raytracing off. You can experience it with full fidelity raytraced shadows by going `Sim`->`Singleuser`->Search `SolarSystemExplorer`->Click `SC_Demos/SolarSystemExplorer.json`, then check `Raytracing`, then `Confirm`.
 
@@ -25,7 +25,8 @@ After some loading time, you should see the Earth from above, exactly how it sho
 - Click the `Help` button on the top bar to display controls for the spectator pawn (the entity you are inhabiting).
 - Many of the UI elements have tooltips that explain more when hovered.
 - The camera controls are visible by default in the top right. 
-  - Using the scrollbar or number input, set `EV` to about 15.3 for proper Earth daytime exposure.
+  - Click the button with the Sun icon to set proper Earth daytime exposure.
+  - You can also use the scrollbar or number input.
 - If you leave the local area of a planet / moon, your pawn motion will be unconstrained from that planet. 
   - This means you can rotate any direction (including rolling).
   - (Only applies for Platform 0.17.0 and lower): ~~When you can rotate any direction, you still have a "rotation origin" that is used as your "straight ahead" direction, and pitching the camera near 90 degrees up or down from that will result in hitting the top and bottom rotation limits. Press `v` to reset your rotation origin.~~
@@ -49,7 +50,8 @@ Post screenshots in the [Discussions section](https://github.com/SimDynamX/Space
   - Grand Canyon
   - Mt Everest
   - Hawaii
-- Look at the Earth city lights at nighttime
+- Look at the Earth city lights at nighttime 
+  - The EV button with the crescent moon icon sets proper Earth nighttime exposure
 - Watch the sun set over the mountains
 - Look away from bright objects and see the stars and milky way (low EV and 40-degree FOV help)
 - Find the moon in the sky, go to it
