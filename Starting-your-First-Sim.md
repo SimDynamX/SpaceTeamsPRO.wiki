@@ -9,18 +9,19 @@ Written by Connor Jakubik
 
 This guide will take you through the process to start the Solar System Explorer demo, which is a good first sim to try out in Space Teams.
 
-01. Open `SpaceCRAFT/SpaceCRAFT.exe`
-01. Log in to your account
-01. Click `Demos` on the top right
-01. Click on `Solar System Explorer`
-01. Click `Start Demo` in the bottom right
+01. Open `SpaceCRAFT/SpaceCRAFT.exe`.
+01. Hit `F11` to toggle fullscreen.
+01. Log in to your account.
+01. Click `Demos` on the top right.
+01. Click on `Solar System Explorer`.
+01. Click `Start Demo` in the bottom right.
 
 After some loading time, you should see the Earth from above, exactly how it should look if you were in space right now (besides the cloud coverage). The entire solar system is explorable in this demo.
 
 > NOTE: This sim by default has raytracing off. You can experience it with full fidelity raytraced shadows by going `Sim`->`Singleuser`->Search `SolarSystemExplorer`->Click `SC_Demos/SolarSystemExplorer.json`, then check `Raytracing`, then `Confirm`.
 
 ## Controls & Tips (`UIP2D_Spectator` pawn)
-- Press `Tab` to cycle between view modes
+- Press `Tab` to cycle between view modes.
 - Click the `Help` button on the top bar to display controls for the spectator pawn (the entity you are inhabiting).
 - Many of the UI elements have tooltips that explain more when hovered.
 - The camera controls are visible by default in the top right. 
