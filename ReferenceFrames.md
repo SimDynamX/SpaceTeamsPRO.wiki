@@ -1,7 +1,7 @@
 | [Home](Home#physics-and-propagation) → Reference Frames |
 |------------------------------------|
 
-### Up to date for Platform 0.16.0.
+### Up to date for Platform 0.18.0.
 
 Written by Connor Jakubik.
 
