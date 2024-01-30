@@ -27,8 +27,7 @@ After some loading time, you should see the Earth from above, exactly how it sho
   - Using the scrollbar or number input, set `EV` to about 15.3 for proper Earth daytime exposure.
 - If you leave the local area of a planet / moon, your pawn motion will be unconstrained from that planet. 
   - This means you can rotate any direction (including rolling).
-  - When you can rotate any direction, you still have a "rotation origin" that is used as your "straight ahead" direction, and pitching the camera near 90 degrees up or down from that will result in hitting the top and bottom rotation limits. Press `v` to reset your rotation origin.
-    - This may be changed in a future version of Space Teams (after 0.17.0).
+  - (Only applies for Platform 0.17.0 and lower): ~~When you can rotate any direction, you still have a "rotation origin" that is used as your "straight ahead" direction, and pitching the camera near 90 degrees up or down from that will result in hitting the top and bottom rotation limits. Press `v` to reset your rotation origin.~~
   - Your velocity is now tied to solar system barycenter instead of the planet; the planet may leave you behind, especially at high timescale.
 - Time control is done with `,`, `.`, and `/`.
   - These are used for what their shift-keys would do. The `,` has a `<` on it, so it slows timescale down. The `.` has a `>` on it, so it speeds timescale up.
@@ -36,6 +35,10 @@ After some loading time, you should see the Earth from above, exactly how it sho
   - If timescale is `0.0x`, pressing `,` will change timescale to `0.001x`, and pressing `.` will change timescale to `1.0x`.
   - If sim time matches real-life time within ~2 seconds of margin, `Realtime` will show in place of the timescale.
   - Pressing `RAlt`-`,` will force time to flow negative, and `RAlt`-`.` will force time to flow positive.
+
+
+## Also try the sim in VR
+> Work in progress instructions
 
 ## What to Do
 Post screenshots in the [Discussions section](https://github.com/SimDynamX/SpaceTeamsPro/discussions/categories/screenshots-videos) of this repository!
