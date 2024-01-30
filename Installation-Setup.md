@@ -10,6 +10,7 @@ Written by Connor Jakubik
 01. Download the `.zip` file of the latest version of SpaceTeamsPro.
 01. Extract the contents of the `.zip` file inside your `Downloads` folder (or another folder where you can modify files).
     01. If your `Documents` folder is hosted on a network, or you use OneDrive, don't extract the `.zip` there! You may instead extract the `.zip` into `C:\Users\Public\` in order to make sure the Space Teams application files exist locally on your computer.
+    01. Ensure the folder isn't too deep; long file paths will break Windows zip extraction.
 01. Run the Prerequisites Installer 
     - Double Click on `SpaceCRAFT/FirstTimeSetup.bat`.
 01. Run the python setup script for your OS
