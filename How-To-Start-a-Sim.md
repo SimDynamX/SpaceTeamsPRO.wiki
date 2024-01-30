@@ -10,7 +10,7 @@ Written by Connor Jakubik
 This guide will take you through the ways that you can start a Space Teams sim. Space Teams has many varied usage methods which vary in the amount of navigating menus or scripting command line arguments required.
 
 # 1) In the Unreal UI (`SpaceCRAFT/SpaceCRAFT.exe`)
-> Work in progress.
+This is the typical way users will be interacting with the application when not doing automated sim-running of some sort.
 
 ## a) Starting a Demo
 01. `Demos` page from the main menu
