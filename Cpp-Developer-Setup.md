@@ -5,10 +5,12 @@
 
 Written by Connor Jakubik
 
-# C++ Developer Setup
-
 > Prerequisites:
 > - https://github.com/SimDynamX/SpaceTeamsPro/wiki/Installation-Setup
+
+---
+
+# C++ Developer Setup
 
 ### NOTE: You really cannot skip any steps when going through this, besides the steps marked things like "ONLY IN PLATFORM VERSIONS \_.\_.\_" when your version / OS does not apply. You need to read all of the bullet points as you are going through or you will encounter issues that make the process take longer.
 
