@@ -1,4 +1,6 @@
+_Created for TAMU ASTRO Lab; specific to their use case._
 
+Written by Connor Jakubik
 
 # Procedure for first sign in on ASTRO Lab computers (once per-account per-computer):
 
