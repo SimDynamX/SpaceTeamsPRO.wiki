@@ -29,6 +29,6 @@ These steps will need to be done in full for every newly downloaded Space Teams 
 
 ## Next Steps
 - Do the [Starting your First Sim](Starting-your-First-Sim) tutorial.
+- See more instructions and documentation back on the [wiki homepage](Home#installing-space-teams).
 - If you want to start programming to create and modify simulation behaviors, go through the docs in the [Simulation Development Workflow section](Home#simulation-development-workflow).
     - Space Teams works "out of the box" (precompiled binaries, etc) without this extra setup, but it's necessary before modifying code.
-- Go back to the [wiki homepage](Home#installing-space-teams) to learn more about Space Teams.
