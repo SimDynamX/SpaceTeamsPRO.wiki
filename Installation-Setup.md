@@ -22,7 +22,7 @@ These steps will need to be done in full for every newly downloaded Space Teams 
 01. Run the `SpaceCRAFT` application
     01. Double Click on `SpaceCRAFT/SpaceCRAFT.exe`.
 01. If you get a Windows Defender SmartScreen "Windows protected your PC" popup, click `More Info`, then `Run anyway`.
-01. If you get a "Windows Firewall has blocked some features of this program" alert for letting Space Teams' connection to our servers through your firewall, press "Allow access".
+01. If you get a "Windows Firewall has blocked some features of this program" alert for letting Space Teams' connection to our servers through your firewall, press `Allow access`.
 01. You should now be presented with a login screen; follow instructions on screen.
     01. If you see a blank screen after signing in on the web page, close the page and go back to `SpaceCRAFT`.
 
