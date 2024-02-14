@@ -176,10 +176,6 @@ Unless you do some odd stuff in Unreal Engine, all of the objects in your simula
     "DataManager": {
         "SimEntity": 
         {
-            "#Required": {
-                "Type": "Data",
-                "Systems": []
-            },
             "Time": {
                 "UseCurrentTime": true,
                 "Timescale": 1.0,
