@@ -17,13 +17,14 @@ These steps will need to be done in full for every newly downloaded Space Teams 
     01. If your `Documents` folder is hosted on a network, or you use OneDrive, don't extract the `.zip` there! You may instead extract the `.zip` into `C:\Users\Public\` in order to make sure the Space Teams application files exist locally on your computer.
     01. Ensure the folder isn't too deep; long file paths will break Windows zip extraction.
 01. Run the Prerequisites Installer for your OS
-    - Double Click on `SpaceCRAFT/FirstTimeSetup.bat`.
-    - If you get a "Modify Setup" screen with options to `Uninstall` or `Close`, click `Close`->`Yes`.
+    01. Double Click on `SpaceCRAFT/FirstTimeSetup.bat`.
+    01. If you get a "Modify Setup" screen with options to `Uninstall` or `Close`, click `Close`->`Yes`.
 01. Run the `SpaceCRAFT` application
-    - Double Click on `SpaceCRAFT/SpaceCRAFT.exe`.
+    01. Double Click on `SpaceCRAFT/SpaceCRAFT.exe`.
 01. If you get a Windows Defender SmartScreen "Windows protected your PC" popup, click `More Info`, then `Run anyway`.
 01. If you get a "Windows Firewall has blocked some features of this program" alert for letting Space Teams' connection to our servers through your firewall, press "Allow access".
 01. You should now be presented with a login screen; follow instructions on screen.
+    01. If you see a blank screen after signing in on the web page, close the page and go back to `SpaceCRAFT`.
 
 > Note: This process will change when we replace the zip download with an installer/updater program.
 
