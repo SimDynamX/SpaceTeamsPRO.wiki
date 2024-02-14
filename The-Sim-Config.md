@@ -46,9 +46,6 @@ This is an empty Sim Config, with schema version 2.0.0. Sim Configs without a `"
     },
     "DataManager": {
 	"SimEntity": {
-		"#Required": {
-			"Systems": []
-		},
 		"Time": {
 			"UseCurrentTime": false,
 			"Timescale": 1.0,
