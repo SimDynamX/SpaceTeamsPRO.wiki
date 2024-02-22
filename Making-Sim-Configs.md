@@ -9,4 +9,6 @@ Written by Connor Jakubik
 
 # Making Sim Configs
 
+Duplicate `SC_Demos/empty.json` and add things from there.
+
 > Work in progress.
