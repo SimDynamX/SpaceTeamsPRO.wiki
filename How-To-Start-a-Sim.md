@@ -23,7 +23,12 @@ This is the typical way users will be interacting with the application when not 
 01. Select a sim config
 01. `Confirm`
 
-## c) Creating a Multiuser Sim
+## c) Sim Config Editor
+01. `Design` page from the main menu
+01. `Sim Config Editor` option
+01. `Start Tool`
+
+## d) Creating a Multiuser Sim
 > Multiuser sims are currently inoperative due to work in progress changes to our backend servers
 
 ## Differences for VR
