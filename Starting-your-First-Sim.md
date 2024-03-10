@@ -1,7 +1,7 @@
 | [Installing Space Teams](Home#installing-space-teams) → Starting your First Sim |
 |------------------------------------|
 
-### Up to date for Platform 0.18.0
+### Up to date for Platform 0.20.0
 
 Written by Connor Jakubik
 
@@ -10,10 +10,10 @@ Written by Connor Jakubik
 This guide will take you through the process to start the Solar System Explorer demo, which is a good first sim to try out in Space Teams.
 
 01. Open `SpaceCRAFT/SpaceCRAFT.exe`.
-01. Hit `F11` to toggle fullscreen.
+01. Press `F11` to toggle fullscreen.
 01. Log in to your account
-    01. Create new accounts on https://console.spacecraft-vr.com/ (will change website soon).
-01. Click `Demos` on the top right.
+    01. Create new accounts on https://www.spaceteamspro.com/.
+01. Click `Demos` on the left panel.
 01. Click on `Solar System Explorer`.
 01. Click `Start Demo` in the bottom right.
 
