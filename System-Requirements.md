@@ -7,5 +7,5 @@ Written by Connor Jakubik
 
 ---
 
-## Next Steps
-- 
+These are the minimum and recommended computer specifications for suitability for running Space Teams Pro.
+
