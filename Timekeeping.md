@@ -1,7 +1,7 @@
 | [Home](Home#physics-and-propagation) → Timekeeping |
 |------------------------------------|
 
-### Up to date for Platform 0.17.0.
+### Up to date for Platform 0.20.4.
 
 Written by Connor Jakubik.
 
