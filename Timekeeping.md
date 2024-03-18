@@ -51,26 +51,6 @@ We are using microseconds (1E-6 second) as our unit for timekeeping for time-poi
 	static sc_tai_time SimClock_GetTimeNow();
 
 	/**
-	 * @brief Retrieves the current time in the simulation context.
-	 *
-	 * This function checks for a context-specific time using `sc_thread_local::get_context_time()`.
-	 * If a context-specific time exists, it returns that time; otherwise, it falls back to the current
-	 * simulation time retrieved via `SimGlobals::SimClock_GetTimeNow()`.
-	 *
-	 * @return The current time in the context as an `sc_tai_time` object. Returns the global simulation
-	 *         time if no context-specific time is set.
-	 *
-	 * @see sc_thread_local::get_context_time
-	 * @see SimClock_GetTimeNow
-	 *
-	 * @example Usage
-	 * ```
-	 * sc_tai_time context_time = SimGlobals::GetTimeInContext();
-	 * ```
-	 */
-	static sc_tai_time GetTimeInContext();
-
-	/**
 	 * @brief Retrieves the current time scaling factor of the simulation.
 	 *
 	 * This function returns the current time scaling factor, which determines how
