@@ -44,7 +44,7 @@ Arbitrarily chose 2021 time-of-release for listed hardware to match a majority o
 | Storage | PCI-E Gen3 x4 SSD |
 
 ## Performance Scaling
-|     Component    |    Requirement      |
+|     Component    |    Details      |
 |------------------|------------------|
 | CPU | Maximizing multithreaded performance is most important. Relevant for avoiding hitches while moving around a planet, decreasing load and compile times, etc. |
 | GPU | Will most likely be GPU-limited in terms of raw FPS. Especially in VR. Higher VRAM up to ~16GB will aid in avoiding out-of-memory crashes. |
