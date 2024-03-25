@@ -23,13 +23,14 @@ These are the minimum and recommended computer specifications for suitability fo
 
 
 ## Minimum Spec (1080p 30fps)
-Arbitrarily chose 2021 time-of-release for listed hardware to match a majority of existing computers.
+Arbitrarily chose 2021 time-of-release for listed hardware to match a majority of existing computers. Notably, having less than 8GB of VRAM can cause instability.
 
 |     Component    |    Requirement      |
 |------------------|------------------|
 | CPU | Ryzen 3 5300G, i3-10105F, or equivalent (4+ cores) |
-| GPU | RTX 3050, or equivalent (6GB+ VRAM) |
 | RAM | 16 GB |
+| GPU | RTX 3050, or equivalent |
+| GPU VRAM | 6GB+ |
 | Network | 20Mbps, <300ms latency to other users |
 | Storage | SSD |
 
@@ -38,8 +39,9 @@ Arbitrarily chose 2021 time-of-release for listed hardware to match a majority o
 |     Component    |    Requirement      |
 |------------------|------------------|
 | CPU | Ryzen 7 5700G, i5-11600K, or equivalent (6+ cores) |
-| GPU | RTX 3070, or equivalent (8GB+ VRAM) |
 | RAM | 16 GB (32 is better) |
+| GPU | RTX 3070, or equivalent |
+| GPU VRAM | 8GB+ |
 | Network | 50Mbps, <300ms latency to other users |
 | Storage | PCI-E Gen3 x4 SSD |
 
@@ -49,5 +51,5 @@ Arbitrarily chose 2021 time-of-release for listed hardware to match a majority o
 | CPU | Maximizing multithreaded performance is most important. Relevant for avoiding hitches while moving around a planet, decreasing load and compile times, etc. |
 | GPU | Will most likely be GPU-limited in terms of raw FPS. Especially in VR. Higher VRAM up to ~16GB will aid in avoiding out-of-memory crashes. |
 | RAM | Can comfortably use 32GB of RAM; 64GB may be necessary for edge cases. |
-| Network | Typically don't need above 50 Mbps, besides for update downloading. |
+| Network | Typically don't need above 50 Mbps, besides for update downloading. Latency to other users impacts multiuser experience but shouldn't directly affect simulation performance. |
 | Storage | Storage read speed matters for avoiding hitches while moving around a planet. Random I/O matters for compile and general use performance. |
