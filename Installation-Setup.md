@@ -1,7 +1,7 @@
 | [Installing Space Teams](Home#installing-space-teams) → Installation & Setup |
 |------------------------------------|
 
-### Up to date for Platform 0.20.0
+### Up to date for Platform 0.20.5
 
 Written by Connor Jakubik
 
@@ -24,7 +24,6 @@ These steps will need to be done in full for every newly downloaded Space Teams 
 01. If you get a Windows Defender SmartScreen "Windows protected your PC" popup, click `More Info`, then `Run anyway`.
 01. If you get a "Windows Firewall has blocked some features of this program" alert for letting Space Teams' connection to our servers through your firewall, press `Allow access`.
 01. You should now be presented with a login screen; follow instructions on screen.
-    01. The web page will say "redirecting back to the app", but this is manual for now; close the page and go back to `SpaceCRAFT`.
 
 > Note: This process will change when we replace the zip download with an installer/updater program.
 
