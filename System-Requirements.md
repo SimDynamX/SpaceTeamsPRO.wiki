@@ -23,7 +23,7 @@ These are the minimum and recommended computer specifications for suitability fo
 
 
 ## Minimum Spec (1080p 30fps)
-Targeting 30fps at 1080p resolution, with minimal crashing. Arbitrarily chose 2021 time-of-release for listed hardware to match a majority of existing computers.
+Arbitrarily chose 2021 time-of-release for listed hardware to match a majority of existing computers.
 
 |     Component    |    Requirement      |
 |------------------|------------------|
@@ -37,7 +37,7 @@ Targeting 30fps at 1080p resolution, with minimal crashing. Arbitrarily chose 20
 Arbitrarily chose 2021 time-of-release for listed hardware to match a majority of existing computers.
 |     Component    |    Requirement      |
 |------------------|------------------|
-| CPU | Ryzen 7 5700G, i3-10105F, or equivalent (4+ cores) |
+| CPU | Ryzen 7 5700G, i5-11600K, or equivalent (6+ cores) |
 | GPU | RTX 3070, or equivalent (8GB+ VRAM) |
 | RAM | 16 GB (32 is better) |
 | Network | 50Mbps, <300ms latency to other users |
@@ -47,7 +47,7 @@ Arbitrarily chose 2021 time-of-release for listed hardware to match a majority o
 |     Component    |    Requirement      |
 |------------------|------------------|
 | CPU | Maximizing multithreaded performance is most important. Relevant for avoiding hitches while moving around a planet, decreasing load and compile times, etc. |
-| GPU | Will most likely be GPU-limited in terms of raw FPS. Especially in VR. |
+| GPU | Will most likely be GPU-limited in terms of raw FPS. Especially in VR. Higher VRAM up to ~16GB will aid in avoiding out-of-memory crashes. |
 | RAM | Can comfortably use 32GB of RAM; 64GB may be necessary for edge cases. |
 | Network | Typically don't need above 50 Mbps, besides for update downloading. |
 | Storage | Storage read speed matters for avoiding hitches while moving around a planet. Random I/O matters for compile and general use performance. |
