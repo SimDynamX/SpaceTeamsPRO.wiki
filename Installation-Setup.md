@@ -15,7 +15,7 @@ These steps will need to be done in full for every newly downloaded Space Teams 
     01. Some customers will be given access to special versions, which will differ from the version on [spaceteamspro.com](https://www.spaceteamspro.com/).
 01. Extract the contents of the `.zip` file inside your `Downloads` folder (or another folder where you can modify files).
     01. If your `Documents` folder is hosted on a network, or you use OneDrive, don't extract the `.zip` there! You may instead extract the `.zip` into `C:\Users\Public\` in order to make sure the Space Teams application files exist locally on your computer.
-    01. Ensure the folder isn't too deep; long file paths will break Windows zip extraction.
+    01. Ensure the folder isn't too deep; long file paths will break Windows zip extraction and the FirstTimeSetup script.
 01. Run the Prerequisites Installer for your OS
     01. Double Click on `SpaceCRAFT/FirstTimeSetup.bat`.
     01. If you get a "Modify Setup" screen with options to `Uninstall` or `Close`, click `Close`->`Yes`.
