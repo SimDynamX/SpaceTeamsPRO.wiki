@@ -7,7 +7,29 @@ Written by Connor Jakubik
 
 ---
 
-These are the minimum and recommended computer specifications for suitability for running Space Teams Pro. These are somewhat untested / unverified; please try running our demo sims to see if your computer is powerful enough for / compatible with Space Teams Pro.
+# System Requirements
+
+## Compatibility (Full Application)
+
+|     Component    |       Requirement       |
+|------------------|:------------------:|
+| Operating System | Windows 10 or 11 |
+| CPU Architecture | x86-64 |
+| GPU / Driver | DirectX 12 (DX11 mode possible) |
+| Internet Access | Authentication / login required on each application start. |
+
+We hope to support Linux for the full STPro application at some point, but that is not currently in active development.
+
+## Compatibility (Compute_Server / Python API Only)
+
+> NOTE: We are not yet releasing STPro for platforms besides Windows. We have Linux and MacOS working internally; please post an Issue if you would like to request a release on a different OS or CPU architecture (without the graphics / interaction client; only Compute_Server / Python API).
+
+|     Component    |       Requirement       |
+|------------------|:------------------:|
+| Operating System | Windows 10 or 11, Linux, MacOS |
+| CPU Architecture | x86-64, ARM64 |
+| GPU / Driver | Unnecessary |
+| Internet Access | Unnecessary |
 
 ## Approximate Storage Needs
 
@@ -21,6 +43,9 @@ These are the minimum and recommended computer specifications for suitability fo
 | Misc Generated Temp Files | ~5 GB |
 | **Total** | 80 GB |
 
+# Hardware Specifications
+
+These are the minimum and recommended computer specifications for suitability for running Space Teams Pro. These are somewhat untested / unverified; please try running our demo sims to see if your computer is powerful enough for / compatible with Space Teams Pro.
 
 ## Minimum Spec (1080p 30fps)
 Arbitrarily chose 2021 time-of-release for listed hardware to match a majority of existing computers. Notably, having less than 8GB of VRAM can cause instability.
