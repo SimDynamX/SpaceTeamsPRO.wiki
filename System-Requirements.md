@@ -32,7 +32,7 @@ Arbitrarily chose 2021 time-of-release for listed hardware to match a majority o
 | GPU | RTX 3050, or equivalent |
 | GPU VRAM | 6GB+ |
 | Network | 20Mbps, <300ms latency to other users |
-| Storage | SSD |
+| Storage | SSD (with DRAM cache) |
 
 ## Recommended Spec (1440p 60fps)
 Arbitrarily chose 2021 time-of-release for listed hardware to match a majority of existing computers.
