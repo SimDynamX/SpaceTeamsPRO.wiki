@@ -37,6 +37,8 @@ The header lettering / numbering is not in a logical sequence in this page in pa
     * I recommend Visual Studio Code <https://code.visualstudio.com/>
 
 # After completing setup
+Open `VS Code` to the `SpaceTeamsPro` installation directory to automatically use our included Python interpreter & get proper code completion for the `spaceteams` python module.
+
 General process for adding or modifying Python behavior in a Space Teams simulation:
 
 01. Editing Python scripts that use the `spaceteams` module to interface with either [SimConfig](The-Sim-Config) / [EntityConfig](The-Entity-Config) objects or [Entities](The-Entity) in a running simulation.
