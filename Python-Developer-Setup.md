@@ -46,5 +46,6 @@ General process for adding or modifying Python behavior in a Space Teams simulat
 01. Run that simulation through one of a number of methods.
 
 ## Further Documentation
-* [How To Start the Platform](How-To-Start-Platform)
+* [How To Start a Sim](How-To-Start-a-Sim)
+* [Making a New Python System](Make-New-Python-System)
 * [Python API Documentation](Python-API-Docs)
