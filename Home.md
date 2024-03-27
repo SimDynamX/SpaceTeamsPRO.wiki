@@ -15,6 +15,7 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 ## Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
 
+01. `2024/03/27` [Sim Config Editor](Sim-Config-Editor)
 01. `2024/03/27` [Make a New Python System](Make-New-Python-System)
 01. `2024/03/25` [Python API Docs](Python-API-Docs)
 01. `2024/03/25` [Python Developer Setup](Python-Developer-Setup)
@@ -51,7 +52,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01.  ☑️ `2023/09/18` [C++ Developer Setup](Cpp-Developer-Setup)
 01.  ✅ `2024/03/25` [Make a New Python System](Make-New-Python-System)
 01.  ✅ `2024/03/25` [Python API Docs](Python-API-Docs)
-01.  ❌ `2024/03/27` [Sim Config Editor](Sim-Config-Editor) ⭐
+01.  🚧 `2024/03/27` [Sim Config Editor](Sim-Config-Editor) ⭐
 
 # Physics and Propagation
 **Explanations of the methods and implementations of our physics and propagation (dynamics integration) systems.**
