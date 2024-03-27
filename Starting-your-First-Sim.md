@@ -5,6 +5,11 @@
 
 Written by Connor Jakubik
 
+Also available in video form: https://www.youtube.com/watch?v=l_yKOjeK99c
+
+> Prerequisites:
+> - https://github.com/SimDynamX/SpaceTeamsPro/wiki/Installation-Setup
+
 ---
 
 This guide will take you through the process to start the Solar System Explorer demo, which is a good first sim to try out in Space Teams.
