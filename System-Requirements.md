@@ -43,6 +43,8 @@ We hope to support Linux for the full STPro application at some point, but that 
 | Misc Generated Temp Files | ~5 GB |
 | **Total** | 80 GB |
 
+---
+
 # Hardware Specifications
 
 These are the minimum and recommended computer specifications for suitability for running Space Teams Pro. These are somewhat untested / unverified; please try running our demo sims to see if your computer is powerful enough for / compatible with Space Teams Pro.
