@@ -55,7 +55,8 @@ Entities are spawned in different ways depending on their type. Different nodes 
     * (Optional) `ParamOverrides`: a param map that you can put parameters in to either overwrite or add onto the loaded template's parameters, including special parameters such as type.
 
 ### `Object`
-  * Uses a `UStaticMesh` (UE4 static mesh - 3D model with a default material applied) as its physical representation.
+  * Uses a `UStaticMesh` (Unreal Engine static mesh - 3D model with a default material applied) as its physical representation.
+  * These static mesh assets are included by SimDynamX into Platform releases.
   * `#Object` required parameters:
     * `Mesh_Path`: a `string` with the results of pasting after doing `Right Click`->`Copy Reference` on a Static Mesh asset in the Content Browser.
   * Uses the `Graphics`/`Scale` parameter to set scale.
