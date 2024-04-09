@@ -11,7 +11,7 @@ Written by Connor Jakubik.
 
 ## What is an Entity?
 
-An `Entity` ([Entity_Base.h](https://github.com/SimDynamX/SC_Platform/blob/master/Compute_Server/server/Entity_Base.h)) is an object in the simulation. An Entity contains Parameters, which define everything there is to know about that Entity. Entities are either defined in the Sim Config or added during the simulation by an `AddEntity` function call.
+An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https://github.com/SimDynamX/SC_Platform/blob/master/Compute_Server/server/Entity_Base.h)) is an object in the simulation. An Entity contains Parameters, which define everything there is to know about that Entity. Entities are either defined in the Sim Config or added during the simulation by an `AddEntity` function call.
 
 `Entity` is a subclass of `GenParamMap` (explained in [The Parameter wiki doc](The-Parameter)). The parameters held in an Entity's ParamMap define the entire sim representation of that Entity.
 
@@ -37,13 +37,15 @@ An `Entity` ([Entity_Base.h](https://github.com/SimDynamX/SC_Platform/blob/maste
 
 # Entity Types
 
-Entities are spawned in different ways depending on their type. Different nodes (client & server programs) in the Platform handle Entity Types differently. The following describes the significance of each Entity Type as specified in a `Sim Config` or `Entity Template` / `Entity Config`. Besides `Assembly`, these only become significant in our Unreal Engine (UE) client program.
+Entities are spawned in different ways depending on their type. Different nodes (client & server programs) in the Platform handle Entity Types differently. The following describes the significance of each Entity Type as specified in a `Sim Config` or `Entity Template` / `Entity Config`. Besides `FromTemplate` and `Assembly`, these only become significant in our Unreal Engine (UE) client program.
 
 ### `Data`
   * Minimal, parameters only.
   * No physical representation in the simulation.
+    * Dynamics functions like `getLocation()`, `setVelocity()`, etc are invalid and will cause an error.
   * No `#Data` parameters section.
   * Any unrecognized Entity type will load as a `Data` type.
+
 ### `FromTemplate`
   * This type only exists for loading purposes; you will never encounter an actual loaded Entity with type `FromTemplate`; only maybe an `EntityConfig`.
   * The name (`#Required`/`Name`) of this FromTemplate Entity will be used in place of the name on the Entity Template that is loaded.
@@ -51,28 +53,33 @@ Entities are spawned in different ways depending on their type. Different nodes 
     * `Source_Path`: a `string` with the filepath (relative to the Platform root directory) to an Entity Config to load.
       * _**(TODO): documentation on Entity Template files.**_
     * (Optional) `ParamOverrides`: a param map that you can put parameters in to either overwrite or add onto the loaded template's parameters, including special parameters such as type.
+
 ### `Object`
   * Uses a `UStaticMesh` (UE4 static mesh - 3D model with a default material applied) as its physical representation.
   * `#Object` required parameters:
     * `Mesh_Path`: a `string` with the results of pasting after doing `Right Click`->`Copy Reference` on a Static Mesh asset in the Content Browser.
   * Uses the `Graphics`/`Scale` parameter to set scale.
+
 ### `Object_Loaded`
   * TEMPORARILY DISABLED AS OF 0.8.2-0.14.0+.
     * In 0.14.0 we implemented a Blueprint quick version of this type. A C++ version that reuses this designation is forthcoming.
   * Uses a runtime-loaded 3D model as its physical representation.
   * `#Object_Loaded` required parameters:
     * `Mesh_Path`: a `string` with the filepath relative to the Platform root directory for where to look for this 3D model to load.
+
 ### `Planet`
   * Procedural-Mesh-Generation Planet.
   * `#Planet` required parameters:
     * There are TONS of required parameters; I recommend using a `FromTemplate` type and pointing its `Source_Path` to a Planet Entity Config.
     * TODO list out the required parameters
+
 ### `BP`
   * Uses a Blueprint subclass of `Entity_Impl` (C++ `AEntity_Impl`) (or subclasses thereof) as its physical representation.
   * Type name can also be `UI`, for backwards compatibility
   * `#BP` required parameters:
     * `BP_Path`: a string with the results of pasting after doing `Right Click`->`Copy Reference` on a Blueprint asset in the Content Browser.
       * _**(NOTE): BP_Path requires you to edit this to remove the `Blueprint'` prefix, and replace the end `'` with `_C`.**_
+
 ### `Pawn`
   * Uses a Blueprint subclass of `Entity_Pawn` (C++ `AEntity_Pawn`) (or subclasses thereof) as its physical representation.
   * This entity can be possessed by a user, and assuming things are set up correctly (usually by a PreSimConfigurator), this Entity will work properly in a multiuser simulation.
@@ -83,6 +90,7 @@ Entities are spawned in different ways depending on their type. Different nodes 
     * `Is_Possessed`: a bool, set to `false` initially, that tracks whether any of the clients in a multiuser sim have taken ownership of this pawn.
     * `Username`: a string, set to `"(No User)"` initially, that indicates the username of the client that takes ownership of this pawn.
     * `GraphicsFrame`: an EntityRef to the Entity which this Pawn uses the body-fixed frame of as a Graphics Frame. More details in [reference frames docs](ReferenceFrames).
+
 ### `Assembly`
   * This (WIP) type is similar to a `FromTemplate` type, except this `Assembly`-type Entity will be kept during the simulation.
   * Upon spawning its subparts, this Assembly will hold `EntityRef` parameters to them in each of the `#Assembly`/`Subparts`/`<subpart name>`/`Ref` locations.
