@@ -12,7 +12,7 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 
 ***
 
-## Most Recent Additions/Changes
+### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
 
 01. `2024/03/27` [Sim Config Editor](Sim-Config-Editor)
