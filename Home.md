@@ -24,11 +24,14 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01. `2024/01/30` [Installation & Setup](Installation-Setup)
 
 ***
+
 - ### **Pages with** ⭐ **next to them are "required reading" to work with Space Teams.**
 - **Pages with** ❌ **next to them have not yet been written.**
 - **Pages with** 🚧 **next to them need additional work.**
 - **Pages with** ☑️ **next to them are likely to be in a good state, at least for the time of writing.**
 - **Pages with** ✅ **next to them have been recently updated (~2 months).**
+
+# [Link to Video Tutorials](https://youtube.com/playlist?list=PLV9n3IHgy_dSeCxDTIylxtgIZdH4Ybdsu&si=RT1WyOikx9cuVDvj) ⭐
 
 # Installing Space Teams
 01.  ✅ `2024/03/24` [System Requirements](System-Requirements)
