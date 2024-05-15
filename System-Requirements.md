@@ -31,7 +31,7 @@ We hope to support Linux and MacOS for the full STPro application at some point,
 | GPU / Driver | Unnecessary |
 | Internet Access | Unnecessary |
 
-## Approximate Storage Needs
+## Approximate Storage Needs (as of v0.20.3)
 
 |     Component    |       Size       |
 |------------------|:------------------:|
