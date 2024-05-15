@@ -18,7 +18,7 @@ Written by Connor Jakubik
 | GPU / Driver | DirectX 12 (DX11 mode possible) |
 | Internet Access | Authentication / login required on each application start. |
 
-We hope to support Linux for the full STPro application at some point, but that is not currently in active development.
+We hope to support Linux and MacOS for the full STPro application at some point, but that is not currently in active development.
 
 ## Compatibility (Compute_Server / Python API Only)
 
