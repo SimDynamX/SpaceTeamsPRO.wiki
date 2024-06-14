@@ -15,13 +15,11 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
 
+01. `2024/06/13` [How to Start a Sim](How-To-Start-a-Sim)
 01. `2024/03/27` [Sim Config Editor](Sim-Config-Editor)
 01. `2024/03/27` [Make a New Python System](Make-New-Python-System)
 01. `2024/03/25` [Python API Docs](Python-API-Docs)
 01. `2024/03/25` [Python Developer Setup](Python-Developer-Setup)
-01. `2024/03/24` [System Requirements](System-Requirements)
-01. `2024/03/18` [Timekeeping](Timekeeping)
-01. `2024/01/30` [Installation & Setup](Installation-Setup)
 
 ***
 
@@ -34,13 +32,13 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 # [Link to Video Tutorials](https://youtube.com/playlist?list=PLV9n3IHgy_dSeCxDTIylxtgIZdH4Ybdsu&si=RT1WyOikx9cuVDvj) ⭐
 
 # Installing Space Teams
-01.  ✅ `2024/03/24` [System Requirements](System-Requirements)
-01.  ✅ `2024/01/30` [Installation & Setup](Installation-Setup) ⭐
-01.  ✅ `2024/01/30` [Starting your First Sim](Starting-your-First-Sim) ⭐
+01.  ☑️ `2024/03/24` [System Requirements](System-Requirements)
+01.  ☑️ `2024/01/30` [Installation & Setup](Installation-Setup) ⭐
+01.  ☑️ `2024/01/30` [Starting your First Sim](Starting-your-First-Sim) ⭐
 
 # The Fundamentals
 **Explanation of the building blocks of a Space Teams Platform simulation.**
-01.  ✅ `2024/01/30` [How to Start a Sim](How-To-Start-a-Sim) ⭐
+01.  ✅ `2024/06/13` [How to Start a Sim](How-To-Start-a-Sim) ⭐
 01.  ☑️ `2024/01/22` [Space Teams Platform Simulation Structure](Sim-Structure) ⭐
 01.  ☑️ `2023/01/25` [The Parameter](The-Parameter) ⭐
 01.  ☑️ `2023/01/25` [The Entity / Entity Types](The-Entity) ⭐
@@ -51,15 +49,15 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 # Simulation Development Workflow
 ### 0. **FAQ:** Issues marked [question](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=label%3Aquestion+) and [FAQ](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=+label%3AFAQ+)
 01.  ❌ `2023/00/00` [Making Sim Configs](Making-Sim-Configs) ⭐
-01.  ✅ `2024/03/25` [Python Developer Setup](Python-Developer-Setup)
+01.  ☑️ `2024/03/25` [Python Developer Setup](Python-Developer-Setup)
 01.  ☑️ `2023/09/18` [C++ Developer Setup](Cpp-Developer-Setup)
-01.  ✅ `2024/03/25` [Make a New Python System](Make-New-Python-System)
-01.  ✅ `2024/03/25` [Python API Docs](Python-API-Docs)
+01.  ☑️ `2024/03/25` [Make a New Python System](Make-New-Python-System)
+01.  ☑️ `2024/03/25` [Python API Docs](Python-API-Docs)
 01.  🚧 `2024/03/27` [Sim Config Editor](Sim-Config-Editor) ⭐
 
 # Physics and Propagation
 **Explanations of the methods and implementations of our physics and propagation (dynamics integration) systems.**
-01.  ✅ `2024/03/18` [Timekeeping](Timekeeping)
+01.  ☑️ `2024/03/18` [Timekeeping](Timekeeping)
 01.  ☑️ `2023/10/19` [ReferenceFrames](ReferenceFrames) ⭐
 
 # Publications / Theses
