@@ -1,7 +1,7 @@
 | [Installing Space Teams](Home#installing-space-teams) → System Requirements |
 |------------------------------------|
 
-### Up to date for Platform 0.22.0
+### Up to date for Platform 0.23.0
 
 Written by Connor Jakubik
 
