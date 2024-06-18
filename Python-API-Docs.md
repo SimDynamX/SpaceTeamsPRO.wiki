@@ -1,6 +1,15 @@
 | [Simulation Development Workflow](Home#simulation-development-workflow) → Python API Docs |
 |------------------------------------|
 
+### Up to date for Platform 0.23.0
+
+Written by Connor Jakubik
+
+> Prerequisites:
+> - https://github.com/SimDynamX/SpaceTeamsPro/wiki/Python-Developer-Setup
+
+---
+
 # `spaceteams` Python Library
 We took most of the functionality that is available to sim developers in C++ and exposed it in a Python API as well. The sim developer can write a python script that is started as a Python System, where the script connects to a sim and interacts with it similarly to a C++ System.
 
