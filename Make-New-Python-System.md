@@ -1,7 +1,7 @@
 | [Simulation Development Workflow](Home#simulation-development-workflow) → Make a New Python System |
 |------------------------------------|
 
-### Up to date for Platform 0.20.5
+### Up to date for Platform 0.23.0
 
 Written by Connor Jakubik
 
