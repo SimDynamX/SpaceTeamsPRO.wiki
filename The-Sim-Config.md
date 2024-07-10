@@ -9,7 +9,7 @@ Written by Connor Jakubik.
 
 # The Sim Config
 
-> TODO for page version update to 0.18.0:
+> TODO for page version update to 0.24.1:
 > - IncludeSims
 > - J2000Frame
 > - GraphicsFrame
@@ -18,6 +18,10 @@ Written by Connor Jakubik.
 > - StartDateTAI
 > - EndDateTAI
 > - Pawn Graphics Frame
+> - Core vs Local assets?
+> - System FreqType
+> - Valid characters for param keys
+> - Other things from 0.18.0 through 0.24.1?
 
 The Simulation Configuration file, or Sim Config for short, is a [`JSON`-formatted](https://www.json.org/json-en.html) text file that holds a simulation's Entities, Systems, and their initial conditions. This sim config is intended to represent the entirety of the initial state and settings of a simulation. This way, changes to a simulation such as tweaking a coefficient or adding another Entity are localized in one file, and not in compiled code.
 
