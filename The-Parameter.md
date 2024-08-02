@@ -64,7 +64,7 @@ This is the list of Space Teams valid Parameter types:
 
 ## `GenParam`
 
-Params are implemented in C++ through the `GenParam` class ([GenParam.h](https://github.tamu.edu/SpaceCRAFT/Platform/blob/master/Compute_Server/server/CoreTypes/GenParam.h)). `GenParam` objects use polymorphism to cleanly handle holding a "generic" value. All `GenParam` objects have a common set of shared functionality, which means they can be handled in a common way externally.
+Params are implemented in C++ through the `GenParam` class ([GenParam.h](https://github.com/SimDynamX/SC_Platform/blob/master/Compute_Server/server/CoreTypes/GenParam.h)). `GenParam` objects use polymorphism to cleanly handle holding a "generic" value. All `GenParam` objects have a common set of shared functionality, which means they can be handled in a common way externally.
 
 > A few of the features `GenParam` ensures exist for all param types:
 > * Store and check assumed param type when accessed.
@@ -94,7 +94,7 @@ Here's an example of a dictionary (in this case, a JSON object):
 }
 ```
 
-`GenParamMap` ([ParamMap.h](https://github.tamu.edu/SpaceCRAFT/Platform/blob/master/Compute_Server/server/CoreTypes/ParamMap.h)) is pretty much a C++ `map<string, GenParam>` with a bunch of extra functionality. On top of mapping string keys to `GenParam` values, `GenParamMap` provides an interface of `HasParam`/`GetParam`/`SetParam`/`AddParam`/`DeleteParam` functions that handle the "hard parts" of error-handling, thread-safety, change-tracking, and more. Using a `GenParamMap` or one of its subclasses, you can read and modify parameter values as well as handle the "extra work" required to implement higher-level features such as replicating changes to all other computers in a simulation.
+`GenParamMap` ([ParamMap.h](https://github.com/SimDynamX/SC_Platform/blob/master/Compute_Server/server/CoreTypes/ParamMap.h)) is pretty much a C++ `map<string, GenParam>` with a bunch of extra functionality. On top of mapping string keys to `GenParam` values, `GenParamMap` provides an interface of `HasParam`/`GetParam`/`SetParam`/`AddParam`/`DeleteParam` functions that handle the "hard parts" of error-handling, thread-safety, change-tracking, and more. Using a `GenParamMap` or one of its subclasses, you can read and modify parameter values as well as handle the "extra work" required to implement higher-level features such as replicating changes to all other computers in a simulation.
 
 Most of the time, you'll be using `GenParamMap`s subclasses (like `Entity` or `System`), but all of them have the same Param interface. Here is an example of this interface in action. We assume here that there is an already constructed `GenParamMap` "`pmap`" that we can access with the pointer `GenParamMap* pmap`.
 ```c++
