@@ -73,7 +73,7 @@ This is an empty Sim Config. Sim Configs without a `"meta"` field are assumed to
 
 ## `"IncludeSims"`
 
-
+> WIP
 
 ## `"DataManager" : { "SimEntity"`
 
@@ -264,7 +264,7 @@ The "behavior" of a simulation will always be handled by Systems, but the Sim Co
   * If a System is set inactive by something later on, no further updates will run on that System until it is reactivated.
 * The `"Inst_Parameters"` are very similar to Entity parameters. These are accessible through `GetInstParam<type>(string key)` (or the equivalent functions without `Inst`) inside the System, and use the Generic Parameter interface. These should be used as a means of configuring a System with state values like Timescale, current date/time, etc. Anything you can do with Entity parameters, you can do with System Instance parameters too, including nesting and EntityRef parameters.
 
-# Entities
+## `"DataManager": { "entities"`
 All of the objects in your simulation will be Entities, spawned from the specifications given by each Entity declaration in the Sim Config. Each Entity gets parsed by both the Server and Unreal, but they do very different things with the data.
 
 ### Example: DataManager portion of Big_V2.json (Schema version 2.0.0)
@@ -541,13 +541,11 @@ All of the objects in your simulation will be Entities, spawned from the specifi
 * "Name": Identifier for an Entity.
 * "Systems": JSON Array of Nametags of Systems to apply to this Entity.
 
-The Directional Light in UE4 is handled by finding the first (last?) Entity with the parameter "IsSimLightSource": true, then using that Entity's location compared to the UE4 origin for the light direction. If no entity is found with that parameter true, the light direction does not change.
+The Directional Light in _SpaceCRAFT_ is handled by finding the first Entity with the parameter `"IsSimLightSource": true`, then using that Entity's location compared to the graphics origin for the light direction. If no entity is found with that parameter true, the light direction does not change.
 
 ### Schema 2.0.0 Entity sim config structure
-```json
-"entities": [
-```
-* In the "entities" section
+> WIP
+
 ```json
             {
                 "#Required": {
@@ -619,6 +617,8 @@ Most of the time, there will be another required section that is dependent on `T
 ---
 
 # Parameters
+> WIP
+
 Each Entity has its own list of Parameters and their initial values. They are a key-value pair with a string for the key and one of a few formats for the value. 
 ```json
 {
