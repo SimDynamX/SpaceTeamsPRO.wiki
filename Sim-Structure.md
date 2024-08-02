@@ -1,7 +1,7 @@
 | [The Fundamentals](Home#the-fundamentals) → Sim Structure |
 |------------------------------------|
 
-### Up to date for Platform 0.18.0
+### Up to date for Platform 0.24.1
 
 Written by Connor Jakubik
 
@@ -9,17 +9,29 @@ Written by Connor Jakubik
 
 # Summary
 
-The Space Teams Platform source code is a large, complex project, but the portions of the software that the user is meant to interact with are built to follow intuitive design patterns. Space Teams uses an architecture somewhat similar to the [Entity-Component-System (ECS) pattern](https://en.wikipedia.org/wiki/Entity_component_system). Space Teams Entities are unique objects representing something that exists in the simulation. Space Teams Parameters are similar to ECS components. Parameters hold all the **state** of the simulation, in key-value ParamMap data structures. Parameters can hold values of all variable types, including arrays, nested parameter maps, references to Entities, and more. Each Entity has parameters Space Teams Systems hold all of the **behavior** of the simulation. Systems are applied to Entities, and they typically have zero or very few dependencies on other Systems.
+The Space Teams Platform source code is a large, complex project, but the portions of the software that the user is meant to interact with are built to follow intuitive design patterns. Space Teams uses an architecture somewhat similar to the [Entity-Component-System (ECS) pattern](https://en.wikipedia.org/wiki/Entity_component_system). Space Teams Entities are unique objects representing something that exists in the simulation. Space Teams Parameters are similar to ECS components. 
+
+Parameters hold all the **state** of the simulation, in key-value ParamMap data structures. Parameters can hold values of all variable types, including arrays, nested parameter maps, references to Entities, and more. Each Entity has parameters that describe its properties such as mass, location, and graphics representation. Space Teams programs constantly read and affect these parameters to compute and show the simulation.
+
+Space Teams Systems are pieces of code that hold all of the **behavior** of the simulation. Systems are applied to Entities, and during simulation execution they affect the parameters of the entities to evolve the simulation over time. Systems typically have zero or very few dependencies on other Systems, meaning they can be specialized to a certain environmental effect (e.g. gravity), physical process (e.g. heat transfer), analysis computation (e.g. logging telemetry), or autonomous logic (e.g. path-planning) which can be applied on any Entity.
 
 # Simulation Software Components
 
 The Space Teams Platform is structured as a distributed system of programs, where the simulation data is replicated on all programs, and modifications to simulation state are transmitted to other programs to be eventually consistent. The _Compute_Server_ is where all C++-defined simulation behaviors (C++ Systems) are executed. _SpaceCRAFT_, the Unreal Engine client program, is where any 3D graphics and sim interaction happens, including flat-screen and VR. Additional programs are started for things such as Python Systems. In all programs in the Platform, a copy of all of the Entities / Parameters exists. The general assumption for programs is that they can treat their copy of the simulation Entities and Parameters as the up-to-date current state of the simulation, as the change-replication happens in the background.
 
-Any number of programs can join a simulation, which is agnostic to their properties besides being "another program". This means all Space Teams simulations are multiuser simulations, with zero modifications required, because one Unreal client and a Compute_Server is basically the same as an arbitrary number of Unreal clients being connected.
+Any number of programs can join a simulation, which is agnostic to their properties besides being "another program". This means all Space Teams simulations are multiuser simulations, with zero modifications required compared to single-user, because one Unreal client and a Compute_Server is basically the same as an arbitrary number of Unreal clients being connected.
 
-To write simulation behavior in C++, a user duplicates our template System subclass through a tool to establish all the boilerplate code, then writes code inside the `load()`, `init()`, `update()` and other System member functions that will be called by the Compute_Server in a thread specific to that System during the simulation.
+Space Teams Pro provides web services to authenticate users, manage Orgs, and provide easy methods for hosting multiuser simulations. Org access controls permissions for uploaded files, multiuser session joining, and other online details.
 
-For writing simulation behavior in Python instead of C++, Space Teams includes a Python API library. This library encapsulates most of the functionality of the Compute_Server. The Python scripts that use it are 100% "normal" Python, as opposed to "embedded" python scripting where you can't install pip packages. We include a Python executable of a particular version (accessible in windows as `.\sc_python.bat`) alongside our application because we don't make prebuilt Python API versions for more than that one version. Python System scripts are spun off from the Compute_Server with special configuration options in order to connect to the running sim.
+## Non-Programmer User interfaces
+
+The user can create and edit simulations, upload and configure sim assets such as 3D models, and host/browse/join multiuser sim sessions all from the _SpaceCRAFT_ unreal client program. The simulation editing tools are similar to those used to create games, but they are specialized for spaceflight simulation needs such as orbit adjustment, snapping objects to a planet's surface at a latitude/longitude, setting up reference frames, navigating to objects extremely far from one another, etc. The user can work with local files as well as using Space Teams' git tools for collaborative work.
+
+## Programmer User interfaces
+
+To write simulation behavior in C++, a user duplicates our template System subclass through a tool to establish all the boilerplate code, then writes code inside the `load()`, `init()`, `update()` and other System member functions that will be called by the Compute_Server in a thread specific to that System during the simulation. The build system for Systems is CMake, and we compile to the C++20 standard. The user is free to link external libraries that are already present in Space Teams or that they include inside their self-contained packages.
+
+For writing simulation behavior in Python instead of C++, Space Teams includes a Python API library. This library encapsulates most of the functionality of the Compute_Server. The Python scripts that use it are 100% "normal" Python, as opposed to "embedded" python scripting where you can't install pip packages. We include the installer for a particular version of Python alongside our application because we can't easily build Python API versions for more than that one version. Our install/setup scripts create a python Virtual Environment in your `AppData/Local/SimDynamX/STPro/Versions/.../py` folder, which is set up with our baseline set of python packages like numpy. Python System script processes are spun off from the Compute_Server process using `.\sc_python.bat` (for Windows) with special configuration options in order to connect to the running sim. The user can install more pip packages through `.\sc_python_pip.bat install ____`.
 
 # Timekeeping
 The Space Teams Platform has special requirements for timekeeping. During a multiuser simulation, it must be possible to:
@@ -42,6 +54,10 @@ Space Teams differs from other simulation platforms in that it has no "main loop
 This approach maximizes the benefits of a distributed-systems architecture by allowing programs and threads to independently contribute to the simulation, and never wait on other programs. This also represents reality well by closely matching a real-world complex scenario with independent physical processes, device microcontrollers, and control loops. Want to run a System in a realtime sim at 100,000 Hz? It's possible in Space Teams.
 
 The price of this parallelism is it requires threadsafe and asynchronously-replicated data structures to accomplish, which are much harder to develop than basic object-oriented data structures. Space Teams has a very well-matured solution to this in the GenParamMap data structure and related backend netcode.
+
+## Deterministic Mode
+
+There are nondeterministic results in the typical async simulation, where Systems are relying on the thread scheduler and sleep-times to trigger their updates. The results from sim to sim can differ within reasonable error or in some cases corrupted by a lapse in true update frequency due to either high sim timescale or high/irregular computation time per update cycle. To address this, Space Teams has a deterministic mode, which uses the same exact simulation code but replaces the system-clock timing with a deterministic scheduled-ahead sequence of updates. This then runs the simulation as fast as possible on a single thread, jumping directly from one system-update to the next, with the assumed-time jumping accordingly. This does not yet have a mechanism to work with sim behavior written in Python Systems as those are external processes not operating in lock-step with the Compute_Server, but read-only Python Systems will function as expected.
 
 # Globals
 
