@@ -1,7 +1,7 @@
 | [The Fundamentals](Home#the-fundamentals) → The Sim Config |
 |------------------------------------|
 
-### Up to date for Platform 0.10.0.
+### Up to date for Platform 0.24.1.
 
 Written by Connor Jakubik.
 
@@ -15,12 +15,9 @@ Written by Connor Jakubik.
 
 > TODO for page version update to 0.24.1:
 > - IncludeSims
-> - J2000Frame
 > - GraphicsFrame
 > - Dynamics/IsRebaseCenter
 > - deprecated Advanced Parameters
-> - StartDateTAI
-> - EndDateTAI
 > - Pawn Graphics Frame
 > - Core vs Local assets?
 > - System FreqType
@@ -31,9 +28,13 @@ The Simulation Configuration file, or Sim Config for short, is a [`JSON`-formatt
 
 The sim config JSON format maps directly to the ParamMap representation of Entity and System parameters that will exist in the simulation. It also may contain references to other assets such as other Sim Configs, Entity Configs, and assets to be loaded during the simulation.
 
-### An Empty Sim Config
+Besides where noted, all of these correspond to Schema Version 2.0.0, which means the syntax uses our 2.0.0 parser. We plan to at some point make a 3.0.0 sim config schema, and maintain ways to upgrade a 2.0.0 sim config to the latest schema.
 
-This is an empty Sim Config, with schema version 2.0.0. Sim Configs without a `"meta"` field are assumed to be schema version 1.0.0 (deprecated). This here is the bare minimum to constitute a simulation. If `UseCurrentTime` is `true`, `StartDateTAI` can be omitted as well.
+# Sim Config Components
+
+## An Empty Sim Config
+
+This is an empty Sim Config. Sim Configs without a `"meta"` field are assumed to be schema version 1.0.0 (deprecated). This here is the bare minimum to constitute a simulation. If `UseCurrentTime` is `true`, `StartDateTAI` can be omitted as well.
 
 ```json
 {
@@ -47,14 +48,6 @@ This is an empty Sim Config, with schema version 2.0.0. Sim Configs without a `"
 	"IncludeSims": [
 		
 	],
-	"SystemManager": {
-		"Systems": [
-
-		],
-		"Taskflows": [
-
-		]
-	},
 	"DataManager": {
 		"SimEntity": {
 			"Time": {
@@ -66,11 +59,109 @@ This is an empty Sim Config, with schema version 2.0.0. Sim Configs without a `"
 		"entities": [
 			
 		]
+	},
+	"SystemManager": {
+		"Systems": [
+
+		],
+		"Taskflows": [
+
+		]
 	}
 }
 ```
 
-# Systems
+## `"IncludeSims"`
+
+
+
+## `"DataManager" : { "SimEntity"`
+
+The SimEntity is a globally accessible Entity, made specifically to contain simulation-wide configuration settings like Time.
+
+Here is an example SimEntity from the `SolarSystem` base sim.
+```json
+		"SimEntity": {
+			"Time": {
+				"UseCurrentTime": false,
+				"Timescale": 1.0,
+				"StartDateTAI": [ "timestamp", "2025-01-12T23:54:49.000000Z" ]
+			},
+			"CelestialObjects":
+			{
+				"Sun":		["EntityRef", "Sun"],
+				"Mercury": 	["EntityRef", "Mercury"],
+				"Venus": 	["EntityRef", "Venus"],
+				"Earth": 	["EntityRef", "Earth"],
+				"Moon": 	["EntityRef", "Moon"],
+				"Mars": 	["EntityRef", "Mars"],
+				"Phobos": 	["EntityRef", "Phobos"],
+				"Deimos": 	["EntityRef", "Deimos"],
+				"Jupiter": 	["EntityRef", "Jupiter"],
+				"Saturn": 	["EntityRef", "Saturn"],
+				"Titan": 	["EntityRef", "Titan"],
+				"Uranus": 	["EntityRef", "Uranus"],
+				"Neptune": 	["EntityRef", "Neptune"],
+				"Pluto": 	["EntityRef", "Pluto"],
+				"Charon": 	["EntityRef", "Charon"],
+				"Eros": 	["EntityRef", "Eros"],
+				"Vesta": 	["EntityRef", "Vesta"]
+			},
+			"GraphicsFrame": ["EntityRef", "Earth"],
+			"J2000Frame": ["EntityRef", "SSB"]
+		},
+```
+
+In the `SimEntity` object...
+```json
+		"SimEntity": {
+```
+We have no Name, Type, or Systems field unlike the other Entities. The SimEntity will always be of type `Data`. `Data` entities still exist in the client application but don't have any spatial/visual significance. They're just data containers.
+```json
+			"Time": {
+				"UseCurrentTime": false,
+				"Timescale": 1.0,
+				"StartDateTAI": [ "timestamp", "2022-10-01T00:00:00.000000Z" ]
+			},
+```
+
+The Time structure here consists of an option to use the current real-life time, a number for timescale (can be negative), and a date-time structure for use if `"UseCurrentTime": false`. This time right here is 2022 October 1st, 00:00:00. This is in the TAI time standard, which you can use various online conversion tools to convert UTC or other timezones into. The `"EndDateTAI"` parameter is an optional timestamp parameter. If you have `EndDateTAI`, your sim will be stopped if the sim time is greater than this end time. Otherwise, your sim will continue until something else stops the sim.
+
+```json
+			"CelestialObjects":
+			{
+				"Sun":		["EntityRef", "Sun"],
+				"Mercury": 	["EntityRef", "Mercury"],
+				"Venus": 	["EntityRef", "Venus"],
+				"Earth": 	["EntityRef", "Earth"],
+				"Moon": 	["EntityRef", "Moon"],
+				"Mars": 	["EntityRef", "Mars"],
+				"Phobos": 	["EntityRef", "Phobos"],
+				"Deimos": 	["EntityRef", "Deimos"],
+				"Jupiter": 	["EntityRef", "Jupiter"],
+				"Saturn": 	["EntityRef", "Saturn"],
+				"Titan": 	["EntityRef", "Titan"],
+				"Uranus": 	["EntityRef", "Uranus"],
+				"Neptune": 	["EntityRef", "Neptune"],
+				"Pluto": 	["EntityRef", "Pluto"],
+				"Charon": 	["EntityRef", "Charon"],
+				"Eros": 	["EntityRef", "Eros"],
+				"Vesta": 	["EntityRef", "Vesta"]
+			},
+			"GraphicsFrame": ["EntityRef", "Earth"],
+			"J2000Frame": ["EntityRef", "SSB"]
+```
+
+Here we have several parameters that each do different things in the sim. For all sims, a `J2000Frame` EntityRef is required to enable core functionality for establishing the J2000 / ICRF reference frame in the sim, which is used for things like rotating the star rendering. You won't have to worry about this parameter if you include one of the Base Sims. The `GraphicsFrame` EntityRef in the SimEntity is subordinate to the same parameter in a `Pawn`, but if the same parameter does not exist in the currently-possessed Pawn, `GraphicsFrame` sets the frame for the graphical programs in the sim to use as their coordinate basis.
+
+The other parameters here are sim-specific but for some reason or another are placed in the SimEntity to be globally accessible. "CelestialObjects" is an array of EntityRefs that makes it easy to reference all the major celestial bodies in the `SolarSystem` base sim. This `SolarSystem` sim config, or one of the other Base Sims configs, are meant to be used as an `IncludeSim` to set up the solar system digital twin for the simulation. Because it's referenced as an IncludeSim instead of copy pasted, sims that use it can inherit updates.
+
+```json
+		},
+```
+End of the SimEntity.
+
+## `"SystemManager"` - Systems and Taskflows
 The "behavior" of a simulation will always be handled by Systems, but the Sim Config is where the user specifies which Systems are needed and how each System instance is configured. System code only runs in the single, heavily parallel multithreaded Compute_Server process that is started with the simulation, with the exception of Python systems. We have planned functionality to federate (distribute) System-running tasks to other processes and computers.
 
 ### Example: SystemManager portion of a simulation
@@ -171,7 +262,7 @@ The "behavior" of a simulation will always be handled by Systems, but the Sim Co
   * If `"Active": true` or `"Active"` is not specified, the System will run its init functions right away on sim startup, and then continue to update.
   * If `"Active": false`, the System will not start immediately. If something ends up activating the System later, it will init if it hasn't already, then it will proceed to update.
   * If a System is set inactive by something later on, no further updates will run on that System until it is reactivated.
-* The `"Inst_Parameters"` are very similar to Entity parameters. These are accessible through `GetInstParam<type>(string key)` inside the System, and use the Generic Parameter interface. These should be used as a means of configuring a System with state values like Timescale, current date/time, etc. Anything you can do with Entity parameters, you can do with System Instance parameters too, including nesting and EntityRef parameters.
+* The `"Inst_Parameters"` are very similar to Entity parameters. These are accessible through `GetInstParam<type>(string key)` (or the equivalent functions without `Inst`) inside the System, and use the Generic Parameter interface. These should be used as a means of configuring a System with state values like Timescale, current date/time, etc. Anything you can do with Entity parameters, you can do with System Instance parameters too, including nesting and EntityRef parameters.
 
 # Entities
 All of the objects in your simulation will be Entities, spawned from the specifications given by each Entity declaration in the Sim Config. Each Entity gets parsed by both the Server and Unreal, but they do very different things with the data.
@@ -524,42 +615,6 @@ Most of the time, there will be another required section that is dependent on `T
   ```c++
   string this_got_ParameterValue1 = anEntity->GetParam<string>({""NestedMap1","NestedMap2","NestedMap3","NestedMap4","NestedMap5","ParameterKey1"});
   ```
-
-### Schema 2.0.0 SimEntity
-
-The SimEntity is a globally accessible Entity, made specifically to contain simulation-wide configuration settings like Time.
-
-```json
-"SimEntity": {
-```
-In the `SimEntity` object on `DataManager`...
-```json
-		"#Required": {
-			"Systems": []
-		},
-```
-We have the same required parameters as any other entity, except no Name or Type is needed.
-
-The SimEntity can have Systems applied to it too.
-
-The SimEntity will always be of type `Data`. `Data` entities still exist in the client application but don't have any spatial/visual significance. They're just data containers.
-```json
-		"Time": {
-			"UseCurrentTime": false,
-			"Timescale": 1.0,
-			"dateYear": [ "int32", 2022 ],
-			"dateMonth": [ "int32", 10 ],
-			"dateDay": [ "int32", 1 ],
-			"dateHour": [ "int32", 0 ],
-			"dateMinute": [ "int32", 0 ],
-			"dateSecond": [ "double", 0.0 ]
-		}
-```
-The Time structure here consists of an option to use the current real-life time, a number for timescale (can be negative), and a date-time structure for use if `"UseCurrentTime": false`. This time right here is 2022 October 1st, 00:00:00. Leap seconds are handled by going to 23:59:60 on the clock instead of 00:00:00. This is in the TAI time standard, which you can use various online conversion tools to convert UTC or other timezones into.
-```json
-	},
-```
-End of the SimEntity.
 
 ---
 
