@@ -26,6 +26,8 @@ Written by Connor Jakubik.
 
 The Simulation Configuration file, or Sim Config for short, is a [`JSON`-formatted](https://www.json.org/json-en.html) text file that holds a simulation's Entities, Systems, and their initial conditions. This sim config is intended to represent the entirety of the initial state and settings of a simulation. This way, changes to a simulation such as tweaking a coefficient or adding another Entity are localized in one file, and not in compiled code.
 
+When the sim starts, all of the parameters and other data in the sim config are applied to the simulation's copy of the Entities and Systems, and from then on any param value modifications are done to the sim objects, not to the Sim Config. A running sim can be saved to a new Sim Config.
+
 The sim config JSON format maps directly to the ParamMap representation of Entity and System parameters that will exist in the simulation. It also may contain references to other assets such as other Sim Configs, Entity Configs, and assets to be loaded during the simulation.
 
 Besides where noted, all of these correspond to Schema Version 2.0.0, which means the syntax uses our 2.0.0 parser. We plan to at some point make a 3.0.0 sim config schema, and maintain ways to upgrade a 2.0.0 sim config to the latest schema.
