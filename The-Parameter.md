@@ -1,7 +1,7 @@
 | [The Fundamentals](Home#the-fundamentals) → The Parameter |
 |------------------------------------|
 
-### Up to date for Platform 0.23.0
+### Up to date for Platform 0.24.1
 
 Written by Connor Jakubik.
 
@@ -57,7 +57,7 @@ This is the list of Space Teams valid Parameter types:
   * This is a special param type, which is a dynamic-size array of a certain other param type.
 * `map`
   * Explained lower on this page.
-* See more details where `SCVarType` is mentioned in [CoreSCTypes.h](https://github.tamu.edu/SpaceCRAFT/Platform/blob/master/Compute_Server/server/CoreTypes/CoreSCTypes.h).
+* See more details where `SCVarType` is mentioned in [CoreSCTypes.h](https://github.com/SimDynamX/SC_Platform/blob/master/Compute_Server/server/CoreTypes/CoreSCTypes.h).
   * `enum SCVarType` defines the whole list of Param types
   * `SCVarTypeToName` shows the mapping between `SCVarType` enum values and their corresponding labels (which are what is used to define a param type on the human-facing parts of the Platform)
   * `SCVarTypeToName_CppFormat` shows the mapping between `SCVarType` enum values and their corresponding C++ class (which is what you use for the C++ template argument)
