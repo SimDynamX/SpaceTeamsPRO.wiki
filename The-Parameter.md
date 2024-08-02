@@ -219,8 +219,6 @@ Entity::owned other_en = entity->GetParam<SC_EntityRef>("SomeOtherEntity").lock(
 double mass = other_en->GetParam<double>("Mass");
 ```
 
-There currently (v0.14.0) might be weirdness with any `ParamArray<SC_EntityRef>` that gets modified during a simulation.
-
 # ParamArrays
 
 ## Creating Dynamic Arrays
