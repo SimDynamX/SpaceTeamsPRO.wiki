@@ -229,9 +229,9 @@ Param accessor functions also use C++ templates based on the array element type,
 1. Start with an empty array and add the members onto it
 ```c++
 GenParamArray<double>* my_array = new GenParamArray<double>;
-my_array.push_back(0.0);
-my_array.push_back(1.0);
-my_array.push_back(42.0);
+my_array->push_back(0.0);
+my_array->push_back(1.0);
+my_array->push_back(42.0);
 // my_array now contains [ 0.0, 1.0, 42.0 ]
 ```
 
