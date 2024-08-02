@@ -1,7 +1,7 @@
 | [Simulation Development Workflow](Home#simulation-development-workflow) → Python Developer Setup |
 |------------------------------------|
 
-### Up to date for Platform 0.20.5
+### Up to date for Platform 0.24.1
 
 Written by Connor Jakubik
 
