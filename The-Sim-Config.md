@@ -25,50 +25,49 @@ Written by Connor Jakubik.
 
 The Simulation Configuration file, or Sim Config for short, is a [`JSON`-formatted](https://www.json.org/json-en.html) text file that holds a simulation's Entities, Systems, and their initial conditions. This sim config is intended to represent the entirety of the initial state and settings of a simulation. This way, changes to a simulation such as tweaking a coefficient or adding another Entity are localized in one file, and not in compiled code.
 
-The sim config JSON format maps directly to the ParamMap representation of Entity and System parameters that will exist in the simulation.
+The sim config JSON format maps directly to the ParamMap representation of Entity and System parameters that will exist in the simulation. It also may contain references to other assets such as other Sim Configs, Entity Configs, and assets to be loaded during the simulation.
 
 ### An Empty Sim Config
 
-This is an empty Sim Config, with schema version 2.0.0. Sim Configs without a `"meta"` field are assumed to be schema version 1.0.0 (deprecated).
+This is an empty Sim Config, with schema version 2.0.0. Sim Configs without a `"meta"` field are assumed to be schema version 1.0.0 (deprecated). This here is the bare minimum to constitute a simulation. If `UseCurrentTime` is `true`, `StartDateTAI` can be omitted as well.
 
 ```json
 {
-    "meta": {
-        "schemaversion_major": 2,
-        "schemaversion_minor": 0,
-        "schemaversion_patch": 0,
-        "Title": "Example Empty Sim Config",
-        "Description": "",
-        "LastEditingProgram": "N/A",
-        "LastEditedWhen": "N/A"
-    },
-    "SystemManager": {
-        "Systems": [
-        ],
-	"Taskflows": [
-	]
-    },
-    "DataManager": {
-	"SimEntity": {
-		"Time": {
-			"UseCurrentTime": false,
-			"Timescale": 1.0,
-			"dateYear": [ "int32", 2022 ],
-			"dateMonth": [ "int32", 10 ],
-			"dateDay": [ "int32", 1 ],
-			"dateHour": [ "int32", 0 ],
-			"dateMinute": [ "int32", 0 ],
-			"dateSecond": [ "double", 0.0 ]
-		}
+	"meta": {
+		"schemaversion_major": 2,
+		"schemaversion_minor": 0,
+		"schemaversion_patch": 0,
+		"Title": "Example Empty Sim Config",
+		"Description": ""
 	},
-        "entities": [
-        ]
-    }
+	"IncludeSims": [
+		
+	],
+	"SystemManager": {
+		"Systems": [
+
+		],
+		"Taskflows": [
+
+		]
+	},
+	"DataManager": {
+		"SimEntity": {
+			"Time": {
+				"UseCurrentTime": false,
+				"Timescale": 1.0,
+				"StartDateTAI": [ "timestamp", "2022-10-01T00:00:00.000000Z" ]
+			}
+		},
+		"entities": [
+			
+		]
+	}
 }
 ```
 
 # Systems
-The "behavior" of a simulation will always be handled by Systems, but the Sim Config is where the user specifies which Systems are needed and how each System instance is configured. The Systems are not currently being read by the UE4 client, but may be in the future for reference purposes. System code only runs in the Server.
+The "behavior" of a simulation will always be handled by Systems, but the Sim Config is where the user specifies which Systems are needed and how each System instance is configured. System code only runs in the single, heavily parallel multithreaded Compute_Server process that is started with the simulation, with the exception of Python systems. We have planned functionality to federate (distribute) System-running tasks to other processes and computers.
 
 ### Example: SystemManager portion of a simulation
 
@@ -171,7 +170,7 @@ The "behavior" of a simulation will always be handled by Systems, but the Sim Co
 * The `"Inst_Parameters"` are very similar to Entity parameters. These are accessible through `GetInstParam<type>(string key)` inside the System, and use the Generic Parameter interface. These should be used as a means of configuring a System with state values like Timescale, current date/time, etc. Anything you can do with Entity parameters, you can do with System Instance parameters too, including nesting and EntityRef parameters.
 
 # Entities
-Unless you do some odd stuff in Unreal Engine, all of the objects in your simulation will be Entities, spawned from the specifications given by each Entity declaration in the Sim Config. Each Entity gets parsed by both the Server and Unreal, but they do very different things with the data.
+All of the objects in your simulation will be Entities, spawned from the specifications given by each Entity declaration in the Sim Config. Each Entity gets parsed by both the Server and Unreal, but they do very different things with the data.
 
 ### Example: DataManager portion of Big_V2.json (Schema version 2.0.0)
 
@@ -576,3 +575,26 @@ Each Entity has its own list of Parameters and their initial values. They are a 
 ```
 
 These values given in the Sim Config determine what Parameter Type the Parameter is. If an integer or floating point number is used, that parses as a Double. If a Boolean is used, that parses as bool. If a string is used, that parses as a string. Finally, if an array (`[......]`) is used, it parses differently. The way we have coded our JSON decoder means that the Array type is how we define the rest of the possible types. The first index of that array holds a string with the value type like doubleV3 (3-vector of double). The remaining indices are used for the initial value(s) of that type.
+
+---
+# Deprecated syntax
+## Sim start time as separate integers (Schema 2.0.0)
+This syntax is still allowed for now (0.24.1) but is deprecated and will be removed in a future schema.
+```json
+{
+    "DataManager": {
+	"SimEntity": {
+		"Time": {
+			"UseCurrentTime": false,
+			"Timescale": 1.0,
+			"dateYear": [ "int32", 2022 ],
+			"dateMonth": [ "int32", 10 ],
+			"dateDay": [ "int32", 1 ],
+			"dateHour": [ "int32", 0 ],
+			"dateMinute": [ "int32", 0 ],
+			"dateSecond": [ "double", 0.0 ]
+		}
+	}
+    }
+}
+```
