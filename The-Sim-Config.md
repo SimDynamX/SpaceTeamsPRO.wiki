@@ -13,10 +13,6 @@ Written by Connor Jakubik.
 
 # The Sim Config
 
-> TODO for page version update to 0.24.1:
-> - deprecated Advanced Parameters
-> - Core vs Local assets?
-
 The Simulation Configuration file, or Sim Config for short, is a [`JSON`-formatted](https://www.json.org/json-en.html) text file that holds a simulation's Entities, Systems, and their initial conditions. This sim config is intended to represent the entirety of the initial state and settings of a simulation. This way, changes to a simulation such as tweaking a value or adding another Entity are localized in one file, and not in compiled code.
 
 When the sim starts, all of the parameters and other data in the sim config are applied to the simulation's copy of the Entities and Systems, and from then on any param value accesses and modifications are done to those Entities and Systems, not to the Sim Config. A running sim can be saved to a new Sim Config.
@@ -579,6 +575,21 @@ ParamArrays are defined by a similar syntax. For multi-element values such as ve
 }
 ```
 
+---
+
+# Asset Paths
+An "asset" is a file that is managed by Space Teams for loading into a simulation. When referencing a filepath for another asset such as an included sim or an `EntityConfig` `Source` in a FromTemplate type, the path can be relative to one of a few separate asset directories. `Core` assets correspond to the installation directory of Space Teams, `Local` assets correspond to the `C:/Users/<yourself>/AppData/Local/SimDynamX/STPro/Assets` folder, and more asset directory types may be added in the future.
+
+## `Core/` starting directory for various types of assets
+- Sim Config specified by command line or sim config browsing
+  - `Core` top dir: `Installation Dir/Compute_Server`
+  - In sim config browsing UI, for core files, also omit `/packages`
+- Included sim configs
+  - `Core` top dir: `Installation Dir`
+- Entity Configs / Assembly Subparts / FromTemplate Type
+  - `Core` top dir: `Installation Dir`
+- Python and C++ System `Source`
+  - `Core` top dir: `Installation Dir/Compute_Server/packages`
 
 ---
 # Deprecated syntax
