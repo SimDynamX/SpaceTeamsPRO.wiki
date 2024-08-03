@@ -35,6 +35,9 @@ An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https:
 01. Class `EntityComp` is a subclass of both `Entity_Base` and UE class `UComponent`
 01. An `EntityComp` is applied to base Entity `AActor`-subclass classes like `AEntity_Impl` and `AEntity_Pawn`.
 
+## Entity Common Parameters
+`#Required`/`Name`
+
 # Entity Types
 
 Entities are spawned in different ways depending on their type. Different nodes (client & server programs) in the Platform handle Entity Types differently. The following describes the significance of each Entity Type as specified in a `Sim Config` or `Entity Template` / `Entity Config`. Besides `FromTemplate` and `Assembly`, these only become significant in our Unreal Engine (UE) client program.
