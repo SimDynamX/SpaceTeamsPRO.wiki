@@ -1,7 +1,7 @@
 | [The Fundamentals](Home#the-fundamentals) → The Entity / Entity Types |
 |------------------------------------|
 
-### Up to date for Platform 0.24.1
+### Up to date for Platform 0.25.0
 
 Written by Connor Jakubik.
 
@@ -22,7 +22,7 @@ An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https:
     * UUID (Universally Unique Identifier)
     * constant per Entity
 01. `string name`
-    * We do not yet know if we're going to specify this to be unique. At the moment, Entities only need to have a unique name in the Sim Config (for EntityRef assignment purposes). Discussion here: https://github.com/SimDynamX/SC_Platform/issues/660.
+    * We do not yet know if we're going to specify this to be unique. At the moment, Entities only need to have a unique name in the Sim Config (for EntityRef assignment purposes). Internal developer discussion here: https://github.com/SimDynamX/SC_Platform/issues/660.
     * constant per Entity
 01. `string type`
     * This type affects how this Entity is spawned.
@@ -35,8 +35,55 @@ An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https:
 01. Class `EntityComp` is a subclass of both `Entity_Base` and UE class `UComponent`
 01. An `EntityComp` is applied to base Entity `AActor`-subclass classes like `AEntity_Impl` and `AEntity_Pawn`.
 
-## Entity Common Parameters
-`#Required`/`Name`
+---
+
+# Entity Common Parameters
+## Basic 
+- `#Required`/`Name` (string)
+  - Sets the `name` on the Entity.
+- `#Required`/`Type` (string)
+  - Sets the `type` on the Entity.
+- `#Required`/`Systems` (JSON array of string)
+  - Not parsed as a parameter; used only in the Sim Config. Assigns Systems on this Entity.
+  - Unused in an EntityConfig (as of v0.25.0)
+
+## Dynamics
+- `Dynamics`/`PropagationType` (string)
+  - Sets what PropagationType the Entity uses.
+  - Default is NoPropagation.
+  - > WIP
+- `Dynamics`/`IsRebaseCenter` (bool)
+  - Also aliased as `Dynamics`/`ControlledObject`.
+  - Deprecated as of v0.25.0.
+  - Set one entity as true for this to have coordinate rebasing be centered around it.
+
+### Necessary for all PropagationTypes besides NoPropagation
+- `Dynamics`/`ResidentFrame` (EntityRef)
+  - Chooses a body-fixed frame of an Entity to be the coordinate basis to express all dynamics parameters on this Entity.
+  - For example, if you set a ResidentFrame of Mars for an entity, and set its location to [1 * Mars Radius, 0, 0], the Entity will start at 0, 0 Latitude/Longitude.
+- `Location`, `Rotation`, `Velocity`, `AngVelocity`, `Acceleration`, `AngAcceleration`
+  - All of type `doubleV3` besides `Rotation` which is `doubleV4`
+  - These are the state parameters of an Entity.
+  - Usually these are not directly get/set; use Reference Frame-aware Entity getLocation, getRotation, setLocation, setRotation, etc functions instead.
+
+### Necessary for RigidBodyPropagator
+- `Dynamics`/`Mass` (double)
+- `Dynamics`/`Inertia_BodyFixed` (doubleM3x3)
+- `Dynamics`/`Force` (doubleV3)
+- `Dynamics`/`Torque` (doubleV3)
+- `Dynamics`/`Impulses` (array, doubleV3)
+
+## Graphics
+- `Graphics`/`RenderFar`
+  - > WIP
+- `Graphics`/`IsLightSource`
+  - > WIP
+- `Graphics`/`Scale`
+  - > WIP
+- `Graphics`/`VisualRadius`
+  - > WIP
+
+---
 
 # Entity Types
 
@@ -93,7 +140,7 @@ Entities are spawned in different ways depending on their type. Different nodes 
     * `Role_Name`: a string, how this Pawn appears on a Role Picker.
     * `Is_Possessed`: a bool, set to `false` initially, that tracks whether any of the clients in a multiuser sim have taken ownership of this pawn.
     * `Username`: a string, set to `"(No User)"` initially, that indicates the username of the client that takes ownership of this pawn.
-    * `GraphicsFrame`: an EntityRef to the Entity which this Pawn uses the body-fixed frame of as a Graphics Frame. More details in [reference frames docs](ReferenceFrames).
+    * `GraphicsFrame`: an EntityRef to the Entity which this Pawn uses the body-fixed frame of as a Graphics Frame. If you possess (switch control to) this pawn, the Graphics Frame will be changed to match this Entity. More details in [reference frames docs](ReferenceFrames).
 
 ### `Assembly`
   * This (WIP) type is similar to a `FromTemplate` type, except this `Assembly`-type Entity will be kept during the simulation.
@@ -108,4 +155,4 @@ Entities are spawned in different ways depending on their type. Different nodes 
         * `Socket`: an `int32` that denotes which of the parent's sockets the subpart occupies, and is -1 if the subpart does not occupy a socket.
         * `Attachment`: a `string` that matches one of a set of possible ways this subpart is attached to its parent: (TODO).
 
-We may add more Entity types in the future. The variable type for the `type` field is a string, so unrecognized types on a certain client can still be parsed correctly.
+We may add more Entity types in the future. The variable type for the `type` field is a string, so unfamiliar entity types on a certain client program can still be parsed without error.
