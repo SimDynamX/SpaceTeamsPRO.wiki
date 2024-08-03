@@ -1,7 +1,7 @@
 | [The Fundamentals](Home#the-fundamentals) → The Entity / Entity Types |
 |------------------------------------|
 
-### Up to date for Platform 0.18.0
+### Up to date for Platform 0.24.1
 
 Written by Connor Jakubik.
 
