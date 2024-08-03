@@ -5,6 +5,10 @@
 
 Written by Connor Jakubik.
 
+> Prerequisites:
+> - https://github.com/SimDynamX/SpaceTeamsPro/wiki/Sim-Structure
+> - https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Parameter
+
 ---
 
 # The Entity
