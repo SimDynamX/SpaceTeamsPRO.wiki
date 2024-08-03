@@ -58,30 +58,41 @@ An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https:
   - Set one entity as true for this to have coordinate rebasing be centered around it.
 
 ### Necessary for all PropagationTypes besides NoPropagation
-- `Dynamics`/`ResidentFrame` (EntityRef)
+- `Dynamics`/`ResidentFrame` (`EntityRef`)
   - Chooses a body-fixed frame of an Entity to be the coordinate basis to express all dynamics parameters on this Entity.
-  - For example, if you set a ResidentFrame of Mars for an entity, and set its location to [1 * Mars Radius, 0, 0], the Entity will start at 0, 0 Latitude/Longitude.
+  - For example, if you set a ResidentFrame of Mars for an entity, and set its location to [1.1 * Mars Radius, 0, 0], the Entity will start at 0,0 Latitude/Longitude above the surface.
 - `Location`, `Rotation`, `Velocity`, `AngVelocity`, `Acceleration`, `AngAcceleration`
   - All of type `doubleV3` besides `Rotation` which is `doubleV4`
-  - These are the state parameters of an Entity.
+  - These are the state parameters of an Entity. They are used in combination with their sim timestamp to extrapolate the state of an Entity.
   - Usually these are not directly get/set; use Reference Frame-aware Entity getLocation, getRotation, setLocation, setRotation, etc functions instead.
 
 ### Necessary for RigidBodyPropagator
-- `Dynamics`/`Mass` (double)
-- `Dynamics`/`Inertia_BodyFixed` (doubleM3x3)
-- `Dynamics`/`Force` (doubleV3)
-- `Dynamics`/`Torque` (doubleV3)
-- `Dynamics`/`Impulses` (array, doubleV3)
+- `Dynamics`/`Mass` (`double`)
+  - Body mass
+  - Default: 1 kg
+- `Dynamics`/`Inertia_BodyFixed` (`doubleM3x3`)
+  - Body inertia tensor
+  - Default: 1-meter homogenous sphere with Mass
+- `Dynamics`/`Force` (`doubleV3`)
+  - > WIP
+- `Dynamics`/`Torque` (`doubleV3`)
+  - > WIP
+- `Dynamics`/`Impulses` (`array, doubleV3`)
+  - > WIP
 
 ## Graphics
-- `Graphics`/`RenderFar`
-  - > WIP
-- `Graphics`/`IsLightSource`
-  - > WIP
-- `Graphics`/`Scale`
-  - > WIP
-- `Graphics`/`VisualRadius`
-  - > WIP
+- `Graphics`/`RenderFar` (`bool`)
+  - Not yet implemented.
+- `Graphics`/`IsLightSource` (`bool`)
+  - Only should be true for the main light source entity in the sim. Usually this is the Sun.
+  - Default: `false`
+- `Graphics`/`Scale` (double)
+  - Scale multiplier from original dimensions.
+  - Used only by Entity Type `Object` for now (v0.25.0).
+  - Default: `1.0`
+- `Graphics`/`VisualRadius_m` (`double`)
+  - Visual radius of this object in meters.
+  - Default: (no value; user-defined behavior)
 
 ---
 
