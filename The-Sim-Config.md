@@ -1,7 +1,7 @@
 | [The Fundamentals](Home#the-fundamentals) → The Sim Config |
 |------------------------------------|
 
-### Up to date for Platform 0.24.1.
+### Up to date for Platform 0.25.0.
 
 Written by Connor Jakubik.
 
@@ -15,10 +15,7 @@ Written by Connor Jakubik.
 
 > TODO for page version update to 0.24.1:
 > - deprecated Advanced Parameters
-> - Pawn Graphics Frame
 > - Core vs Local assets?
-> - Valid characters for param keys
-> - Other things from 0.18.0 through 0.24.1?
 
 The Simulation Configuration file, or Sim Config for short, is a [`JSON`-formatted](https://www.json.org/json-en.html) text file that holds a simulation's Entities, Systems, and their initial conditions. This sim config is intended to represent the entirety of the initial state and settings of a simulation. This way, changes to a simulation such as tweaking a value or adding another Entity are localized in one file, and not in compiled code.
 
@@ -166,7 +163,7 @@ The Time structure here consists of an option to use the current real-life time,
 			"J2000Frame": ["EntityRef", "SSB"]
 ```
 
-Here we have several parameters that each do different things in the sim. For all sims, a `J2000Frame` EntityRef is required to enable core functionality for establishing the J2000 / ICRF reference frame in the sim, which is used for things like rotating the star rendering. You won't have to worry about this parameter if you include one of the Base Sims. The `GraphicsFrame` EntityRef in the SimEntity is subordinate to the same parameter in a `Pawn`, but if the same parameter does not exist in the currently-possessed Pawn, `GraphicsFrame` sets the frame for the graphical programs in the sim to use as their coordinate basis.
+Here we have several parameters that each do different things in the sim. For all sims, a `J2000Frame` EntityRef is required to enable core functionality for establishing the J2000 / ICRF reference frame in the sim, which is used for things like rotating the star rendering. You won't have to worry about this parameter if you include one of the Base Sims. The `GraphicsFrame` EntityRef in the SimEntity is subordinate to the same parameter in a `Pawn`, but if the same parameter does not exist in the currently-possessed Pawn, `GraphicsFrame` sets the frame for the graphical programs in the sim to use as their coordinate basis. More information about Pawn GraphicsFrame: https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Entity#pawn.
 
 The other parameters here are sim-specific but for some reason or another are placed in the SimEntity to be globally accessible. "CelestialObjects" is an array of EntityRefs that makes it easy to reference all the major celestial bodies in the `SolarSystem` base sim.
 
@@ -348,6 +345,7 @@ This example is used for testing of parameter reading, so it uses most of the pa
     }
 }
 ```
+> NOTE: Advanced Parameters are currently deprecated but their functionality may be reintroduced in a later version of the Platform (since v0.25.0).
 
 ### Syntax for Entity in a Sim Config (Schema 2.0.0)
 ```json
@@ -367,9 +365,9 @@ This example is used for testing of parameter reading, so it uses most of the pa
 * `"Type"` affects how this Entity is spawned. 
 * `"Systems"` is a JSON array of System nametags for the Systems that apply to this Entity.
 
-All values, with the one exception of the `"#Required": { "Systems"` array, are loaded as parameters on that Entity (as of v0.24.1).
+All values, with the one exception of the `"#Required": { "Systems"` array, are loaded as parameters on that Entity (as of v0.25.0).
 
-For all Entity types besides `"Data"`, there will be another required section that is dependent on `Type`. It will be named the same as the value of Type, so `Planet`-type Entities will have a `#Planet` nested param map for configuring planet-specific properties. Information on Entity Types and their necessary parameters is here: https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Entity#entity-types
+For all Entity types besides `"Data"`, there will be another required section that is dependent on `Type`. It will be named the same as the value of Type, so `Planet`-type Entities will have a `#Planet` nested param map for configuring planet-specific properties. Information on Entity Types and their necessary parameters is here: https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Entity#entity-types.
 
 The further data on an Entity is the rest of the Parameters:
 
@@ -533,23 +531,54 @@ The "behavior" of a simulation will always be handled by Systems, but the Sim Co
 ---
 
 # Parameters
-> WIP
-
-Each Entity has its own list of Parameters and their initial values. They are a key-value pair with a string for the key and one of a few formats for the value. 
+For both Entities and Systems, initial parameter values are defined in Sim Configs and Entity Configs, which are saved to JSON-formatted files. The ParamMap JSON format holds a nested map set of Parameters and their initial values. They are a key-value pair with a string for the key and one of a few formats for the value. 
 ```json
 {
-"key": "value of some sort",
-"this_is_parsed_as_double": 10,
-"this2_is_parsed_as_double": 10.0,
-"this3_is_parsed_as_double": 10.0e6,
-"this_is_parsed_as_string": "hello",
-"this_is_parsed_as_bool": true,
-"this_is_parsed_as_integer": ["int32", 55],
-"this_is_parsed_as_EntityRef": ["EntityRef", "NameOfOtherEntityInThisSimConfig"]
+	"key": "value of some sort",
+	"this_is_parsed_as_double": 10,
+	"this2_is_parsed_as_double": 10.0,
+	"this3_is_parsed_as_double": 10.0e6,
+	"this_is_parsed_as_string": "hello",
+	"this_is_parsed_as_bool": true,
+	"this_is_parsed_as_integer": ["int32", 55],
+	"this_is_parsed_as_EntityRef": ["EntityRef", "NameOfOtherEntityInThisSimConfig"]
 }
 ```
 
-These values given in the Sim Config determine what Parameter Type the Parameter is. If an integer or floating point number is used, that parses as a Double. If a Boolean is used, that parses as bool. If a string is used, that parses as a string. Finally, if an array (`[......]`) is used, it parses differently. The way we have coded our JSON decoder means that the Array type is how we define the rest of the possible types. The first index of that array holds a string with the value type like doubleV3 (3-vector of double). The remaining indices are used for the initial value(s) of that type.
+## Parameter Keys
+For high performance in the core code of Space Teams, we have decided to set limitations on parameter keys that allow us to encode them into 64-bit hash values. The first 6 characters, each with 6 bits, are reproducible from the 64-bit hash. 
+
+Valid characters for param keys are limited to (in sorting order):
+- `#`
+- `0`-`9`
+- `A`-`Z` and `a`-`z` 
+  - interleaved to alphabetize without case sensitivity (AaBbCd...)
+- `_`
+
+The remaining 28 bits after the 36-bit reversible section are taken up by a rolling polynomial hash of the rest of the letters in the string, which provides deterministic and mostly-unique values. This means that only the first 6 characters of a param key are guaranteed to sort properly and be unique, but typical use of Space Teams where key length is under ~16 characters is likely to never run into an issue with two different key strings hashing to the same value.
+
+## Parameter Values
+
+For certain common param value types, the type is inferred instead of needing to specify the type explicitly. If an integer or floating point number is used in JSON, that parses as a `double` param value. If a Boolean is used in JSON, that parses as a `bool` param value. If a string is used, that parses as a `string` param value. 
+
+For all other parameter types, using array notation is required. The first element of the JSON array is a string with the value type. The remaining elements are used for the initial value of that type.
+```json
+{
+	"this_is_parsed_as_integer": ["int32", 55],
+	"doubleV3_example": ["doubleV3", 55, 100.5, -0.2e6],
+}
+```
+
+ParamArrays are defined by a similar syntax. For multi-element values such as vectors, nested JSON arrays are used.
+```json
+{
+	"empty_array_example": ["array", "int32"],
+	"array_of_integer_example": ["array", "int32", 55],
+	"array_of_integer_example2": ["array", "int32", 55, 70, -4],
+	"array_of_doubleV3_example": ["array", "doubleV3", [55, 100.5, -0.2e6], [55, 100.5, -0.2e6], [55, 200.7, -0.2e6]]
+}
+```
+
 
 ---
 # Deprecated syntax
