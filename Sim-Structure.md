@@ -1,7 +1,7 @@
 | [The Fundamentals](Home#the-fundamentals) → Sim Structure |
 |------------------------------------|
 
-### Up to date for Platform 0.24.1
+### Up to date for Platform 0.25.0
 
 Written by Connor Jakubik
 
