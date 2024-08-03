@@ -1,7 +1,7 @@
 | [The Fundamentals](Home#the-fundamentals) → The Sim Config |
 |------------------------------------|
 
-### Up to date for Platform 0.25.0.
+### Up to date for Platform 0.25.0
 
 Written by Connor Jakubik.
 
