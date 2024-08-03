@@ -14,19 +14,15 @@ Written by Connor Jakubik.
 # The Sim Config
 
 > TODO for page version update to 0.24.1:
-> - IncludeSims
-> - GraphicsFrame
-> - Dynamics/IsRebaseCenter
 > - deprecated Advanced Parameters
 > - Pawn Graphics Frame
 > - Core vs Local assets?
-> - System FreqType
 > - Valid characters for param keys
 > - Other things from 0.18.0 through 0.24.1?
 
-The Simulation Configuration file, or Sim Config for short, is a [`JSON`-formatted](https://www.json.org/json-en.html) text file that holds a simulation's Entities, Systems, and their initial conditions. This sim config is intended to represent the entirety of the initial state and settings of a simulation. This way, changes to a simulation such as tweaking a coefficient or adding another Entity are localized in one file, and not in compiled code.
+The Simulation Configuration file, or Sim Config for short, is a [`JSON`-formatted](https://www.json.org/json-en.html) text file that holds a simulation's Entities, Systems, and their initial conditions. This sim config is intended to represent the entirety of the initial state and settings of a simulation. This way, changes to a simulation such as tweaking a value or adding another Entity are localized in one file, and not in compiled code.
 
-When the sim starts, all of the parameters and other data in the sim config are applied to the simulation's copy of the Entities and Systems, and from then on any param value modifications are done to the sim objects, not to the Sim Config. A running sim can be saved to a new Sim Config.
+When the sim starts, all of the parameters and other data in the sim config are applied to the simulation's copy of the Entities and Systems, and from then on any param value accesses and modifications are done to those Entities and Systems, not to the Sim Config. A running sim can be saved to a new Sim Config.
 
 The sim config JSON format maps directly to the ParamMap representation of Entity and System parameters that will exist in the simulation. It also may contain references to other assets such as other Sim Configs, Entity Configs, and assets to be loaded during the simulation.
 
@@ -75,7 +71,23 @@ This is an empty Sim Config. Sim Configs without a `"meta"` field are assumed to
 
 ## `"IncludeSims"`
 
-> WIP
+This is an array of asset paths to other Sim Configs that you are "including" in your sim. The way this works is the Entities and Systems defined in the included sims are combined with those of the sim config that is including them.
+
+> NOTE: There is not yet a functionality to deduplicate Entity names between simulations, so try to avoid overly common names for entities, or names that correspond with existing names like Earth.
+
+Here is an example from the `SolarSystemExplorer` sim:
+```json
+	"IncludeSims": [
+		"Core/Compute_Server/packages/BaseSims/SolarSystem.json",
+		"Core/Compute_Server/packages/BaseSims/SolarSystemLabels.json"
+	],
+```
+
+The `SolarSystem` sim config, or one of the other Base Sims configs like `EarthMoonSun`, are meant to be used as an `IncludeSim` to set up the solar system digital twin for the simulation. Because it's referenced as an IncludeSim instead of having its objects copy pasted, sims that use it can inherit updates that are made to the base sim without modifications themselves. The included Base Sims are all in `Core/Compute_Server/packages/BaseSims`, but any sim config can be included in another sim config as long as circular dependencies are avoided.
+
+`SolarSystem` has all of the planets and moons in the sim, and assigns the `Spicy` System to all of those. `Spicy` is set to be a _Singleton_ System (duplicate definitions in included sims are merged with it), so we can also define and assign `Spicy` inside other including or included sim configs.
+
+`SolarSystemLabels` adds optional holographic labels to major celestial bodies, and also uses `Spicy` to place them.
 
 ## `"DataManager" : { "SimEntity"`
 
@@ -127,7 +139,7 @@ We have no Name, Type, or Systems field unlike the other Entities. The SimEntity
 			},
 ```
 
-The Time structure here consists of an option to use the current real-life time, a number for timescale (can be negative), and a date-time structure for use if `"UseCurrentTime": false`. This time right here is 2022 October 1st, 00:00:00. This is in the TAI time standard, which you can use various online conversion tools to convert UTC or other timezones into. The `"EndDateTAI"` parameter is an optional timestamp parameter. If you have `EndDateTAI`, your sim will be stopped if the sim time is greater than this end time. Otherwise, your sim will continue until something else stops the sim.
+The Time structure here consists of an option to use the current real-life time, a number for timescale (can be negative), and a date-time structure for use if `"UseCurrentTime": false`. This time right here is 2022 October 1st, 00:00:00. This is in the TAI time standard (UTC minus leapseconds), which you can convert UTC or other timezones to through various online conversion tools. The `"EndDateTAI"` parameter is an optional timestamp parameter. If you have `EndDateTAI`, your sim will be stopped if the sim time is greater than this end time. Otherwise, your sim will continue until something else stops the sim.
 
 ```json
 			"CelestialObjects":
@@ -156,137 +168,22 @@ The Time structure here consists of an option to use the current real-life time,
 
 Here we have several parameters that each do different things in the sim. For all sims, a `J2000Frame` EntityRef is required to enable core functionality for establishing the J2000 / ICRF reference frame in the sim, which is used for things like rotating the star rendering. You won't have to worry about this parameter if you include one of the Base Sims. The `GraphicsFrame` EntityRef in the SimEntity is subordinate to the same parameter in a `Pawn`, but if the same parameter does not exist in the currently-possessed Pawn, `GraphicsFrame` sets the frame for the graphical programs in the sim to use as their coordinate basis.
 
-The other parameters here are sim-specific but for some reason or another are placed in the SimEntity to be globally accessible. "CelestialObjects" is an array of EntityRefs that makes it easy to reference all the major celestial bodies in the `SolarSystem` base sim. This `SolarSystem` sim config, or one of the other Base Sims configs, are meant to be used as an `IncludeSim` to set up the solar system digital twin for the simulation. Because it's referenced as an IncludeSim instead of copy pasted, sims that use it can inherit updates.
+The other parameters here are sim-specific but for some reason or another are placed in the SimEntity to be globally accessible. "CelestialObjects" is an array of EntityRefs that makes it easy to reference all the major celestial bodies in the `SolarSystem` base sim.
 
 ```json
 		},
 ```
 End of the SimEntity.
 
-## `"SystemManager"` - Systems and Taskflows
-The "behavior" of a simulation will always be handled by Systems, but the Sim Config is where the user specifies which Systems are needed and how each System instance is configured. System code only runs in the single, heavily parallel multithreaded Compute_Server process that is started with the simulation, with the exception of Python systems. We have planned functionality to federate (distribute) System-running tasks to other processes and computers.
-
-### Example: SystemManager portion of a simulation
-
-```json
-{
-	"SystemManager": {
-		"Systems": [
-			{
-				"Nametag": "SDCC_Setup",
-				"Active": true,
-				"Source": "SDCC_2020/bin/SDCC_Setup",
-				"Type": "TaskflowTask",
-				"Frequency": 1.0,
-				"Inst_Parameters": {
-					"timescale": 1.0
-				}
-			},
-			{
-				"Nametag": "ISS_Trajectory",
-				"Active": true,
-				"Source": "ISS_Orbit/bin/Satellite",
-				"Type": "TaskflowTask",
-				"Frequency": 100.0,
-				"Inst_Parameters": {
-					"timescale": 1.0,
-					"UseRealTelemetry": false,
-					"UseExistingLocation": true
-				}
-			},
-			{
-				"Nametag": "Point_NegZ_At_Earth",
-				"Active": true,
-				"Source": "PointAt/bin/PointAt",
-				"Type": "TaskflowTask",
-				"Frequency": 200.0,
-				"Inst_Parameters": {
-					"PointedAtName": "Earth",
-					"AxisToPointWith": "-z",
-					"UseSecondConstraint": true,
-					"SecondConstraintMode": "VelocityDirection",
-					"SecondConstraintAxis": "x"
-				}
-			},
-			{
-				"Nametag": "Data_Monitor",
-				"Active": true,
-				"Source": "Data_Monitor/bin/Data_Monitor_3",
-				"Type": "Data",
-				"Frequency": 15.0,
-				"Inst_Parameters": {
-				}
-			},
-			{
-				"Nametag": "Spicy",
-				"Source": "Spicy/bin/Spicy",
-				"Type": "TaskflowTask",
-				"Frequency": 100.0,
-				"Inst_Parameters": {
-					"timescale": 1.0,
-					"UseCurrentTime": true
-				}
-			}
-		],
-		"Taskflows": [
-			{
-				"Nametag": "OrbitalMotion",
-				"Active": true,
-				"Type": "DependencyGraph",
-				"Frequency": 100.0,
-				"Systems": [
-					"SDCC_Setup",
-					"Spicy",
-					"ISS_Trajectory"
-				],
-				"Dependencies": [
-					["SDCC_Setup","before","Spicy"],
-					["Spicy","before","ISS_Trajectory"]
-				]
-			}
-		]
-	},
-```
-
-* The `"Nametag"` field should be used for giving the System a short but identifiable name, which is then used for assigning that System instance to Entities. For example, if I was using the Data_Monitor_2 System, I may make the Nametag just "Data_Monitor". This allows the user to change out the Source of a System while keeping the same Nametag on the assigned Entities.
-* The `"Source"` field is for the path to the compiled binary of a System. The path is relative from inside the `Compute_Server/packages/` directory. This binary file is a Dynamically Loaded Library (.dll) AKA Shared Object (.so), which is made when the System is compiled. SpaceCRAFT tries to load the DLL, and reports to the console output if the loading fails.
-* The `"Type"` field is used to specify how a System is set up, and if it is a special variant of System.
-  * Types:
-    * `"Normal"` - `C++`-code System that compiled along with the SpaceCRAFT build; normal.
-    * `"Internal"` - `C++`-code System that is normal except for having extended access to core SpaceCRAFT code. These libraries require full SpaceCRAFT Compute_Server source code access to compile/recompile. Use this type only if you know what you are doing; the access you get violates core SpaceCRAFT architecture principles in order to provide what amount to "admin tools".
-      * Subclass of `Internal_System`
-    * `"Lua"` - `lua`-script System that starts an interpreter that executes a given `.lua` script at "Source", with access to the SpaceCRAFT Lua API.
-      * You don't make another C++ file for this; just the `.lua` script in a `/src` directory.
-    * `"Python"` - python-script System that starts another process that executes a given `.py` script at "Source", with access to the SC_Compute_Server Python API.
-    * `"TaskflowTask"` - A Normal System which has its normal update cycle replaced by special update ordering in a Taskflow with other Systems. This is most often arranged in a `"DependencyGraph"` Taskflow, where dependencies between Systems are specified and all Systems run as asynchronously as possible with the exception of the dependencies.
-* The `"Frequency"` field is for specifying a target update rate (in Hz) for the System to attempt to hit. This is how often the update() function will be called in your System. Warnings will appear if your System spends too long in the update() to fit within the allotted period.
-* The `"Active"` field specifies if the System init and update functions run. 
-  * If `"Active": true` or `"Active"` is not specified, the System will run its init functions right away on sim startup, and then continue to update.
-  * If `"Active": false`, the System will not start immediately. If something ends up activating the System later, it will init if it hasn't already, then it will proceed to update.
-  * If a System is set inactive by something later on, no further updates will run on that System until it is reactivated.
-* The `"Inst_Parameters"` are very similar to Entity parameters. These are accessible through `GetInstParam<type>(string key)` (or the equivalent functions without `Inst`) inside the System, and use the Generic Parameter interface. These should be used as a means of configuring a System with state values like Timescale, current date/time, etc. Anything you can do with Entity parameters, you can do with System Instance parameters too, including nesting and EntityRef parameters.
-
 ## `"DataManager": { "entities"`
-All of the objects in your simulation will be Entities, spawned from the specifications given by each Entity declaration in the Sim Config. Each Entity gets parsed by both the Server and Unreal, but they do very different things with the data.
+All of the objects in your simulation will be Entities, spawned from the specifications given by each Entity declaration in the Sim Config. Each Entity gets parsed by the Compute_Server, SpaceCRAFT, and other Space Teams programs, but they do very different things with the data.
 
-### Example: DataManager portion of Big_V2.json (Schema version 2.0.0)
+### Example: `entities` array from Big_V2.json (Schema version 2.0.0)
+This example is used for testing of parameter reading, so it uses most of the parameter types with dummy values.
 
 ```json
 {
     "DataManager": {
-        "SimEntity": 
-        {
-            "Time": {
-                "UseCurrentTime": true,
-                "Timescale": 1.0,
-                "dateYear": ["int32", 2017],
-				"dateMon": ["int32", 8],
-				"dateDay": ["int32", 21],
-				"dateHour": ["int32", 18],
-				"dateMin": ["int32", 26],
-				"dateSec": ["double", 40.0]
-            }
-        },
         "entities": [
           {
             "#Required": {
@@ -299,7 +196,6 @@ All of the objects in your simulation will be Entities, spawned from the specifi
             },
             "Dynamics": {
               "PropagationType": "ComputePosition",
-              "InterpolationType": "Interp1stOrder",
               "ControlledObject": true,
               "GenerateCollider": true,
               "Mass": 200.4
@@ -310,11 +206,10 @@ All of the objects in your simulation will be Entities, spawned from the specifi
               "RenderFar": true
             },
 
-            "BP_Path": "Some/Path/To/BP",
+            "some_string": "Some string",
             "double_down": 10,
             "floating_high": [ "float", 88.6 ],
             "is_cool": [ "bool", true ],
-            "name": "Big Cool Guy",
             "age": [ "int32", 55 ],
             "two_times": [ "doubleV2", 2, 3 ],
             "three_times": [ "doubleV3", 4, 5, 6 ],
@@ -454,14 +349,7 @@ All of the objects in your simulation will be Entities, spawned from the specifi
 }
 ```
 
-* "Name": Identifier for an Entity.
-* "Systems": JSON Array of Nametags of Systems to apply to this Entity.
-
-The Directional Light in _SpaceCRAFT_ is handled by finding the first Entity with the parameter `"IsSimLightSource": true`, then using that Entity's location compared to the graphics origin for the light direction. If no entity is found with that parameter true, the light direction does not change.
-
-### Schema 2.0.0 Entity sim config structure
-> WIP
-
+### Syntax for Entity in a Sim Config (Schema 2.0.0)
 ```json
             {
                 "#Required": {
@@ -476,16 +364,18 @@ The Directional Light in _SpaceCRAFT_ is handled by finding the first Entity wit
 * The `{` starts the Entity. 
 * The `"#Required"` section is always required, no matter the type. 
 * `"Name"` is used as the name for this Entity for labeling and EntityRef purposes. 
-* `"Type"` affects how this Entity is spawned in the UE4 client. 
+* `"Type"` affects how this Entity is spawned. 
 * `"Systems"` is a JSON array of System nametags for the Systems that apply to this Entity.
 
-Most of the time, there will be another required section that is dependent on `Type`. It will be named the same as the value of Type. Information on Entity Types here: https://github.tamu.edu/SpaceCRAFT/Platform/wiki/The-Entity#entity-types
+All values, with the one exception of the `"#Required": { "Systems"` array, are loaded as parameters on that Entity (as of v0.24.1).
+
+For all Entity types besides `"Data"`, there will be another required section that is dependent on `Type`. It will be named the same as the value of Type, so `Planet`-type Entities will have a `#Planet` nested param map for configuring planet-specific properties. Information on Entity Types and their necessary parameters is here: https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Entity#entity-types
+
+The further data on an Entity is the rest of the Parameters:
 
 ```json
                 "Dynamics": {
                     "PropagationType": "ComputePosition",
-                    "InterpolationType": "Interp1stOrder",
-                    "ControlledObject": true,
                     "GenerateCollider": true,
                     "Mass":  200.4
                 },
@@ -495,7 +385,7 @@ Most of the time, there will be another required section that is dependent on `T
                     "RenderFar": true
                 },
 
-                "BP_Path": "Some/Path/To/BP",
+                "some_string": "Some string",
                 "double_down": 10,
                 "floating_high": ["float", 88.6],
                 "Location": ["doubleV3", 0.0, 0.0, 0.0],
@@ -504,9 +394,10 @@ Most of the time, there will be another required section that is dependent on `T
                 "AngVelocity": ["doubleV3", 0.0, 0.0, 0.0],
                 ...
 ```
-* These are some more common parameters. All of the parameters outside of the `#Required` and `#<Type name>` sections, Entities don't absolutely require more parameters to be spawned; default values will be assumed. 
-* Of course, you will probably need certain parameters on your Entities so they can be used with your Systems. You have the option of using Nested Parameter Maps, or just dumping the parameter into the top-level list with all the others.
-  * Dump with the rest: Just add the parameter anywhere outside of the `#Required` and `#<Type name>` sections.
+* The common parameters that are used for common functionality such as dynamics and graphics are described here: https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Entity#entity-common-parameters
+* The Directional Light in _SpaceCRAFT_ is handled by finding the first Entity with the parameter `"IsSimLightSource": true`, then using that Entity's location compared to the graphics origin for the light direction. If no entity is found with that parameter true, the light direction does not change from the X+ direction.
+* Any parameters can be added to an Entity, for data storage or to be used as variables that are affected by Systems.
+  * Top level parameters: Just add the parameter anywhere outside of the `#Required` and `#<Type name>` sections.
   * Nested Parameter Maps: example:
   ```json
   "_": "(Inside an Entity in entities)",
@@ -529,6 +420,115 @@ Most of the time, there will be another required section that is dependent on `T
   ```c++
   string this_got_ParameterValue1 = anEntity->GetParam<string>({""NestedMap1","NestedMap2","NestedMap3","NestedMap4","NestedMap5","ParameterKey1"});
   ```
+
+
+## `"SystemManager"` - Systems and Taskflows
+The "behavior" of a simulation will always be handled by Systems, but the Sim Config is where the user specifies which Systems are needed and how each System instance is configured. System code only runs in the single, heavily parallel multithreaded Compute_Server process that is started with the simulation, with the exception of Python systems. We have planned functionality to federate (distribute) System-running tasks to other processes and computers.
+
+### Example: SystemManager portion of a simulation
+
+```json
+{
+	"SystemManager": {
+		"Systems": [
+			{
+				"Nametag": "SDCC_Setup",
+				"Active": true,
+				"Source": "SDCC_2020/bin/SDCC_Setup",
+				"Type": "TaskflowTask",
+				"Frequency": 1.0,
+				"Inst_Parameters": {
+					"timescale": 1.0
+				}
+			},
+			{
+				"Nametag": "ISS_Trajectory",
+				"Active": true,
+				"Source": "ISS_Orbit/bin/Satellite",
+				"Type": "TaskflowTask",
+				"Frequency": 100.0,
+				"Inst_Parameters": {
+					"timescale": 1.0,
+					"UseRealTelemetry": false,
+					"UseExistingLocation": true
+				}
+			},
+			{
+				"Nametag": "Point_NegZ_At_Earth",
+				"Active": true,
+				"Source": "PointAt/bin/PointAt",
+				"Type": "TaskflowTask",
+				"Frequency": 200.0,
+				"Inst_Parameters": {
+					"PointedAtName": "Earth",
+					"AxisToPointWith": "-z",
+					"UseSecondConstraint": true,
+					"SecondConstraintMode": "VelocityDirection",
+					"SecondConstraintAxis": "x"
+				}
+			},
+			{
+				"Nametag": "Data_Monitor",
+				"Active": true,
+				"Source": "Data_Monitor/bin/Data_Monitor_3",
+				"Type": "Data",
+				"Frequency": 15.0,
+				"Inst_Parameters": {
+				}
+			},
+			{
+				"Nametag": "Spicy",
+				"Source": "Spicy/bin/Spicy",
+				"Type": "TaskflowTask",
+				"Frequency": 100.0,
+				"Inst_Parameters": {
+					"timescale": 1.0,
+					"UseCurrentTime": true
+				}
+			}
+		],
+		"Taskflows": [
+			{
+				"Nametag": "OrbitalMotion",
+				"Active": true,
+				"Type": "DependencyGraph",
+				"Frequency": 100.0,
+				"Systems": [
+					"SDCC_Setup",
+					"Spicy",
+					"ISS_Trajectory"
+				],
+				"Dependencies": [
+					["SDCC_Setup","before","Spicy"],
+					["Spicy","before","ISS_Trajectory"]
+				]
+			}
+		]
+	},
+```
+
+* The `"Nametag"` field should be used for giving the System a short but identifiable name, which is then used for assigning that System instance to Entities. For example, if I was using the Data_Monitor_2 System, I may make the Nametag just "Data_Monitor". This allows the user to change out the Source of a System while keeping the same Nametag on the assigned Entities.
+* The `"Source"` field is for the path to the compiled binary of a System. The path is relative from inside the `Compute_Server/packages/` directory. This binary file is a Dynamically Loaded Library (.dll) AKA Shared Object (.so), which is made when the System is compiled. SpaceCRAFT tries to load the DLL, and reports to the console output if the loading fails.
+* The `"Type"` field is used to specify how a System is set up, and if it is a special variant of System.
+  * Types:
+    * `"Normal"` - `C++`-code System that compiled along with the SpaceCRAFT build; normal.
+    * `"Internal"` - `C++`-code System that is normal except for having extended access to core SpaceCRAFT code. These libraries require full SpaceCRAFT Compute_Server source code access to compile/recompile. Use this type only if you know what you are doing; the access you get violates core SpaceCRAFT architecture principles in order to provide what amount to "admin tools".
+      * Subclass of `Internal_System`
+    * `"Lua"` - `lua`-script System that starts an interpreter that executes a given `.lua` script at "Source", with access to the SpaceCRAFT Lua API.
+      * You don't make another C++ file for this; just the `.lua` script in a `/src` directory.
+    * `"Python"` - python-script System that starts another process that executes a given `.py` script at "Source", with access to the SC_Compute_Server Python API.
+    * `"TaskflowTask"` - A Normal System which has its normal update cycle replaced by special update ordering in a Taskflow with other Systems. This is most often arranged in a `"DependencyGraph"` Taskflow, where dependencies between Systems are specified and all Systems run as asynchronously as possible with the exception of the dependencies.
+* The `"Frequency"` field is for specifying a target update rate (in Hz) for the System to attempt to hit. This is how often the update() function will be called in your System. Warnings will appear if your System spends too long in the update() to fit within the allotted period.
+* The `"FreqType"` field specifies how the System update scheduler reacts to changes in timescale.
+  * Types:
+    * `"Sim"` - The System update frequency will be multiplied by the absolute value of sim timescale. The update frequency only changes if absolute value of sim timescale is greater than 1 (as of v0.25.0).
+    * `"IRL"` - The System update frequency will remain the same relative to real-world time despite sim timescale changes.
+    * `"NoSleep"` - (Not yet implemented) Skips thread-sleep and immediately starts next update when previous update finishes.
+* The `"Active"` field specifies if the System init and update functions run. 
+  * If `"Active": true` or `"Active"` is not specified, the System will run its init functions right away on sim startup, and then continue to update.
+  * If `"Active": false`, the System will not start immediately. If something ends up activating the System later, it will init if it hasn't already, then it will proceed to update.
+  * If a System is set inactive by something later on, no further updates will run on that System until it is reactivated.
+* The `"Inst_Parameters"` are very similar to Entity parameters. These are accessible through `GetInstParam<type>(string key)` (or the equivalent functions without `Inst`) inside the System, and use the Generic Parameter interface. These should be used as a means of configuring a System with state values like Timescale, current date/time, etc. Anything you can do with Entity parameters, you can do with System Instance parameters too, including nesting and EntityRef parameters.
 
 ---
 
