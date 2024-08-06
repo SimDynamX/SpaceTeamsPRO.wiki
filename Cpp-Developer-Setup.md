@@ -177,7 +177,7 @@ Run these commands in Terminal:
 2. CMake Troubleshooting
     - Make sure your CMake version is as recent as it can be (3.16 should be sufficient). Old CMake versions are usually the issue for failures in the CMake Makefile generation process.
     - If on Ubuntu WSL, you might need to upgrade your OS with `sudo do-release-upgrade` to get access to the latest libraries through apt.
-    - Check on the [FAQ](https://github.tamu.edu/SpaceCRAFT/Platform/issues?q=+label%3AFAQ+).
+    - Check on the [FAQ](https://github.com/SimDynamX/SC_Platform/issues?q=+label%3AFAQ+).
 3. `cd ..` to get back to `/Compute_Server/`
 4. `./makeSim` to try to compile all Systems
 5. `./run_Server` to try to run the server (after displaying title text, will error as it requires a mode to be set)
