@@ -25,7 +25,7 @@ Besides where noted, all of these correspond to Schema Version 2.0.0, which mean
 
 ## An Empty Sim Config
 
-This is an empty Sim Config. Sim Configs without a `"meta"` field are assumed to be schema version 1.0.0 (deprecated). This here is the bare minimum to constitute a simulation. If `UseCurrentTime` is `true`, `StartDateTAI` can be omitted as well.
+This is an empty Sim Config. Sim Configs without a `"meta"` field are assumed to be schema version 1.0.0 (deprecated). This here is the bare minimum to constitute a simulation. If `UseCurrentTime` is `true`, `StartDateTAI` can be omitted as well. This sim will not start in a graphical client like SpaceCRAFT because there are no pawns in the sim.
 
 ```json
 {
