@@ -69,6 +69,8 @@ _SimGlobals_ is a class with a set of functions that access simulation-wide stat
 
 # Making Simulations
 
+Main wiki page: [Making Sim Configs](Making-Sim-Configs)
+
 To make a simulation in Space Teams, one makes a Simulation Configuration (sim config) file. This can be done manually by duplicating a file, through SpaceCRAFT with the Create New Sim menu, or by saving the state from a running simulation. The Sim Config holds declarations of all the Entities that exist when the simulation starts, their initial conditions, System Instances that will be run, and tags for applying System Instances to certain Entities. On sim loading, programs in the Space Teams Platform independently parse the sim config to initialize their local copy of the simulation state.
 
 # Logging / Error Handling
