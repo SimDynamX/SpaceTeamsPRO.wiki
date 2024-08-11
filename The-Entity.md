@@ -55,6 +55,7 @@ An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https:
 - `Dynamics`/`PropagationType` (string)
   - Sets what PropagationType the Entity uses.
   - Default is NoPropagation.
+  - Typically, most entities should use `ComputeAcceleration`.
   - Propagation Types:
     - (Most common types have * next to them)
     - * `NoPropagation`: The entity does not have a meaningful location or physics state, and doesn't get moved in a 3D client program like SpaceCRAFT. Trying to set a location, for example, on an entity with this propagation type is invalid.
@@ -86,7 +87,6 @@ An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https:
       - All other programs in the sim receive and react to these parameters to match the motion of this Entity.
     - `PhysXInteractible`: (Unimplemented)
     - `CoordinateFrame_Static`: (Unimplemented)
-  - Typically, most entities should use `ComputeAcceleration`.
 - `Dynamics`/`IsRebaseCenter` (bool)
   - Also aliased as `Dynamics`/`ControlledObject`.
   - Deprecated as of v0.25.0.
