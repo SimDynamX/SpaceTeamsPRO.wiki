@@ -11,7 +11,7 @@ Written by Connor Jakubik
 
 The Space Teams Platform source code is a large, complex project, but the portions of the software that the user is meant to interact with are built to follow intuitive design patterns. Space Teams uses an architecture somewhat similar to the [Entity-Component-System (ECS) pattern](https://en.wikipedia.org/wiki/Entity_component_system). Space Teams Entities are unique objects representing something that exists in the simulation. Space Teams Parameters are similar to ECS components. 
 
-![image](https://github.com/user-attachments/assets/919544b7-e4b2-4af5-b838-241e78953f77)
+> ![image](https://github.com/user-attachments/assets/919544b7-e4b2-4af5-b838-241e78953f77)
 
 _From: https://redis.io/nosql/key-value-databases/_
 
