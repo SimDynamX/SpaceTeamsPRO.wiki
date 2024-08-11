@@ -55,7 +55,37 @@ An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https:
 - `Dynamics`/`PropagationType` (string)
   - Sets what PropagationType the Entity uses.
   - Default is NoPropagation.
-  - > WIP
+  - Propagation Types:
+    - (Most common types have * next to them)
+    - `NoPropagation`: The entity does not have a meaningful location or physics state, and doesn't get moved in a 3D client program like SpaceCRAFT. Trying to set a location, for example, on an entity with this propagation type is invalid.
+    - `ComputePosition`: 
+      - The entity has a meaningful location / physics state. 
+      - Motion of the entity is assumed to be propagated (actually updating location, etc) in the Compute_Server. 
+      - 3D client programs react to only Location and Rotation parameters of this Entity.
+    - `ComputeVelocity`: 
+      - The entity has a meaningful location / physics state. 
+      - Motion of the entity is assumed to be propagated in the Compute_Server. 
+      - 3D client programs react to only Location, Velocity, Rotation, and AngVelocity parameters of this Entity.
+    - * `ComputeAcceleration`: 
+      - The entity has a meaningful location / physics state. 
+      - Motion of the entity is assumed to be propagated in the Compute_Server. 
+      - 3D client programs react to Location, Velocity, Acceleration, Rotation, AngVelocity, and (partially) AngAcceleration parameters of this Entity.
+    - `ComputeJerk`: (Unimplemented) 
+      - The entity has a meaningful location / physics state. 
+      - Motion of the entity is assumed to be propagated in the Compute_Server. 
+      - 3D client programs react to Location, Velocity, Acceleration, Rotation, AngVelocity, and (partially) AngAcceleration parameters of this Entity.
+    - `Clientside_FreeBody`: (Unimplemented) 
+      - The entity has a meaningful location / physics state. 
+      - Motion of the entity is assumed to be propagated in a client program like SpaceCRAFT.
+      - The 3D client program that "possesses" (takes responsibility for controlling) this Entity feeds its physics state back into parameters. The entity is assumed to be a free body whose dynamics react to applied forces, torques, impulses, etc from other parts of the sim.
+      - All other programs in the sim receive and react to these parameters to match the motion of this Entity.
+    - `Clientside_PawnControl`: 
+      - The entity has a meaningful location / physics state. 
+      - Motion of the entity is assumed to be propagated in a client program like SpaceCRAFT.
+      - The 3D client program that "possesses" (takes responsibility for controlling) this Entity feeds its physics state back into parameters. The entity may or may not have a specialized motion implementation that ignores physics for usability as a user-controlled "Pawn".
+      - All other programs in the sim receive and react to these parameters to match the motion of this Entity.
+    - `PhysXInteractible`: (Unimplemented)
+    - `CoordinateFrame_Static`: (Unimplemented)
 - `Dynamics`/`IsRebaseCenter` (bool)
   - Also aliased as `Dynamics`/`ControlledObject`.
   - Deprecated as of v0.25.0.
