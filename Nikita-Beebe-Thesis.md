@@ -37,3 +37,6 @@ The proposed Spaceflight Console will be built and demonstrated using a virtual-
 
 ### Link to Presentation
 [PDF Link](https://github.com/SimDynamX/SpaceTeamsPro/blob/main/readmeFiles/Thesis%20Presentation%20Beebe.pdf)
+
+### Texas A&M Listing
+https://oaktrust.library.tamu.edu/handle/1969.1/197852
