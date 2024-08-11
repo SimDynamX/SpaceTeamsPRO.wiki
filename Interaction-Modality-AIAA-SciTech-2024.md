@@ -39,4 +39,4 @@ enabling improved efficiency and comfort for individuals operating in constraine
 [Interaction-Modality-AIAA-SciTech-2024.pdf](https://github.com/SimDynamX/SpaceTeamsPro/files/13896112/Interaction-Modality-AIAA-SciTech-2024.pdf)
 
 ### Link to AIAA ARC
-(Not yet published)
+https://arc.aiaa.org/doi/10.2514/6.2024-1807
