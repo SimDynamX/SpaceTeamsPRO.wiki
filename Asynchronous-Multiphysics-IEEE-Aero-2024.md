@@ -59,4 +59,4 @@ other multiphysics software.
 [IEEE_2024_Aerospace___Asynchronous_Multiphysics.pdf](https://github.com/SimDynamX/SpaceTeamsPro/blob/main/readmeFiles/IEEE_2024_Aerospace___Asynchronous_Multiphysics.pdf)
 
 ### Link to IEEE listing
-(Not yet published)
+https://ieeexplore.ieee.org/document/10520948
