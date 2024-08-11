@@ -53,6 +53,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01.  ☑️ `2023/09/18` [C++ Developer Setup](Cpp-Developer-Setup)
 01.  ✅ `2024/06/18` [Make a New Python System](Make-New-Python-System)
 01.  ☑️ `2024/03/25` [Python API Docs](Python-API-Docs)
+01.  ❌ `2024/00/00` [C++ API Docs](C++-API-Docs)
 01.  🚧 `2024/03/27` [Sim Config Editor](Sim-Config-Editor) ⭐
 
 # Physics and Propagation
