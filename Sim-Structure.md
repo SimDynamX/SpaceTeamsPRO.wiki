@@ -77,6 +77,6 @@ On the Compute_Server or any Python System, console output as well as logging to
 
 When an unhandled exception or other internal error occurs in either a C++ System or a Python System, unless a particular option is changed, the exception is caught and printed by the Fatal log function.
 
-In the Unreal Engine client, fatal errors are typically handled by popping up a modal window with the error message and asking if the user wants to quit or return to the menu. The Unreal Engine client doesn't have logging enabled in the User Release at this time (v0.25.0); that only happens in development builds.
+In the SpaceCRAFT Unreal Engine client, fatal errors are typically handled by popping up a modal window with the error message and asking if the user wants to quit or return to the menu. SpaceCRAFT doesn't have logging enabled in the User Release at this time (v0.25.0); that only happens in development builds.
 
 ### While it is very out-of-date, the [AIAA 2021 paper about the Platform](Platform-Paper-AIAA-SciTech-2021) also treats this topic.
