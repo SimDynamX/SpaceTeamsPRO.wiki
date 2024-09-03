@@ -89,7 +89,7 @@ An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https:
     - `CoordinateFrame_Static`: (Unimplemented)
 - `Dynamics`/`IsRebaseCenter` (bool)
   - Also aliased as `Dynamics`/`ControlledObject`.
-  - Deprecated as of v0.25.0.
+  - Functionality unnecessary and removed as of v0.25.0.
   - Set one entity as true for this to have coordinate rebasing be centered around it.
 
 ### Necessary for all PropagationTypes besides NoPropagation
