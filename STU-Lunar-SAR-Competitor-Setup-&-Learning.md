@@ -61,32 +61,39 @@ These lessons are necessary for learning how to use Space Teams PRO for the STU 
 
 TODO explainer on how the public repo is for distributing starter code, and that we will update it.
 
-01. GitHub account setup
-    01. Every member of your team should have their own GitHub.com account
-    01. https://docs.github.com/en/get-started/onboarding/getting-started-with-your-github-account
-01. Create a repository from the STU Lunar SAR Template for your team:
-    ![Screenshot 2024-10-22 014644](https://github.com/user-attachments/assets/114e0a7c-1ec8-44ab-990d-6ec59451aa74)
-    01. Go to https://github.com/SimDynamX/STU_Lunar_SAR
-    01. `Use this template` -> `Create a new repository`
-    ![Screenshot 2024-10-22 014812_marked](https://github.com/user-attachments/assets/03e524ee-b86f-422e-b6ac-eba416be717e)
-    01. Set the `Owner` to your own account, and `Repository Name` to `STU_Lunar_SAR_`Your_Team_Name, substituting a unique-enough name.
-        01. For example, `STU_Lunar_SAR_AstroBlasters`
-    01. Set repository to `Private` so your changes are not publicly viewable
-    01. On your new repository, use `Settings` -> `Collaborators` -> `Add People` to give your fellow team members permissions to access and modify the repository.
+## 1. GitHub account setup
+
+01. Every member of your team should have their own GitHub.com account
+01. https://docs.github.com/en/get-started/onboarding/getting-started-with-your-github-account
+
+## 2. Create a repository from the STU Lunar SAR Template for your team:
+![Screenshot 2024-10-22 014644](https://github.com/user-attachments/assets/114e0a7c-1ec8-44ab-990d-6ec59451aa74)
+
+01. Go to https://github.com/SimDynamX/STU_Lunar_SAR
+01. `Use this template` -> `Create a new repository`
+![Screenshot 2024-10-22 014812_marked](https://github.com/user-attachments/assets/03e524ee-b86f-422e-b6ac-eba416be717e)
+01. Set the `Owner` to your own account, and `Repository Name` to `STU_Lunar_SAR_`Your_Team_Name, substituting a unique-enough name.
+    01. For example, `STU_Lunar_SAR_AstroBlasters`
+01. Set repository to `Private` so your changes are not publicly viewable
+01. On your new repository, use `Settings` -> `Collaborators` -> `Add People` to give your fellow team members permissions to access and modify the repository.
+
+## 3. Back on https://github.com/SimDynamX/STU_Lunar_SAR, Enable notifications for Release updates
 ![Screenshot 2024-10-22 014928](https://github.com/user-attachments/assets/0d411e02-e08c-49c1-af3c-2bfaca085562)
 ![Screenshot 2024-10-22 014938](https://github.com/user-attachments/assets/389c2c80-c804-470e-881d-f8745ef64bb2)
-01. Back on https://github.com/SimDynamX/STU_Lunar_SAR, Enable notifications for Release updates
-    01. `Watch` -> `Custom` -> check `Releases` -> `Apply`
-    01. This way, you will be notified by email when we update the competition starter code for the remaining tasks and any bug fixes.
-01. Clone your copy of the repository in Space Teams
-    ![image (14)](https://github.com/user-attachments/assets/689eed27-8b86-4c26-85e1-a7c9974093ee)
-    01. Open `SpaceCRAFT/SpaceCRAFT.exe` where you installed Space Teams Pro
-    01. Sign in to your account
-    01. On the title menu, `Project Management` -> `Clone a Repo`
-    01. Fill in the HTTPS Clone URL of your team's copy of the STU Lunar SAR repo
-    01. Folder name will automatically populate
-    01. `Clone`
-    01. `Refresh` once the `Clone` is complete
+
+01. `Watch` -> `Custom` -> check `Releases` -> `Apply`
+01. This way, you will be notified by email when we update the competition starter code for the remaining tasks and any bug fixes.
+
+## 4. Clone your copy of the repository in Space Teams
+![image (14)](https://github.com/user-attachments/assets/689eed27-8b86-4c26-85e1-a7c9974093ee)
+
+01. Open `SpaceCRAFT/SpaceCRAFT.exe` where you installed Space Teams Pro
+01. Sign in to your account
+01. On the title menu, `Project Management` -> `Clone a Repo`
+01. Fill in the HTTPS Clone URL of your team's copy of the STU Lunar SAR repo
+01. Folder name will automatically populate
+01. `Clone`
+01. `Refresh` once the `Clone` is complete
 
 # STU Lunar SAR Git Collaboration
 TODO explain how to do push, pull, etc to collaborate.
