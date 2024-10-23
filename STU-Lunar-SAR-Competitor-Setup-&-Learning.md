@@ -59,6 +59,7 @@ These lessons are necessary for learning how to use Space Teams PRO for the STU 
 ### Tutorial Video:
 
 ### Helpful Documentation
+1. [Mission Manager Functions](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Mission-Manager-Functions)
 1. [The Entity](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Entity)
 1. [The Parameter](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Parameter)
 1. [The Entity Config](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Entity-Config)
