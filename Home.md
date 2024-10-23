@@ -38,12 +38,12 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 
 # The Fundamentals
 **Explanation of the building blocks of a Space Teams Platform simulation.**
-01.  ✅ `2024/06/13` [How to Start a Sim](How-To-Start-a-Sim) ⭐
-01.  ✅ `2024/08/11` [Space Teams Platform Simulation Structure](Sim-Structure) ⭐
+01.  ☑️ `2024/06/13` [How to Start a Sim](How-To-Start-a-Sim) ⭐
+01.  ☑️ `2024/08/11` [Space Teams Platform Simulation Structure](Sim-Structure) ⭐
 01.  ☑️ `2023/01/25` [The Parameter](The-Parameter) ⭐
-01.  ✅ `2024/08/03` [The Entity / Entity Types](The-Entity) ⭐
+01.  ☑️ `2024/08/03` [The Entity / Entity Types](The-Entity) ⭐
 01.  ☑️ `2024/01/23` [The System](The-System) ⭐
-01.  ✅ `2024/08/03` [The Sim Config](The-Sim-Config) ⭐
+01.  ☑️ `2024/08/03` [The Sim Config](The-Sim-Config) ⭐
 01.  🚧 `2021/10/18` [The Entity Config](The-Entity-Config) ⭐
 
 # Simulation Development Workflow
@@ -51,7 +51,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01.  ❌ `2023/00/00` [Making Sim Configs](Making-Sim-Configs) ⭐
 01.  ☑️ `2024/03/25` [Python Developer Setup](Python-Developer-Setup)
 01.  ☑️ `2023/09/18` [C++ Developer Setup](Cpp-Developer-Setup)
-01.  ✅ `2024/06/18` [Make a New Python System](Make-New-Python-System)
+01.  ☑️ `2024/06/18` [Make a New Python System](Make-New-Python-System)
 01.  ☑️ `2024/03/25` [Python API Docs](Python-API-Docs)
 01.  ❌ `2024/00/00` [C++ API Docs](Cpp-API-Docs)
 01.  🚧 `2024/03/27` [Sim Config Editor](Sim-Config-Editor) ⭐
