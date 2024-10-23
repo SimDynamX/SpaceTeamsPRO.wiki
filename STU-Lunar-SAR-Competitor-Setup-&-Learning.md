@@ -6,7 +6,7 @@ Written by Fernando Arias and Connor Jakubik
 
 Link back to STU 2024 Lunar SAR Rules & Info: https://github.com/SimDynamX/SpaceTeamsPro/discussions/33
 
-# Competitors are required to do Lessons 1-3 and 7-10, as well as the [Git Setup](STU-Lunar-SAR-Competitor-Setup--Learning#stu-lunar-sar-git-setup) to be ready to start the competition.
+# Competitors are required to do Lessons 1-3 and 7-10, as well as the [Git Setup](STU-Lunar-SAR-Competitor-Setup-&-Learning#stu-lunar-sar-git-setup) to be ready to start the competition.
 
 # STU Lunar SAR Lesson Overview
 
