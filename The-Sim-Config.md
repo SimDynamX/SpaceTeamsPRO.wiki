@@ -548,7 +548,7 @@ Valid characters for param keys are limited to (in sorting order):
 - `#`
 - `0`-`9`
 - `A`-`Z` and `a`-`z` 
-  - interleaved to alphabetize without case sensitivity (AaBbCd...)
+  - interleaved to alphabetize without case sensitivity (AaBbCc...)
 - `_`
 
 The remaining 28 bits after the 36-bit reversible section are taken up by a rolling polynomial hash of the rest of the letters in the string, which provides deterministic and mostly-unique values. This means that only the first 6 characters of a param key are guaranteed to sort properly and be unique, but typical use of Space Teams where key length is under ~16 characters is likely to never run into an issue with two different key strings hashing to the same value.
