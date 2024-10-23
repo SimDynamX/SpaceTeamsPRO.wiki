@@ -8,7 +8,7 @@ Link back to STU 2024 Lunar SAR Rules & Info: https://github.com/SimDynamX/Space
 
 # STU Lunar SAR Lesson Overview
 
-These lessons are necessary for learning how to use Space Teams PRO for the STU Lunar SAR competition. The lesson numbers are designed to give you a logical tutorial sequence to gain a general understanding of the Space Teams PRO platform.  For the purposes of this competition, the following lessons are the critical lessons: 1, X, Y, Z.   For general use of Space Teams PRO, see the full documentation here: https://github.com/SimDynamX/SpaceTeamsPro/wiki.
+The lessons on this page are logically sequenced to give you a general understanding of how to use the Space Teams PRO platform.  For general use of Space Teams PRO, it is recommended to watch them in order.  However, for the Lunar SAR Design Challenge, you can get started more quickly if you skip the ones marked (OPTIONAL). For the complete library of Space Teams PRO training, see the full documentation here: https://github.com/SimDynamX/SpaceTeamsPro/wiki.
 
 ## **Lesson 1: Space Teams Setup **
 > In this lesson, you will learn how to set up Space Teams. 
@@ -20,43 +20,34 @@ These lessons are necessary for learning how to use Space Teams PRO for the STU 
 1. [Space Teams Pro Wiki - Installing Space Teams](https://github.com/SimDynamX/SpaceTeamsPro/wiki#installing-space-teams)
 1. [How To Start a Sim](https://github.com/SimDynamX/SpaceTeamsPro/wiki/How-To-Start-a-Sim)
 
-
-## Lesson 2: (Optional) Running a Demo Simulation in VR
-> In this lesson, you will learn how to launch Space Teams in VR and how to run a VR demo simulation. 
+## Lesson 2: The Space Teams User Interface
+> In this lesson,XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 ### Tutorial Video:
-
+Coming Soon
 ### Helpful Documentation
-1. [How To Start a Sim - Differences for VR](https://github.com/SimDynamX/SpaceTeamsPro/wiki/How-To-Start-a-Sim#differences-for-vr)
+Coming Soon
 
-## Lesson 3: Simulation Configuration (Sim Config)
+## Lesson 3: Simulation Configuration
 > In this lesson,
 ### Tutorial Video:
 https://www.youtube.com/watch?v=HVizBCWP7U8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=2
-### Helpful Documentation
-1. 
 
-## Lesson 4: Satellite Orbiter
+## Lesson 4: Satellite Orbiter (OPTIONAL)
 > In this lesson,
 ### Tutorial Video:
 https://www.youtube.com/watch?v=Z-sUqkTrO-Y&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=4
-### Helpful Documentation
-1. 
 
-## Lesson 5: Model Import
+## Lesson 5: Model Import  (OPTIONAL)
 > In this lesson,
 ### Tutorial Video:
 https://www.youtube.com/watch?v=_3P4UlP1OhY&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=5
-### Helpful Documentation
-1. 
 
-## Lesson 6: Model Import
+## Lesson 6: Pawns  (OPTIONAL)
 > In this lesson,
 ### Tutorial Video:
 https://www.youtube.com/watch?v=pSupeGar1U8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=6
-### Helpful Documentation
-1. 
 
-## Lesson 7: Python System Code
+## Lesson 7: Python Systems
 > In this lesson, you will learn how you can build your own Python system and implement it in Space Teams.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=ymeQkxKzFd8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=7
@@ -67,12 +58,12 @@ https://www.youtube.com/watch?v=ymeQkxKzFd8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQI
 1. [The Parameter](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Parameter)
 1. [The Sim Config](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Sim-Config)
 
-## Lesson 8: XXXXXXXXXXXXXXX
-> In this lesson,XXXXXXXXXXXXXXXXXXXXXXXX
+## Lesson 8: Git Repo Cloning and Collaboration
+> In this lesson,
 ### Tutorial Video:
 Coming Soon
 ### Helpful Documentation
-Coming Soon
+1. (Lower on this page)
 
 ## Lesson 9: Sim Structure - STU Mission Manager, Task Graph & Entity Behavior
 > In this lesson,
@@ -91,12 +82,12 @@ https://www.youtube.com/watch?v=-gtWYXvbAh8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQI
 1. [The Parameter](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Parameter)
 1. [The Entity Config](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Entity-Config)
 
-## Lesson 11: Git Repo Cloning and Collaboration
-> In this lesson,
+## Lesson 11: Running a Demo Simulation in VR (OPTIONAL)
+> In this lesson, you will learn how to launch Space Teams in VR and how to run a VR demo simulation. 
 ### Tutorial Video:
 Coming Soon
 ### Helpful Documentation
-1. (Lower on this page)
+1. [How To Start a Sim - Differences for VR](https://github.com/SimDynamX/SpaceTeamsPro/wiki/How-To-Start-a-Sim#differences-for-vr)
 
 ---
 
