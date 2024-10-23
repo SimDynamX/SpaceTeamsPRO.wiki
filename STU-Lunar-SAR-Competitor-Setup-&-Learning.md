@@ -8,7 +8,7 @@ Link back to STU 2024 Lunar SAR Rules & Info: https://github.com/SimDynamX/Space
 
 # STU Lunar SAR Lesson Overview
 
-These lessons are necessary for learning how to use Space Teams PRO for the STU Lunar SAR competition. For general use of Space Teams PRO, see the full documentation here: https://github.com/SimDynamX/SpaceTeamsPro/wiki.
+These lessons are necessary for learning how to use Space Teams PRO for the STU Lunar SAR competition. The lesson numbers are made for general Space Teams PRO usage, so they will not be in order here. For general use of Space Teams PRO, see the full documentation here: https://github.com/SimDynamX/SpaceTeamsPro/wiki.
 
 ## Lesson 1: Space Teams Setup
 > In this lesson, you will learn how to set up Space Teams. 
