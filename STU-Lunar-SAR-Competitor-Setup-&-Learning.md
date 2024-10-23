@@ -13,7 +13,7 @@ The lessons on this page are logically sequenced to give you a general understan
 ## **Lesson 1: Space Teams Setup **
 > In this lesson, you will learn how to set up Space Teams. 
 ### Tutorial Video:
-
+https://www.youtube.com/watch?v=vOV3ZJflrTE&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=2
 ### Helpful Documentation
 1. [Installation Setup](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Installation-Setup)
 1. [Starting your First Sim](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Starting-your-First-Sim)
@@ -21,19 +21,19 @@ The lessons on this page are logically sequenced to give you a general understan
 1. [How To Start a Sim](https://github.com/SimDynamX/SpaceTeamsPro/wiki/How-To-Start-a-Sim)
 
 ## Lesson 2: The Space Teams User Interface
-> In this lesson,XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+> This lessons explains the Space Teams PRO application user interface.  Learn how to set up the initial conditions of a simulation including selection of location and assets, placement, initial conditions, and choice of built-in models.
 ### Tutorial Video:
 Coming Soon
 ### Helpful Documentation
 Coming Soon
 
 ## Lesson 3: Simulation Configuration
-> In this lesson,
+> This lesson explains the format and content of the Space Teams SimConfig file, which fully describes a mission scenario that you can create anywhere in the solar system and involving any asset, and models of entity behavior or the enviroment. 
 ### Tutorial Video:
 https://www.youtube.com/watch?v=HVizBCWP7U8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=2
 
 ## Lesson 4: Satellite Orbiter (OPTIONAL)
-> In this lesson,
+> 
 ### Tutorial Video:
 https://www.youtube.com/watch?v=Z-sUqkTrO-Y&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=4
 
@@ -69,8 +69,6 @@ Coming Soon
 > In this lesson,
 ### Tutorial Video:
 https://www.youtube.com/watch?v=aMUDOElaqtU&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=8
-### Helpful Documentation
-1. 
 
 ## Lesson 10: Mission Manager - Entity Telemetry & Sending Commands
 > In this lesson,
