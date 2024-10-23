@@ -1,3 +1,11 @@
+### Up to date for Platform 0.27.1 and STU Lunar SAR 1.0.0
+
+Written by Fernando Arias and Connor Jakubik
+
+---
+
+Link back to STU 2024 Lunar SAR Rules & Info: https://github.com/SimDynamX/SpaceTeamsPro/discussions/33
+
 # STU Lunar SAR Lesson Overview
 
 These lessons are necessary for learning how to use Space Teams PRO for the STU Lunar SAR competition. For general use of Space Teams PRO, see the full documentation here: https://github.com/SimDynamX/SpaceTeamsPro/wiki.
