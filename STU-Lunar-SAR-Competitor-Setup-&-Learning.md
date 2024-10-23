@@ -14,7 +14,7 @@ The lessons on this page are logically sequenced to give you a general understan
 > In this lesson, you will learn how to set up Space Teams. 
 ### Tutorial Video:
 https://www.youtube.com/watch?v=vOV3ZJflrTE&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=2
-### Helpful Documentation
+### Related Documentation
 1. [Installation Setup](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Installation-Setup)
 1. [Starting your First Sim](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Starting-your-First-Sim)
 1. [Space Teams Pro Wiki - Installing Space Teams](https://github.com/SimDynamX/SpaceTeamsPro/wiki#installing-space-teams)
@@ -24,13 +24,17 @@ https://www.youtube.com/watch?v=vOV3ZJflrTE&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQI
 > This lessons explains the Space Teams PRO application user interface.  Learn how to set up the initial conditions of a simulation including selection of location and assets, placement, initial conditions, and choice of built-in models.
 ### Tutorial Video:
 Coming Soon
-### Helpful Documentation
-Coming Soon
+### Related Documentation
+1. [Starting your First Sim](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Starting-your-First-Sim)
 
 ## Lesson 3: Simulation Configuration
 > This lesson explains the format and content of the Space Teams SimConfig file, which fully describes a mission scenario that you can create anywhere in the solar system and involving any asset, and models of entity behavior or the enviroment. 
 ### Tutorial Video:
 https://www.youtube.com/watch?v=HVizBCWP7U8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=2
+### Related Documentation
+1. [Sim Structure](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Sim-Structure)
+1. [The Parameter](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Parameter)
+1. [The Sim Config](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Sim-Config)
 
 ## Lesson 4: Satellite Orbiter (OPTIONAL)
 > 
@@ -54,15 +58,12 @@ https://www.youtube.com/watch?v=ymeQkxKzFd8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQI
 ### Helpful Documentation
 1. [Make New Python System](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Make-New-Python-System)
 1. [Python API Docs](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Python-API-Docs)
-1. [Sim Structure](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Sim-Structure)
-1. [The Parameter](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Parameter)
-1. [The Sim Config](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Sim-Config)
 
 ## Lesson 8: Git Repo Cloning and Collaboration
 > In this lesson,
 ### Tutorial Video:
 Coming Soon
-### Helpful Documentation
+### Related Documentation
 1. (Lower on this page)
 
 ## Lesson 9: Sim Structure - STU Mission Manager, Task Graph & Entity Behavior
