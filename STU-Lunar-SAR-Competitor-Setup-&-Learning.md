@@ -28,7 +28,7 @@ These lessons are necessary for learning how to use Space Teams PRO for the STU 
 ### Helpful Documentation
 1. [How To Start a Sim - Differences for VR](https://github.com/SimDynamX/SpaceTeamsPro/wiki/How-To-Start-a-Sim#differences-for-vr)
 
-## Lesson 3: Python System Code
+## Lesson 7: Python System Code
 > In this lesson, you will learn how you can build your own Python system and implement it in Space Teams.
 ### Tutorial Video:
 
@@ -40,21 +40,21 @@ These lessons are necessary for learning how to use Space Teams PRO for the STU 
 1. [The Sim Config](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Sim-Config)
 
 
-## Lesson 4: Git Repo Cloning and Collaboration
+## Lesson 11: Git Repo Cloning and Collaboration
 > In this lesson,
 ### Tutorial Video:
 
 ### Helpful Documentation
 1. (Lower on this page)
 
-## Lesson 5: Sim Structure - STU Mission Manager, Task Graph & Entity Behavior
+## Lesson 9: Sim Structure - STU Mission Manager, Task Graph & Entity Behavior
 > In this lesson,
 ### Tutorial Video:
 
 ### Helpful Documentation
 1. 
 
-## Lesson 6: Mission Manager - Entity Telemetry & Sending Commands
+## Lesson 10: Mission Manager - Entity Telemetry & Sending Commands
 > In this lesson,
 ### Tutorial Video:
 
