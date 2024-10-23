@@ -1,7 +1,7 @@
 | [Installing Space Teams](Home#installing-space-teams) → Starting your First Sim |
 |------------------------------------|
 
-### Up to date for Platform 0.20.5
+### Up to date for Platform 0.27.1
 
 Written by Connor Jakubik
 
@@ -26,8 +26,6 @@ This guide will take you through the process to start the Solar System Explorer 
 
 After some loading time, you should see the Earth from above, exactly how it should look if you were in space right now (besides the cloud coverage). The screen may be black if the sun is on the other side of the Earth. The entire solar system is explorable in this demo.
 
-> NOTE: Demos by default have raytracing off. You can experience them with full fidelity raytraced shadows by checking the `Raytracing` checkbox.
-
 ## Controls & Tips (`UIP2D_Spectator` pawn)
 - Press `Tab` to cycle between view modes.
 - Click the `Help` button on the top bar to display controls for the spectator pawn (the entity you are inhabiting).
@@ -45,6 +43,7 @@ After some loading time, you should see the Earth from above, exactly how it sho
   - If timescale is `0.0x`, pressing `,` will change timescale to `0.001x`, and pressing `.` will change timescale to `1.0x`.
   - If sim time matches real-life time within ~2 seconds of margin, `Realtime` will show in place of the timescale.
   - Pressing `RAlt`-`,` will force time to flow negative, and `RAlt`-`.` will force time to flow positive.
+- You can bring up more UIs from the Gadgets button; drag and drop them into the left or right tab.
 
 
 ## Also try the sim in VR
