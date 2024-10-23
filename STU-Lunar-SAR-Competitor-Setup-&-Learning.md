@@ -10,7 +10,7 @@ Link back to STU 2024 Lunar SAR Rules & Info: https://github.com/SimDynamX/Space
 
 These lessons are necessary for learning how to use Space Teams PRO for the STU Lunar SAR competition. The lesson numbers are designed to give you a logical tutorial sequence to gain a general understanding of the Space Teams PRO platform.  For the purposes of this competition, the following lessons are the critical lessons: 1, X, Y, Z.   For general use of Space Teams PRO, see the full documentation here: https://github.com/SimDynamX/SpaceTeamsPro/wiki.
 
-## Lesson 1: Space Teams Setup
+## **Lesson 1: Space Teams Setup **
 > In this lesson, you will learn how to set up Space Teams. 
 ### Tutorial Video:
 
@@ -28,10 +28,38 @@ These lessons are necessary for learning how to use Space Teams PRO for the STU 
 ### Helpful Documentation
 1. [How To Start a Sim - Differences for VR](https://github.com/SimDynamX/SpaceTeamsPro/wiki/How-To-Start-a-Sim#differences-for-vr)
 
+## Lesson 3: Simulation Configuration (Sim Config)
+> In this lesson,
+### Tutorial Video:
+https://www.youtube.com/watch?v=HVizBCWP7U8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=2
+### Helpful Documentation
+1. 
+
+## Lesson 4: Satellite Orbiter
+> In this lesson,
+### Tutorial Video:
+https://www.youtube.com/watch?v=Z-sUqkTrO-Y&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=4
+### Helpful Documentation
+1. 
+
+## Lesson 5: Model Import
+> In this lesson,
+### Tutorial Video:
+https://www.youtube.com/watch?v=_3P4UlP1OhY&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=5
+### Helpful Documentation
+1. 
+
+## Lesson 6: Model Import
+> In this lesson,
+### Tutorial Video:
+https://www.youtube.com/watch?v=pSupeGar1U8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=6
+### Helpful Documentation
+1. 
+
 ## Lesson 7: Python System Code
 > In this lesson, you will learn how you can build your own Python system and implement it in Space Teams.
 ### Tutorial Video:
-
+https://www.youtube.com/watch?v=ymeQkxKzFd8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=7
 ### Helpful Documentation
 1. [Make New Python System](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Make-New-Python-System)
 1. [Python API Docs](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Python-API-Docs)
@@ -39,30 +67,36 @@ These lessons are necessary for learning how to use Space Teams PRO for the STU 
 1. [The Parameter](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Parameter)
 1. [The Sim Config](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Sim-Config)
 
-
-## Lesson 11: Git Repo Cloning and Collaboration
-> In this lesson,
+## Lesson 8: XXXXXXXXXXXXXXX
+> In this lesson,XXXXXXXXXXXXXXXXXXXXXXXX
 ### Tutorial Video:
-
+Coming Soon
 ### Helpful Documentation
-1. (Lower on this page)
+Coming Soon
 
 ## Lesson 9: Sim Structure - STU Mission Manager, Task Graph & Entity Behavior
 > In this lesson,
 ### Tutorial Video:
-
+https://www.youtube.com/watch?v=aMUDOElaqtU&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=8
 ### Helpful Documentation
 1. 
 
 ## Lesson 10: Mission Manager - Entity Telemetry & Sending Commands
 > In this lesson,
 ### Tutorial Video:
-
+https://www.youtube.com/watch?v=-gtWYXvbAh8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=9
 ### Helpful Documentation
 1. [Mission Manager Functions](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Mission-Manager-Functions)
 1. [The Entity](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Entity)
 1. [The Parameter](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Parameter)
 1. [The Entity Config](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Entity-Config)
+
+## Lesson 11: Git Repo Cloning and Collaboration
+> In this lesson,
+### Tutorial Video:
+Coming Soon
+### Helpful Documentation
+1. (Lower on this page)
 
 ---
 
