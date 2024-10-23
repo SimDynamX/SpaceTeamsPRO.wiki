@@ -10,6 +10,8 @@ Written by Neil McHenry
 
 ---
 
+Link back to STU 2024 Lunar SAR Rules & Info: https://github.com/SimDynamX/SpaceTeamsPro/discussions/33
+
 # Available Functions
 
 This document lists the commands available for use in the mission manager script. Each command is designed to control specific actions of an entity within the simulation environment.
