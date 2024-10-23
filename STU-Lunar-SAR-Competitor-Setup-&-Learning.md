@@ -44,12 +44,12 @@ https://www.youtube.com/watch?v=HVizBCWP7U8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQI
 https://www.youtube.com/watch?v=Z-sUqkTrO-Y&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=4
 
 ## Lesson 5: Model Import  (OPTIONAL)
-> In this lesson,
+> 
 ### Tutorial Video:
 https://www.youtube.com/watch?v=_3P4UlP1OhY&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=5
 
 ## Lesson 6: Pawns  (OPTIONAL)
-> In this lesson,
+> 
 ### Tutorial Video:
 https://www.youtube.com/watch?v=pSupeGar1U8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=6
 
@@ -57,27 +57,31 @@ https://www.youtube.com/watch?v=pSupeGar1U8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQI
 > In this lesson, you will learn how you can build your own Python system and implement it in Space Teams.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=ymeQkxKzFd8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=7
-### Helpful Documentation
+### Related Documentation
 1. [Make New Python System](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Make-New-Python-System)
 1. [Python API Docs](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Python-API-Docs)
 
 ## Lesson 8: Git Repo Cloning and Collaboration
-> In this lesson,
+> 
 ### Tutorial Video:
 Coming Soon
 ### Related Documentation
-1. (Lower on this page)
+1. [Git Setup](STU-Lunar-SAR-Competitor-Setup-&-Learning#stu-lunar-sar-git-setup) section on this page
 
 ## Lesson 9: Sim Structure - STU Mission Manager, Task Graph & Entity Behavior
 > In this lesson,
 ### Tutorial Video:
 https://www.youtube.com/watch?v=aMUDOElaqtU&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=8
+### Related Documentation
+1. [STU Lunar SAR API Docs](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-API-Docs)
 
 ## Lesson 10: Mission Manager - Entity Telemetry & Sending Commands
 > In this lesson,
 ### Tutorial Video:
 https://www.youtube.com/watch?v=-gtWYXvbAh8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=9
 ### Helpful Documentation
+### Related Documentation
+1. [STU Lunar SAR API Docs](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-API-Docs)
 1. [Mission Manager Functions](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Mission-Manager-Functions)
 1. [The Entity](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Entity)
 1. [The Parameter](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Parameter)
