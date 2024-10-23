@@ -2,6 +2,9 @@
 
 Written by Neil McHenry
 
+> Prerequisites:
+> - [STU Lunar SAR Competitor Setup & Learning](STU-Lunar-SAR-Competitor-Setup-&-Learning)
+
 > TODO:
 > - Final updates for Task 1
 
