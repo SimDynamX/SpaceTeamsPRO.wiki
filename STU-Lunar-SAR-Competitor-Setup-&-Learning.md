@@ -82,7 +82,6 @@ https://www.youtube.com/watch?v=-gtWYXvbAh8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQI
 ### Helpful Documentation
 ### Related Documentation
 1. [STU Lunar SAR API Docs](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-API-Docs)
-1. [Mission Manager Functions](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Mission-Manager-Functions)
 1. [The Entity](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Entity)
 1. [The Parameter](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Parameter)
 1. [The Entity Config](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Entity-Config)
