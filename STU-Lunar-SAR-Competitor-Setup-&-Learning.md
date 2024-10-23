@@ -82,7 +82,7 @@ The following steps show how to set up your team's repo.
 
 ## 1. GitHub account setup
 
-01. Every member of your team should have their own GitHub.com account
+01. Every member of your team should probably have their own GitHub.com account
 01. https://docs.github.com/en/get-started/onboarding/getting-started-with-your-github-account
 
 ## 2. Create a repository from the STU Lunar SAR Template for your team:
