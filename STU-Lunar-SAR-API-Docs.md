@@ -12,7 +12,7 @@ Written by Neil McHenry
 
 Link back to STU 2024 Lunar SAR Rules & Info: https://github.com/SimDynamX/SpaceTeamsPro/discussions/33
 
-# Available Functions
+# Available Mission Manager Functions
 
 This document lists the commands available for use in the mission manager script. Each command is designed to control specific actions of an entity within the simulation environment.
 
@@ -47,7 +47,7 @@ This document lists the commands available for use in the mission manager script
         rotate_command = Command_RotateToAzimuth(LTV2, 90.0, "Rotate1") 
         ```
 
-## Camera Commands
+## Camera Commands (Not available in *Platform 0.27.1 or 0.27.2 and STU Lunar SAR 1.0.0*, will be enabled for Activity 2)
 
 * **`CameraPan`**
     * Controls the pan of a camera attached to an entity.
