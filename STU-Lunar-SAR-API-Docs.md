@@ -83,6 +83,9 @@ Common errors:
 - `[FATAL]---[Main->PySys_MissionManager @NID:2]: ST Netcode: [10054] Existing connection was forcibly closed by the remote host. This is an unhandled disconnect, probably due to Python System MissionManager crashing / terminating. See Compute_Server/Logs/Sim_STU2_SAR_Task1_PySys_MissionManager.log for more details. Terminating program due to this unhandled disconnect.`
   - Do as it says; the error is likely in that Python System's log file.
 
+---
+
+# API Documentation
 
 # Available Mission Manager Functions
 
