@@ -1,6 +1,6 @@
 ### Up to date for Platform 0.27.2 and STU Lunar SAR 1.0.1
 
-Written by Neil McHenry
+Written by Neil McHenry and Connor Jakubik
 
 > Prerequisites:
 > - [STU Lunar SAR Competitor Setup & Learning](STU-Lunar-SAR-Competitor-Setup-&-Learning)
