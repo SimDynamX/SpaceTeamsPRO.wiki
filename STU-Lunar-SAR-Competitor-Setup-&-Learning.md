@@ -33,6 +33,8 @@ Coming Soon
 > This lesson explains the format and content of the Space Teams SimConfig file, which fully describes a mission scenario that you can create anywhere in the solar system and involving any asset, and models of entity behavior or the environment. 
 ### Tutorial Video:
 https://www.youtube.com/watch?v=HVizBCWP7U8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=2
+### Code Examples
+https://drive.google.com/file/d/1v8InF2F_aSa6oEFYGgNVITD0ZYGbpFMJ/view?usp=sharing
 ### Related Documentation
 1. [Sim Structure](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Sim-Structure)
 1. [The Parameter](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Parameter)
@@ -42,21 +44,31 @@ https://www.youtube.com/watch?v=HVizBCWP7U8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQI
 > This lesson demonstrates the example of setting up a spacecraft in orbit around a planetary body.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=Z-sUqkTrO-Y&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=4
+### Code Examples
+https://drive.google.com/file/d/182rRVFEPo-Wq1-pe29zJ2GL7GQLAIpLZ/view?usp=sharing
 
 ## Lesson 5: Model Import  (OPTIONAL)
 > This lesson explains how any CAD models created external to Space Teams can be imported and used within simulations.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=_3P4UlP1OhY&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=5
+### Code Examples
+https://drive.google.com/file/d/1rD2aIb-Ie0iYvzn2JSvl22nbRlv1sKf_/view?usp=sharing
 
 ## Lesson 6: Pawns  (OPTIONAL)
 > Pawns are entities for users to control their own movement within a simulation, which could be as a spectator or one of the entities.  For example, walking on a planetary surface, or flying through the solar system, utilize different pawns.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=pSupeGar1U8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=6
+### Code Examples
+https://drive.google.com/file/d/1v8InF2F_aSa6oEFYGgNVITD0ZYGbpFMJ/view?usp=sharing
+https://drive.google.com/file/d/1iIWTAWu1uxZHixKxcyrodwEeqEDefHoa/view?usp=sharing
 
 ## Lesson 7: Python Systems
 > In this lesson, you will learn how you can build your own Python system and implement it in Space Teams.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=ymeQkxKzFd8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=7
+### Code Examples
+https://drive.google.com/file/d/1v8InF2F_aSa6oEFYGgNVITD0ZYGbpFMJ/view?usp=sharing
+https://drive.google.com/file/d/1WFuSxa3ovtSxfUvJ3p7b_1zlpNp1-Yu4/view?usp=sharing
 ### Related Documentation
 1. [Make New Python System](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Make-New-Python-System)
 1. [Python API Docs](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Python-API-Docs)
