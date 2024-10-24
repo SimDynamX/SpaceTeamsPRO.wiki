@@ -48,6 +48,8 @@ The files in the starter code repository that are in the top folder (not API or 
   - EntityBehavior_LTV1
   - EntityBehavior_LTV2
 
+Where you should start is making small modifications to the starter code in `ExampleMM_TaskgraphSimple.py`, and seeing what happens when running the sim. Make good use of `st.OnScreenLogMessage()` and `st.OnScreenAlert()` for easy-to-see printing.
+
 # How to run the Task sims in SpaceCRAFT (the graphics portion of SpaceTeamsPRO)
 - Do the path rename change mentioned above (after having done all the setup steps)
 - Open `SpaceCRAFT.exe`
