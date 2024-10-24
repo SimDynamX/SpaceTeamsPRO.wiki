@@ -5,9 +5,6 @@ Written by Neil McHenry
 > Prerequisites:
 > - [STU Lunar SAR Competitor Setup & Learning](STU-Lunar-SAR-Competitor-Setup-&-Learning)
 
-> TODO:
-> - Final updates for Task 1
-
 ---
 
 Link back to STU 2024 Lunar SAR Rules & Info: https://github.com/SimDynamX/SpaceTeamsPro/discussions/33
