@@ -57,6 +57,33 @@ The files in the starter code repository that are in the top folder (not API or 
 - Log in
 - On the main menu, `Sim`->`User-Created Sims`->Search for and click `Repos/STU_Lunar_Sar_YourTeamName/sims/STU2_SAR_Task1.json`->`Confirm`
 
+## Handling errors and crashes
+
+If the Compute_Server crashed on sim startup, the sim may seem to start normally but around 10 seconds later a dialog box with this message comes up:
+```
+UE Server: Failed to connect to server, reason: [10061] Failed to connect to locally-running Compute_Server for simulation; this could mean Compute_Server crashed. 
+Check the latest-modified file in the Compute_Server/Logs folder for more details. 
+Would you like to return to the main menu? "No" quits the application.
+```
+If the Compute_Server crashed during the sim, a dialog box with this message comes up:
+```
+Simulation stopped; reason: [10054] Existing Platform data connection to locally-running Compute_Server was forcibly closed; this could mean Compute_Server crashed. 
+Check the latest-modified file in the Compute_Server/Logs folder for more details. 
+Would you like to return to the main menu? "No" quits the application.
+```
+
+If something like this happens, find out what caused the sim to crash by finding the set of most-recently-edited `.log` files in `/Compute_Server/Logs'.
+![image](https://github.com/user-attachments/assets/3f086f37-b0ba-47d8-b91f-64447944ca9e)
+The shortest-name log (maybe `Sim_STU2_SAR_Task1.log`) will be the main Compute_Server log. Open that one.
+
+Common errors:
+- `Python System Instance MissionManager invalid Source filepath` 
+  - Maybe you didn't rename the folder as explained above?
+  - Maybe you renamed the .py file but didn't update the sim config to match?
+- `[FATAL]---[Main->PySys_MissionManager @NID:2]: ST Netcode: [10054] Existing connection was forcibly closed by the remote host. This is an unhandled disconnect, probably due to Python System MissionManager crashing / terminating. See Compute_Server/Logs/Sim_STU2_SAR_Task1_PySys_MissionManager.log for more details. Terminating program due to this unhandled disconnect.`
+  - Do as it says; the error is likely in that Python System's log file.
+
+
 # Available Mission Manager Functions
 
 This section lists the commands available for use in the mission manager script. Each command is designed to control specific actions of an entity within the simulation environment.
