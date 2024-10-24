@@ -15,7 +15,7 @@ The lessons on this page are logically sequenced to give you a general understan
 ## ** Lesson 1: Space Teams Setup **
 > In this lesson, you will learn how to set up Space Teams PRO. 
 ### Tutorial Video:
-https://www.youtube.com/watch?v=vOV3ZJflrTE&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=2
+https://youtu.be/YuNOEanW6l0
 ### Related Documentation
 1. [Installation Setup](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Installation-Setup)
 1. [Starting your First Sim](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Starting-your-First-Sim)
