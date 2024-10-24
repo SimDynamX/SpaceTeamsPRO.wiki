@@ -42,7 +42,6 @@ The files in the starter code repository that are in the top folder (not API or 
 - **There are a few things you will need to edit in the `sims/STU2_SAR_Task1.json` sim config file:**
   - All paths that reference `STU_Competition2`, like the [Source file for the MissionManager system](https://github.com/SimDynamX/STU_Lunar_SAR/blob/3796ed2e44de09c38aba4766d408b2ef3c7a16ed/sims/STU2_SAR_Task1.json#L16) will need to have the `STU_Competition2` changed out with the repo/folder name that you are using as the name for your copy of the starter code repo.
     ![image](https://github.com/user-attachments/assets/f82cbc03-e23f-4e56-9240-8fafa33f4dfa)
-
 - Don't edit `CompetitionBackend.py`
 - You can in general change the `Source` on any of these python systems in order to change out which .py file in your repo they are using:
   - MissionManager
