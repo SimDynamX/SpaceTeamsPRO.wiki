@@ -16,6 +16,8 @@ Link to Starter Code repository: https://github.com/SimDynamX/STU_Lunar_SAR
 
 # How to set up your development environment
 
+Do the setup steps from here: [STU Lunar SAR Competitor Setup & Learning](STU-Lunar-SAR-Competitor-Setup-&-Learning)
+
 There are several ways to do python development; here is one way that is the typical way we at SimDynamX set it up.
 01. Install VS Code and open it
 01. Do `Open Folder` to `C:\Users\YOUR WINDOWS USERNAME\AppData\Local\SimDynamX\STPro\Assets`
