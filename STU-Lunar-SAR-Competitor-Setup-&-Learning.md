@@ -39,17 +39,17 @@ https://www.youtube.com/watch?v=HVizBCWP7U8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQI
 1. [The Sim Config](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Sim-Config)
 
 ## Lesson 4: Satellite Orbiter (OPTIONAL)
-> 
+> This lesson demonstrates the example of setting up a spacecraft in orbit around a planetary body.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=Z-sUqkTrO-Y&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=4
 
 ## Lesson 5: Model Import  (OPTIONAL)
-> 
+> This lesson explains how any CAD models created external to Space Teams can be imported and used within simulations.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=_3P4UlP1OhY&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=5
 
 ## Lesson 6: Pawns  (OPTIONAL)
-> 
+> Pawns are entities for users to control their own movement within a simulation, which could be as a spectator or one of the entities.  For example, walking on a planetary surface, or flying through the solar system, utilize different pawns.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=pSupeGar1U8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=6
 
@@ -62,21 +62,21 @@ https://www.youtube.com/watch?v=ymeQkxKzFd8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQI
 1. [Python API Docs](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Python-API-Docs)
 
 ## Lesson 8: Git Repo Cloning and Collaboration
-> 
+> This lesson explains how to integrate Space Teams with Git in order to manage and share team files that are used in your simulations.
 ### Tutorial Video:
 Coming Soon
 ### Related Documentation
 1. [Git Setup](STU-Lunar-SAR-Competitor-Setup-&-Learning#stu-lunar-sar-git-setup) section on this page
 
 ## Lesson 9: Sim Structure - STU Mission Manager, Task Graph & Entity Behavior
-> In this lesson,
+> The event control architecture within Space Teams is explained.  At the highest level, this involves an Event Manager for sim-wide event notification and actions. A Mission Manager controls the evolution of a simulation through data/state monitoring, decision making, and sending commands to all the entities.  At the lowest level each entity has its own behaviors and responses to commands and the environment. 
 ### Tutorial Video:
 https://www.youtube.com/watch?v=aMUDOElaqtU&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=8
 ### Related Documentation
 1. [STU Lunar SAR API Docs](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-API-Docs)
 
 ## Lesson 10: Mission Manager - Entity Telemetry & Sending Commands
-> In this lesson,
+> This lesson focuses on programming the Mission Manager, which for this competition is key for putting your search and rescue strategy into action.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=-gtWYXvbAh8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=9
 ### Helpful Documentation
