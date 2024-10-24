@@ -29,8 +29,9 @@ There are several ways to do python development; here is one way that is the typ
     01. Click `Find...`
     01. Navigate to `AppData\Local\SimDynamX\STPro\Versions\`(the highest version number in there)`\py\Scripts` and select `python.exe`, then `Select Interpreter`
         ![image](https://github.com/user-attachments/assets/1491758f-9348-430e-987f-4c45a66e33a5)
-    01. Should now be switched to the correct python interpreter and get syntax highlighting for the `spaceteams` python module.
+    01. Should now be switched to the correct python interpreter
         ![image](https://github.com/user-attachments/assets/aa5fceb4-7686-43b4-a5f0-bed983bb05ce)
+    01. And you should get syntax highlighting for the `spaceteams` python module.
         ![image](https://github.com/user-attachments/assets/98ce0980-be6c-4384-8173-fbab4d2c1f6b)
 
 
