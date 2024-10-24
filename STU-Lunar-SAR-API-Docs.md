@@ -12,6 +12,48 @@ Written by Neil McHenry
 
 Link back to STU 2024 Lunar SAR Rules & Info: https://github.com/SimDynamX/SpaceTeamsPro/discussions/33
 
+Link to Starter Code repository: https://github.com/SimDynamX/STU_Lunar_SAR
+
+# How to set up your development environment
+
+There are several ways to do python development; here is one way that is the typical way we at SimDynamX set it up.
+01. Install VS Code and open it
+01. Do `Open Folder` to `C:\Users\YOUR WINDOWS USERNAME\AppData\Local\SimDynamX\STPro\Assets`
+01. Open one of the .py files in `Repos/STU_Lunar_SAR_YourTeamName`
+01. If prompted, install the recommended python extensions, and wait for those installs to complete
+01. Set your Python interpreter to the one that was installed during setup
+    01. While having a python file open, click the python version number in the bottom right of the screen
+        ![image](https://github.com/user-attachments/assets/c1a3463e-022e-4e53-a5c2-a65054310486)
+    01. At the top of the screen, click `Enter interpreter path...`
+        ![image](https://github.com/user-attachments/assets/6f34a07e-3a27-4ef2-8d17-4f8c3a68ef99)
+    01. Click `Find...`
+    01. Navigate to `AppData\Local\SimDynamX\STPro\Versions\`(the highest version number in there)`\py\Scripts` and select `python.exe`, then `Select Interpreter`
+        ![image](https://github.com/user-attachments/assets/1491758f-9348-430e-987f-4c45a66e33a5)
+    01. Should now be switched to the correct python interpreter and get syntax highlighting for the `spaceteams` python module.
+        ![image](https://github.com/user-attachments/assets/aa5fceb4-7686-43b4-a5f0-bed983bb05ce)
+        ![image](https://github.com/user-attachments/assets/98ce0980-be6c-4384-8173-fbab4d2c1f6b)
+
+
+
+
+# Which files to modify for Task 1
+
+The files in the starter code repository that are in the top folder (not API or sims subfolders) are available to be edited by competitors. There are some exceptions:
+- Don't edit `CompetitionBackend.py`
+- There are a few things you will need to edit in the `sims/STU2_SAR_Task1.json` sim config file:
+  - All paths that reference `STU_Competition2`, like the [Source file for the MissionManager system](https://github.com/SimDynamX/STU_Lunar_SAR/blob/3796ed2e44de09c38aba4766d408b2ef3c7a16ed/sims/STU2_SAR_Task1.json#L16) will need to have the `STU_Competition2` changed out with the repo/folder name that you are using as the name for your copy of the starter code repo.
+    ![image](https://github.com/user-attachments/assets/f82cbc03-e23f-4e56-9240-8fafa33f4dfa)
+- You can in general change the `Source` on any of these python systems in order to change out which .py file in your repo they are using:
+  - MissionManager
+  - EntityBehavior_LTV1
+  - EntityBehavior_LTV2
+
+# How to run the Task sims in SpaceCRAFT (the graphics portion of SpaceTeamsPRO)
+- Do the path rename change mentioned above (after having done all the setup steps)
+- Open `SpaceCRAFT.exe`
+- Log in
+- On the main menu, `Sim`->`User-Created Sims`->Search for and click `Repos/STU_Lunar_Sar_YourTeamName/sims/STU2_SAR_Task1.json`->`Confirm`
+
 # Available Mission Manager Functions
 
 This section lists the commands available for use in the mission manager script. Each command is designed to control specific actions of an entity within the simulation environment.
