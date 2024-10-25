@@ -1,7 +1,7 @@
 | [Installing Space Teams](Home#installing-space-teams) → System Requirements |
 |------------------------------------|
 
-### Up to date for Platform 0.23.0
+### Up to date for Platform 0.27.3
 
 Written by Connor Jakubik
 
@@ -26,7 +26,7 @@ We hope to support Linux and MacOS for the full STPro application at some point,
 
 |     Component    |       Requirement       |
 |------------------|:------------------:|
-| Operating System | Windows 10 or 11, Linux, MacOS |
+| Operating System | Windows 10 or 11, Linux (WIP), MacOS (WIP) |
 | CPU Architecture | x86-64, ARM64 |
 | GPU / Driver | Unnecessary |
 | Internet Access | Unnecessary |
