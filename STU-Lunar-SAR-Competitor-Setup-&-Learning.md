@@ -43,7 +43,7 @@ Coming Soon
 1. [Starting your First Sim](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Starting-your-First-Sim)
 
 ## Lesson 3: Simulation Configuration
-> This lesson explains the format and content of the Space Teams SimConfig file, which fully describes a mission scenario that you can create anywhere in the solar system and involving any asset, and models of entity behavior or the environment. 
+> This lesson explains the format and content of the Space Teams SimConfig file, which fully describes a mission scenario that you can create anywhere in the solar system and involving any asset, and models of entity behavior or the environment. NOTE: The competition only involves a limited amount of Sim Config editing, as the users are only allowed to change out which System `Source` files are used for the Mission Manager and Entity Behavior systems.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=HVizBCWP7U8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=2
 ### Code Examples
@@ -54,21 +54,21 @@ https://drive.google.com/file/d/1v8InF2F_aSa6oEFYGgNVITD0ZYGbpFMJ/view?usp=shari
 1. [The Sim Config](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Sim-Config)
 
 ## Lesson 4: Satellite Orbiter (OPTIONAL)
-> This lesson demonstrates the example of setting up a spacecraft in orbit around a planetary body.
+> This lesson demonstrates the example of setting up a spacecraft in orbit around a planetary body. NOTE: The competition does not rely on any orbital sim elements.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=Z-sUqkTrO-Y&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=4
 ### Code Examples
 https://drive.google.com/file/d/182rRVFEPo-Wq1-pe29zJ2GL7GQLAIpLZ/view?usp=sharing
 
-## Lesson 5: Model Import  (OPTIONAL)
-> This lesson explains how any CAD models created external to Space Teams can be imported and used within simulations.
+## Lesson 5: Model Import (OPTIONAL)
+> This lesson explains how any CAD models created external to Space Teams can be imported and used within simulations. NOTE: The competition does not require user customized use of Model Import.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=_3P4UlP1OhY&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=5
 ### Code Examples
 https://drive.google.com/file/d/1rD2aIb-Ie0iYvzn2JSvl22nbRlv1sKf_/view?usp=sharing
 
 ## Lesson 6: Pawns  (OPTIONAL)
-> Pawns are entities for users to control their own movement within a simulation, which could be as a spectator or one of the entities.  For example, walking on a planetary surface, or flying through the solar system, utilize different pawns.
+> Pawns are entities for users to control their own movement within a simulation, which could be as a spectator or one of the entities.  For example, walking on a planetary surface, or flying through the solar system, utilize different pawns. NOTE: The competition starter code sims already have all the pawns they need; the Spectator pawn allows the user to fly around the mission area and see operations happening in real time.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=pSupeGar1U8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=6
 ### Code Examples
@@ -104,7 +104,6 @@ https://www.youtube.com/watch?v=aMUDOElaqtU&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQI
 > This lesson focuses on programming the Mission Manager, which for this competition is key for putting your search and rescue strategy into action.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=-gtWYXvbAh8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=9
-### Helpful Documentation
 ### Related Documentation
 1. [STU Lunar SAR API Docs](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-API-Docs)
 1. [The Entity](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Entity)
@@ -115,7 +114,7 @@ https://www.youtube.com/watch?v=-gtWYXvbAh8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQI
 > In this lesson, you will learn how to launch Space Teams in VR and how to run a VR demo simulation. 
 ### Tutorial Video:
 Coming Soon
-### Helpful Documentation
+### Related Documentation
 1. [How To Start a Sim - Differences for VR](https://github.com/SimDynamX/SpaceTeamsPro/wiki/How-To-Start-a-Sim#differences-for-vr)
 
 ---
