@@ -160,6 +160,7 @@ The following steps show how to set up your team's repo.
 01. Folder name will automatically populate
 01. `Clone`
 01. `Refresh` once the `Clone` is complete
+01. Now continue to the [Lunar SAR API Docs wiki page](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-API-Docs) for further instructions for how to set up and run sims.
 
 ---
 
