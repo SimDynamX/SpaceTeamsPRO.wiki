@@ -54,26 +54,26 @@ An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https:
 ## Dynamics
 - `Dynamics`/`PropagationType` (string)
   - Sets what PropagationType the Entity uses.
-  - Default is NoPropagation.
+  - Default is `NoPropagation`.
   - Typically, most entities should use `ComputeAcceleration`.
   - Propagation Types:
     - (Most common types have * next to them)
     - `* NoPropagation`: The entity does not have a meaningful location or physics state, and doesn't get moved in a 3D client program like SpaceCRAFT. Trying to set a location, for example, on an entity with this propagation type is invalid.
     - `ComputePosition`: 
       - The entity has a meaningful location / physics state. 
-      - Motion of the entity is assumed to be propagated (actually updating location, etc) in the Compute_Server. 
+      - Motion of the entity is assumed to be propagated (actually updating location, etc) in the Compute_Server (in a System). 
       - 3D client programs react to only Location and Rotation parameters of this Entity.
     - `ComputeVelocity`: 
       - The entity has a meaningful location / physics state. 
-      - Motion of the entity is assumed to be propagated in the Compute_Server. 
+      - Motion of the entity is assumed to be propagated in the Compute_Server (in a System). 
       - 3D client programs react to only Location, Velocity, Rotation, and AngVelocity parameters of this Entity.
     - `* ComputeAcceleration`: 
       - The entity has a meaningful location / physics state. 
-      - Motion of the entity is assumed to be propagated in the Compute_Server. 
+      - Motion of the entity is assumed to be propagated in the Compute_Server (in a System). 
       - 3D client programs react to Location, Velocity, Acceleration, Rotation, AngVelocity, and (partially) AngAcceleration parameters of this Entity.
     - `ComputeJerk`: (Unimplemented) 
       - The entity has a meaningful location / physics state. 
-      - Motion of the entity is assumed to be propagated in the Compute_Server. 
+      - Motion of the entity is assumed to be propagated in the Compute_Server (in a System). 
       - 3D client programs react to Location, Velocity, Acceleration, Rotation, AngVelocity, and (partially) AngAcceleration parameters of this Entity.
     - `Clientside_FreeBody`: (Unimplemented) 
       - The entity has a meaningful location / physics state. 
