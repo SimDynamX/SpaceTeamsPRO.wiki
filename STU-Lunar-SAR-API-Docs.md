@@ -7,6 +7,9 @@ Written by Neil McHenry and Connor Jakubik
 
 ---
 
+| [Rules & Info](https://github.com/SimDynamX/SpaceTeamsPro/discussions/33) | [Setup & Learning](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-Competitor-Setup-&-Learning) | [STU API Docs (Here)](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-API-Docs) |
+| ----- | ----- | ----- |
+
 ### Changelog:
 - `2024/10/23` Newly created
 
