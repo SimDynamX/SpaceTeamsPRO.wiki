@@ -27,7 +27,7 @@ We hope to support Linux and MacOS for the full STPro application at some point,
 |     Component    |       Requirement       |
 |------------------|:------------------:|
 | Operating System | Windows 10 or 11, Linux (WIP), MacOS (WIP) |
-| CPU Architecture | x86-64, ARM64 |
+| CPU Architecture | x86-64, ARM64 (WIP) |
 | GPU / Driver | Unnecessary |
 | Internet Access | Unnecessary |
 
