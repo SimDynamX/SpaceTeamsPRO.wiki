@@ -7,6 +7,10 @@ Written by Neil McHenry and Connor Jakubik
 
 ---
 
+### Changelog:
+- `2024/10/23` Newly created
+
+
 Link back to STU 2024 Lunar SAR Rules & Info: https://github.com/SimDynamX/SpaceTeamsPro/discussions/33
 
 Link to Starter Code repository: https://github.com/SimDynamX/STU_Lunar_SAR
