@@ -1,4 +1,4 @@
-### Up to date for Platform 0.27.2 and STU Lunar SAR 1.0.1
+### Up to date for Platform 0.27.3 and STU Lunar SAR 1.0.1
 
 Written by Neil McHenry and Connor Jakubik
 
