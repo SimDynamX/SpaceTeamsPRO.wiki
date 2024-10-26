@@ -4,6 +4,10 @@ Written by Fernando Arias and Connor Jakubik
 
 ---
 
+### Changelog:
+- `2024/10/25` Changed how we refer to API Docs page, where there are some critical steps to do before running the task sims.
+- `2024/10/21` Newly created
+
 Link back to STU 2024 Lunar SAR Rules & Info: https://github.com/SimDynamX/SpaceTeamsPro/discussions/33
 
 # Competitors are required to do Lessons 1-3 and 7-10, as well as the [Git Setup](STU-Lunar-SAR-Competitor-Setup-&-Learning#stu-lunar-sar-git-setup) and [Task 1 file modifications](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-API-Docs#which-files-to-modify-for-task-1) to be ready to start the competition.
