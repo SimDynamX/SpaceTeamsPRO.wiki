@@ -4,6 +4,9 @@ Written by Fernando Arias and Connor Jakubik
 
 ---
 
+| [Rules & Info](https://github.com/SimDynamX/SpaceTeamsPro/discussions/33) | [Setup & Learning (Here)](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-Competitor-Setup-&-Learning) | [STU API Docs](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-API-Docs) |
+| ----- | ----- | ----- |
+
 ### Changelog:
 - `2024/10/25` Changed how we refer to API Docs page, where there are some critical steps to do before running the task sims.
 - `2024/10/21` Newly created
