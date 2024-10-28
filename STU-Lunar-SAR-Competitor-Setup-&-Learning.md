@@ -29,6 +29,14 @@ The lessons on this page are logically sequenced to give you a general understan
 > In this lesson, you will learn how to set up Space Teams PRO. 
 ### Tutorial Video:
 https://youtu.be/YuNOEanW6l0
+
+Video content errata (updated 2024/10/27):
+01. Initially goes to SimDynamX/SC_Platform repository. Users will not see this. Should be SimDynamX/SpaceTeamsPro.
+01. Code section on SpaceTeamsPro repo is just a few reference PDFs; it’s only there because GitHub requires a repo to have code. The meaningful sections of the SpaceTeamsPro repo are the Issues, Discussions, and Wiki.
+01. There is a new step on spaceteamspro.com to activate the personal use trial license that you get from making an account.
+01. Recommended to open the top-level install directory (SpaceTeamsPro…) in VS Code so you can see SharedData directory. For user files, recommended to open the Assets folder (same folder that it takes you to from the button in Project Management).
+01. Some updates to the UI since the video was recorded.
+
 ### Related Documentation
 1. [Installation Setup](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Installation-Setup)
 1. [Starting your First Sim](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Starting-your-First-Sim)
