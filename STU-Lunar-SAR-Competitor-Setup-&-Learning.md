@@ -8,6 +8,7 @@ Written by Fernando Arias and Connor Jakubik
 | ----- | ----- | ----- | ----- |
 
 ### Changelog:
+- `2024/10/27` Added video errata.
 - `2024/10/25` Changed how we refer to API Docs page, where there are some critical steps to do before running the task sims.
 - `2024/10/21` Newly created
 
@@ -30,7 +31,7 @@ The lessons on this page are logically sequenced to give you a general understan
 ### Tutorial Video:
 https://youtu.be/YuNOEanW6l0
 
-Video content errata (updated 2024/10/27):
+Video errata (updated 2024/10/27):
 01. Initially goes to SimDynamX/SC_Platform repository. Users will not see this. Should be SimDynamX/SpaceTeamsPro.
 01. Code section on SpaceTeamsPro repo is just a few reference PDFs; it’s only there because GitHub requires a repo to have code. The meaningful sections of the SpaceTeamsPro repo are the Issues, Discussions, and Wiki.
 01. There is a new step on spaceteamspro.com to activate the personal use trial license that you get from making an account.
@@ -54,6 +55,34 @@ Coming Soon
 > This lesson explains the format and content of the Space Teams SimConfig file, which fully describes a mission scenario that you can create anywhere in the solar system and involving any asset, and models of entity behavior or the environment. NOTE: The competition only involves a limited amount of Sim Config editing, as the users are only allowed to change out which System `Source` files are used for the Mission Manager and Entity Behavior systems.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=HVizBCWP7U8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=2
+
+Video Errata (updated 2024/10/27):
+01. The proper name for Sim Config files is “Sim Config”, not JSON. It happens to be JSON format and use a .json file extension for now. Many people call it a JSON anyway; this will change (later) when rename all our sim config and entity config files .simconf and .enconf.
+01. The Local Assets folder can be easily opened through a button in the Project Management UI in the main title menu. 
+    01. The main reason it’s in there and not Documents is the Local Assets folder should primarily be managed by tools dealing with git repos and such. If we put it in Documents, various things such as OneDrive and other backup tools would conflict with the file operations and cause chaos. Also, if someone else downloads your sim and the file paths point at Documents, there is no guarantee you don’t already have same-named files there that conflict. We might at some point add another “file location type” which points to somewhere more convenient to manage manually such as Documents.
+01. Data_Monitor is still possible to use but we have much better tools now: ParamWrangler.py and the Parameters gadget in SpaceCRAFT. Data_Monitor requires running a separate python script to start the viewing program. It's not necessary to get data out of the sim. I typically leave that out and use ParamWrangler, and set Active to false when I don’t want it to pop up.
+01. Spicy uses NAIF CSPICE, which is the C library for the SPICE toolkit, an space ephemeris processing toolkit updated by JPL. We wrote Spicy; NAIF wrote CSPICE.
+01. Should use more recent format for Time section on SimEntity; reference the sim config wiki.
+01. Gadgets will need an update for the Tabbed UI gadgets update. See https://github.com/SimDynamX/SpaceTeamsPro/issues/43.
+01. `Dynamics` section
+    01. See https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Entity#dynamics for current info.
+    01. InterpolationType, IsRebaseCenter, and GenerateCollider are deprecated; no effect on the sim.
+    01. In general, there are many Dynamics parameters that are required or not depending on what propagator you are using on an Entity. Expected to have some changes soon with a refactor to how entity propagators are assigned. 
+    01. ResidentFrame is important. Reference the Entity wiki page for more details.
+    01. PropagationType affects quite a few things. Reference the Entity wiki page for more details.
+01. Rotation is xyzw Hamilton, right handed quaternion.
+01. Much of the video content is focused on sim details of how SnapAssetToSurface and the other pawn details work. The Sim Config in particular does not require all of these elements to be there; see https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Sim-Config for current info.
+01. FromTemplate entity type loads an EntityConfig (which can be a different Entity Type) from Source_Path entity config file and applies ParamOverrides to add or replace parameters on the entity config before loading it as an entity in the sim. It has nothing to do with Model Import. Model import happens on the Object_Loaded entity type, or (older and deprecated) on a BP entity type with BP path Entity_Loaded_BP (if I recall correctly).
+01. You don’t need to be on a MoonCentered include-sim to do stuff on the moon. All of our locations, etc are relative based on `ResidentFrame` so you are meant to only use some of these `IncludeSims`:
+    01. `Core/Compute_Server/BaseSims/SolarSystem`
+    01. `Core/Compute_Server/BaseSims/SolarSystem_InertialFrames` (these top two are the typical ones)
+    01. `Core/Compute_Server/BaseSims/EarthMoonSun` (`SolarSystem` minus everything but earth, moon, sun, and SSB)
+    01. A few VERY particular ones for REALLY specialized sims.
+    01. In general picking the include sims is something that our Create New Sim tool in the UI will do for you. As of 0.27.3 still work in progress.
+01. Systems that are `Active: false` can still be applied to entities.
+01. Sort by most-recently-created in the `Logs` folder to have the most recent logs be shown on top.
+
+
 ### Code Examples
 https://drive.google.com/file/d/1v8InF2F_aSa6oEFYGgNVITD0ZYGbpFMJ/view?usp=sharing
 ### Related Documentation
