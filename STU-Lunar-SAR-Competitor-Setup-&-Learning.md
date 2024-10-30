@@ -47,7 +47,7 @@ Video errata (updated 2024/10/27):
 ## Lesson 2: Platform Basics
 > This lessons explains the Space Teams PRO application user interface.  Learn how to set up the initial conditions of a simulation including selection of location and assets, placement, initial conditions, and choice of built-in models.
 ### Tutorial Video:
-[Coming Soon](https://www.youtube.com/watch?v=pYcoKw95eiM&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=3)
+(https://www.youtube.com/watch?v=pYcoKw95eiM&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=3)
 ### Related Documentation
 1. [Starting your First Sim](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Starting-your-First-Sim)
 
