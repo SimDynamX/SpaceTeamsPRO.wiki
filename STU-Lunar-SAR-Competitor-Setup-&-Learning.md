@@ -44,10 +44,10 @@ Video errata (updated 2024/10/27):
 1. [Space Teams Pro Wiki - Installing Space Teams](https://github.com/SimDynamX/SpaceTeamsPro/wiki#installing-space-teams)
 1. [How To Start a Sim](https://github.com/SimDynamX/SpaceTeamsPro/wiki/How-To-Start-a-Sim)
 
-## Lesson 2: The Space Teams User Interface
+## Lesson 2: Platform Basics
 > This lessons explains the Space Teams PRO application user interface.  Learn how to set up the initial conditions of a simulation including selection of location and assets, placement, initial conditions, and choice of built-in models.
 ### Tutorial Video:
-Coming Soon
+[Coming Soon](https://www.youtube.com/watch?v=pYcoKw95eiM&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=3)
 ### Related Documentation
 1. [Starting your First Sim](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Starting-your-First-Sim)
 
