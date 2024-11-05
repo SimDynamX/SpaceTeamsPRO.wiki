@@ -209,15 +209,24 @@ st.logger_info("Lidar info: " + str(rel_vecs) + ", " + str(radii) + ", " + str(h
     * Returns: A tuple containing a boolean indicating target detection, the target's location as a NumPy array, and a boolean for comms status.
 
 ## Slope vs. Power Curves
+Each entity utilizes a variable amount of power based on the slope angle it sees. Please reference the plots below for each entity:
+
 ![LTV Slope Power Curve](https://drive.google.com/uc?export=view&id=1mWkVoXnlbouZEuHkC9lPMTEwPaYihfFl)
-![LTV Slope Power Curve](https://drive.google.com/uc?export=view&id=1mWkVoXnlbouZEuHkC9lPMTEwPaYihfFl)
-![LTV Slope Power Curve](https://drive.google.com/uc?export=view&id=1mWkVoXnlbouZEuHkC9lPMTEwPaYihfFl)
-![LTV Slope Power Curve](https://drive.google.com/uc?export=view&id=1mWkVoXnlbouZEuHkC9lPMTEwPaYihfFl)
-![LTV Slope Power Curve](https://drive.google.com/uc?export=view&id=1mWkVoXnlbouZEuHkC9lPMTEwPaYihfFl)
+![Scout Slope Power Curve](https://drive.google.com/uc?export=view&id=1WhbujNmp5mjXrlMBGvDF218tH-6lBfOC)
+![Sampling Slope Power Curve](https://drive.google.com/uc?export=view&id=1TMpxcNSRTqrulci-POMMngPEXg9gXXVn)
+![Truck Slope Power Curve](https://drive.google.com/uc?export=view&id=1InTrHxjfKAiCEopQNSHqe_BCzU15SRhk)
+![Excavator Slope Power Curve](https://drive.google.com/uc?export=view&id=1VmXjS77OrIhbV0H0FkW2UGjdoKSaqXiU)
+
 ## Slope vs. Speed Curves
+Each entity's speed is limited based on the slope angle it encounters. Please reference the plots below for each entity:
+
+![LTV Slope Speed Curve](https://drive.google.com/uc?export=view&id=1-HrKrbXMnRFhWppe83guOOFOv27mNZ5y)
+![Scout Slope Speed Curve](https://drive.google.com/uc?export=view&id=1j_JKgBCK-H0duDLoOpGhZbSp2NUnFqHG)
+![Sampling Slope Speed  Curve](https://drive.google.com/uc?export=view&id=1s2ttIWbMQkORVDCCQztTaFIMcRAiVLMZ)
+![Truck Slope Speed Curve](https://drive.google.com/uc?export=view&id=1BQWQayKReRFFz0vvPuNcskLioT5wacAi)
+![Excavator Slope Speed Curve](https://drive.google.com/uc?export=view&id=11AfXBm_tDhjppmSiFX-tHqxro7FCGMnM)
 
 ## Task Graph
-
 The `TaskGraph` module provides a way to define and manage a sequence of tasks with dependencies. Each task represents an action to be performed by an entity, such as moving to a location or capturing an image. The task graph ensures that tasks are executed in the correct order and that dependencies between tasks are met.
 
 **Example Usage:**
