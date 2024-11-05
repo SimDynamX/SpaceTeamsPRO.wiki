@@ -11,8 +11,8 @@ Written by Neil McHenry and Connor Jakubik
 | ----- | ----- | ----- | ----- |
 
 ### Changelog:
+- `2024/11/04` Added Slope vs. Power and Slope vs. Speed Curves
 - `2024/10/23` Newly created
-- `2024/11/4` Added Slope vs. Power and Slope vs. Speed Curves
 
 Link back to STU 2024 Lunar SAR Rules & Info: https://github.com/SimDynamX/SpaceTeamsPro/discussions/33
 
