@@ -12,7 +12,7 @@ Written by Neil McHenry and Connor Jakubik
 
 ### Changelog:
 - `2024/10/23` Newly created
-
+- `2024/11/4` Added Slope vs. Power and Slope vs. Speed Curves
 
 Link back to STU 2024 Lunar SAR Rules & Info: https://github.com/SimDynamX/SpaceTeamsPro/discussions/33
 
@@ -208,6 +208,11 @@ st.logger_info("Lidar info: " + str(rel_vecs) + ", " + str(radii) + ", " + str(h
     * Checks if the target has been detected by the scanner.
     * Returns: A tuple containing a boolean indicating target detection, the target's location as a NumPy array, and a boolean for comms status.
 
+## Slope vs. Power Curves
+![LTV Slope Power Curve](https://drive.google.com/file/d/1mWkVoXnlbouZEuHkC9lPMTEwPaYihfFl/view?usp=sharing)
+
+## Slope vs. Speed Curves
+
 ## Task Graph
 
 The `TaskGraph` module provides a way to define and manage a sequence of tasks with dependencies. Each task represents an action to be performed by an entity, such as moving to a location or capturing an image. The task graph ensures that tasks are executed in the correct order and that dependencies between tasks are met.
@@ -230,6 +235,5 @@ task_graph.add_task(task2, ["Task1"])  # task2 depends on task1
 
 # ... (rest of the script)
 
-## Slope vs. Power Curves
-![LTV Slope Power Curve](https://drive.google.com/file/d/1mWkVoXnlbouZEuHkC9lPMTEwPaYihfFl/view?usp=sharing)
-## Slope vs. Speed Curves
+
+
