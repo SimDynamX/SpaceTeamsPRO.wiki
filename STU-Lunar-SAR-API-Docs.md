@@ -209,8 +209,11 @@ st.logger_info("Lidar info: " + str(rel_vecs) + ", " + str(radii) + ", " + str(h
     * Returns: A tuple containing a boolean indicating target detection, the target's location as a NumPy array, and a boolean for comms status.
 
 ## Slope vs. Power Curves
-![LTV Slope Power Curve](https://drive.google.com/file/d/1mWkVoXnlbouZEuHkC9lPMTEwPaYihfFl/view?usp=sharing)
-
+![LTV Slope Power Curve](https://drive.google.com/uc?export=view&id=1mWkVoXnlbouZEuHkC9lPMTEwPaYihfFl)
+![LTV Slope Power Curve](https://drive.google.com/uc?export=view&id=1mWkVoXnlbouZEuHkC9lPMTEwPaYihfFl)
+![LTV Slope Power Curve](https://drive.google.com/uc?export=view&id=1mWkVoXnlbouZEuHkC9lPMTEwPaYihfFl)
+![LTV Slope Power Curve](https://drive.google.com/uc?export=view&id=1mWkVoXnlbouZEuHkC9lPMTEwPaYihfFl)
+![LTV Slope Power Curve](https://drive.google.com/uc?export=view&id=1mWkVoXnlbouZEuHkC9lPMTEwPaYihfFl)
 ## Slope vs. Speed Curves
 
 ## Task Graph
