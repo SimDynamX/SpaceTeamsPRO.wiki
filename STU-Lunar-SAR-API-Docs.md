@@ -229,3 +229,7 @@ task_graph.add_task(task1, [])  # No dependencies for the first task
 task_graph.add_task(task2, ["Task1"])  # task2 depends on task1
 
 # ... (rest of the script)
+
+## Slope vs. Power Curves
+![LTV Slope Power Curve](https://drive.google.com/file/d/1mWkVoXnlbouZEuHkC9lPMTEwPaYihfFl/view?usp=sharing)
+## Slope vs. Speed Curves
