@@ -78,7 +78,7 @@ Check the latest-modified file in the Compute_Server/Logs folder for more detail
 Would you like to return to the main menu? "No" quits the application.
 ```
 
-If something like this happens, find out what caused the sim to crash by finding the set of most-recently-edited `.log` files in `/Compute_Server/Logs'.
+If something like this happens, find out what caused the sim to crash by finding the set of most-recently-edited `.log` files in `/Compute_Server/Logs`.
 ![image](https://github.com/user-attachments/assets/3f086f37-b0ba-47d8-b91f-64447944ca9e)
 The shortest-name log (maybe `Sim_STU2_SAR_Task1.log`) will be the main Compute_Server log. Open that one.
 
