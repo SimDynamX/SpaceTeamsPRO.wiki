@@ -52,8 +52,7 @@ The files in the starter code repository that are in the top folder (not API or 
 - Don't edit `CompetitionBackend.py`
 - You can in general change the `Source` on any of these python systems in order to change out which .py file in your repo they are using:
   - MissionManager
-  - EntityBehavior_LTV1
-  - EntityBehavior_LTV2
+  - EntityBehavior_(any)
 
 Where you should start is making small modifications to the starter code in `ExampleMM_TaskgraphSimple.py`, and seeing what happens when running the sim. Make good use of `st.OnScreenLogMessage()` and `st.OnScreenAlert()` for easy-to-see printing.
 
@@ -80,6 +79,7 @@ Would you like to return to the main menu? "No" quits the application.
 
 If something like this happens, find out what caused the sim to crash by finding the set of most-recently-edited `.log` files in `/Compute_Server/Logs`.
 ![image](https://github.com/user-attachments/assets/3f086f37-b0ba-47d8-b91f-64447944ca9e)
+
 The shortest-name log (maybe `Sim_STU2_SAR_Task1.log`) will be the main Compute_Server log. Open that one.
 
 Common errors:
