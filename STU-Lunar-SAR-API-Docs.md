@@ -51,10 +51,14 @@ The files in the starter code repository that are in the top folder (not API or 
     ![image](https://github.com/user-attachments/assets/f82cbc03-e23f-4e56-9240-8fafa33f4dfa)
 - Don't edit `CompetitionBackend.py`
 - You can in general change the `Source` on any of these python systems in order to change out which .py file in your repo they are using:
-  - MissionManager
-  - EntityBehavior_(any)
+  - `MissionManager`
+  - `EntityBehavior_`(any)
 
 Where you should start is making small modifications to the starter code in `ExampleMM_TaskgraphSimple.py`, and seeing what happens when running the sim. Make good use of `st.OnScreenLogMessage()` and `st.OnScreenAlert()` for easy-to-see printing.
+
+
+# Which files to modify for Task 2
+Same as Task 1. There are more `EntityBehavior_` Systems to modify the `Source` on than before.
 
 # How to run the Task sims in SpaceCRAFT (the graphics portion of SpaceTeamsPRO)
 - Do the path rename change mentioned above (after having done all the setup steps)
