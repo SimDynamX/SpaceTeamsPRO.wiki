@@ -105,24 +105,24 @@ This section lists the commands available for use in the mission manager script.
 
 ## Movement Commands
 
-* **`MoveToCoord`**
+* **`Command_MoveToCoord(en, xy, task_id)`**
     * Moves an entity to a specified XY coordinate.
     * Parameters:
-        * `en`: The entity to be moved (e.g., LTV1).
+        * `en`: The entity to be moved (e.g., `LTV1`).
         * `xy`: An `XY` object representing the target coordinate.
         * `task_id`: A unique string identifier for this move command.
     * Example Usage:
         ```python
         # Create an XY coordinate object
-        target_xy = XY(100.0, 50.0) 
-        
+        target_xy = XY(100.0, 50.0)
+
         # Create a MoveToCoord command for LTV1 with task ID "Move1"
-        move_command = Command_MoveToCoord(LTV1, target_xy, "Move1") 
+        move_command = Command_MoveToCoord(LTV1, target_xy, "Move1")
         ```
 
 ## Orientation Commands
 
-* **`RotateToAzimuth`**
+* **`Command_RotateToAzimuth(en, azimuth, task_id)`**
     * Rotates an entity to a specified azimuth angle.
     * Parameters:
         * `en`: The entity to be rotated.
@@ -131,12 +131,12 @@ This section lists the commands available for use in the mission manager script.
     * Example Usage:
         ```python
         # Create a RotateToAzimuth command for LTV2 to face 90 degrees with task ID "Rotate1"
-        rotate_command = Command_RotateToAzimuth(LTV2, 90.0, "Rotate1") 
+        rotate_command = Command_RotateToAzimuth(LTV2, 90.0, "Rotate1")
         ```
 
-## Camera Commands (Not available in *Platform 0.27.1 or 0.27.2 and STU Lunar SAR 1.0.0*, will be enabled for Activity 2)
+## Camera Commands
 
-* **`CameraPan`**
+* **`Command_CameraPan(en, azimuth_deg, elevation_deg, task_id)`**
     * Controls the pan of a camera attached to an entity.
     * Parameters:
         * `en`: The entity whose camera will be panned.
@@ -146,9 +146,10 @@ This section lists the commands available for use in the mission manager script.
     * Example Usage:
         ```python
         # Create a CameraPan command for LTV1 with task ID "CameraPan1"
-        camera_command = Command_CameraPan(LTV1, 45.0, 30.0, "CameraPan1") 
+        camera_command = Command_CameraPan(LTV1, 45.0, 30.0, "CameraPan1")
         ```
-* **`CaptureImage`**
+
+* **`Command_CaptureImage(en, exposure, task_id)`**
     * Captures an image using a camera attached to an entity.
     * Parameters:
         * `en`: The entity whose camera will capture the image.
@@ -157,9 +158,45 @@ This section lists the commands available for use in the mission manager script.
     * Example Usage:
         ```python
         # Create a CaptureImage command for LTV2 with task ID "Capture1"
-        capture_command = Command_CaptureImage(LTV2, 4.0, "Capture1") 
+        capture_command = Command_CaptureImage(LTV2, 4.0, "Capture1")
         ```
 
+## Image Processing
+
+This section describes how to process images captured by an entity's camera.
+
+The example code below shows the `ProcessImage` function, which converts the raw image data to an RGB image for display or further analysis.
+
+```python
+# Camera image processing
+img_rgb = None
+image_changed = False
+
+def ProcessImage(image : st.CapturedImage):
+    global img_rgb
+    global image_changed
+    resx = image.properties.ResolutionX
+    resy = image.properties.ResolutionY
+    img_r = np.array(image.PixelsR, dtype=np.uint8).reshape((resy, resx))
+    img_g = np.array(image.PixelsG, dtype=np.uint8).reshape((resy, resx))
+    img_b = np.array(image.PixelsB, dtype=np.uint8).reshape((resy, resx))
+
+    # Stack channels into a single 3D array (height x width x 3)
+    img_rgb = np.stack((img_r, img_g, img_b), axis=-1)
+    image_changed = True
+
+# Example Usage:
+# Assuming 'payload' is a st.ParamMap object received from a CameraCapture command completion
+image = st.CapturedImage()
+image.PixelsR = payload.GetParamArray(st.VarType.uint8, "PixelsR")
+image.PixelsG = payload.GetParamArray(st.VarType.uint8, "PixelsG")
+image.PixelsB = payload.GetParamArray(st.VarType.uint8, "PixelsB")
+image.properties.ResolutionX = payload.GetParam(st.VarType.int32, "ResolutionX")
+image.properties.ResolutionY = payload.GetParam(st.VarType.int32, "ResolutionY")
+image.properties.EV = payload.GetParam(st.VarType.double, "Exposure")
+image.properties.FOV = payload.GetParam(st.VarType.double, "FOV")
+ProcessImage(image)
+```
 
 ## Entity Telemetry
 
