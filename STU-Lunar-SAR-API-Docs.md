@@ -1,4 +1,4 @@
-### Up to date for Platform 0.27.3 and STU Lunar SAR 1.0.1
+### Up to date for Platform 0.27.4 and STU Lunar SAR 1.0.1
 
 Written by Neil McHenry and Connor Jakubik
 
@@ -11,6 +11,7 @@ Written by Neil McHenry and Connor Jakubik
 | ----- | ----- | ----- | ----- |
 
 ### Changelog:
+- `2024/11/08` Documentation for GetStateOfCharge and GetChargingStationXY Entity Telemetry functions.
 - `2024/11/06` Small updates for Task 2.
 - `2024/11/04` Added Slope vs. Power and Slope vs. Speed Curves.
 - `2024/10/23` Newly created.
@@ -187,32 +188,57 @@ st.logger_info("Lidar info: " + str(rel_vecs) + ", " + str(radii) + ", " + str(h
 
 * **`GetMovementState(en)`**
     * Retrieves the movement state of an entity.
-    * Returns: A tuple containing the movement state (e.g., "Moving", "Stopped") and a boolean indicating comms status.
+    * Returns: A tuple containing:
+        *  The movement state (e.g., "Moving", "Stopped").
+        *  A boolean indicating comms status.
 
 * **`IsMoving(en)`**
     * Checks if an entity is currently in motion.
-    * Returns: A tuple containing a boolean indicating if the entity is moving and another boolean for comms status.
+    * Returns: A tuple containing:
+        * A boolean indicating if the entity is moving.
+        * A boolean indicating comms status.
 
 * **`GetCurrentXY(en)`**
     * Gets the current XY coordinates of an entity.
-    * Returns: A tuple containing an `XY` object representing the coordinates and a boolean for comms status.
+    * Returns: A tuple containing:
+        * An `XY` object representing the coordinates.
+        * A boolean indicating comms status.
 
 * **`GetMoveToXY(en)`**
     * Gets the target XY coordinates to which an entity is moving.
-    * Returns: A tuple containing an `XY` object representing the target coordinates and a boolean for comms status.
+    * Returns: A tuple containing:
+        * An `XY` object representing the target coordinates.
+        * A boolean indicating comms status.
 
 * **`GetAzimuth(en)`**
     * Gets the current azimuth angle of an entity.
-    * Returns: A tuple containing the azimuth angle in degrees and a boolean for comms status.
+    * Returns: A tuple containing:
+        * The azimuth angle in degrees.
+        * A boolean indicating comms status.
 
 * **`GetLidarObstacles(en)`**
     * Retrieves lidar sensor data about obstacles around an entity.
-    * Returns: A tuple containing a list of relative vectors to obstacles, a list of their radii, and a boolean for comms status.
+    * Returns: A tuple containing:
+        * A list of relative vectors to obstacles.
+        * A list of their radii.
+        * A boolean indicating comms status.
 
 * **`GetTargetScanStatus(en)`**
     * Checks if the target has been detected by the scanner.
-    * Returns: A tuple containing a boolean indicating target detection, the target's location as a NumPy array, and a boolean for comms status.
+    * Returns: A tuple containing:
+        * A boolean indicating target detection.
+        * The target's location as an `XY` object. 
+        * A boolean indicating comms status.
 
+* **`GetStateOfCharge(en)`**
+    * Returns the 0-1 fraction of charge of the entity's battery.
+    * Returns: A tuple containing:
+        * The state of charge.
+        * A boolean indicating comms status. 
+
+* **`GetChargingStationXY()`**
+    * Returns the XY coordinate of the charging station.
+    * Returns: An `XY` object representing the charging station coordinates.
 ## Slope vs. Power Curves
 Each entity utilizes a variable amount of power based on the slope angle it sees. Please reference the plots below for each entity:
 
