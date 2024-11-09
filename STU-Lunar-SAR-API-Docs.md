@@ -1,4 +1,4 @@
-### Up to date for Platform 0.27.4 and STU Lunar SAR 1.0.1
+### Up to date for Platform 0.27.5 and STU Lunar SAR 1.0.1
 
 Written by Neil McHenry and Connor Jakubik
 
@@ -11,6 +11,7 @@ Written by Neil McHenry and Connor Jakubik
 | ----- | ----- | ----- | ----- |
 
 ### Changelog:
+- `2024/11/09` Updates for Platform 0.27.5.
 - `2024/11/08` Documentation for GetStateOfCharge and GetChargingStationXY Entity Telemetry functions.
 - `2024/11/06` Small updates for Task 2.
 - `2024/11/04` Added Slope vs. Power and Slope vs. Speed Curves.
@@ -19,6 +20,14 @@ Written by Neil McHenry and Connor Jakubik
 Link back to STU 2024 Lunar SAR Rules & Info: https://github.com/SimDynamX/SpaceTeamsPro/discussions/33
 
 Link to Starter Code repository: https://github.com/SimDynamX/STU_Lunar_SAR
+
+**Subsection Links:**
+- [Development Environment Setup](#How-to-set-up-your-development-environment)
+- [Modifying Files for Tasks 1 & 2](#Which-files-to-modify-for-Task-1)
+- [Handling Errors and Crashes](#handling-errors-and-crashes)
+- [API Documentation](#API-Documentation)
+- [Mission Manager Functions](#Available-Mission-Manager-Functions)
+- [Task Graph](#Task-Graph)
 
 # How to set up your development environment
 
