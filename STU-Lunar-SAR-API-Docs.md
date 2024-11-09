@@ -113,7 +113,9 @@ XY coordinates (meters):
          |                                                  |
          |                                                  |
          |                                                  |
-         |                                                  |
+         |                    y                             |
+         |                    ↑                             |
+         |                     → x, North                   |
          |                                                  |
          |                                                  |
          |                                                  |
