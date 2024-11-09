@@ -20,7 +20,7 @@ Written by Connor Jakubik
 
 We hope to support Linux and MacOS for the full STPro application at some point, but that is not currently in active development.
 
-## Compatibility **(Compute_Server / Python API Only)**
+## Compatibility _(Compute_Server / Python API Only)_
 
 > NOTE: We are not yet releasing STPro (even just the Compute_Server portion) for platforms besides Windows. We have Linux and MacOS working internally; please post an Issue if you would like to request a release on a different OS or CPU architecture (without the graphics / interaction client; only Compute_Server / Python API).
 
