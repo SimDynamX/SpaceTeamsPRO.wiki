@@ -104,6 +104,7 @@ Common errors:
 The crash site location is guaranteed to be within these bounds. They are given in both latitude/longitude pairs and local XY coordinates.
 
 Latitude bounds: [-89.39°, -89.34°] = [89.39° S, 89.34° S]
+
 Longitude bounds: [-139.0°, -134.5°] = [139.0° W, 134.5° W]
 
 XY coordinates (meters):
