@@ -15,11 +15,11 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
 
+01. `2024/11/11` [Python Developer Setup](Python-Developer-Setup)
 01. `2024/11/11` [How to Start a Sim](How-To-Start-a-Sim)
 01. `2024/08/11` [Space Teams Platform Simulation Structure](Sim-Structure)
 01. `2024/08/03` [The Entity / Entity Types](The-Entity)
 01. `2024/08/03` [The Sim Config](The-Sim-Config)
-01. `2024/06/18` [Make a New Python System](Make-New-Python-System)
 
 ***
 
@@ -49,7 +49,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 # Simulation Development Workflow
 ### 0. **FAQ:** Issues marked [question](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=label%3Aquestion+) and [FAQ](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=+label%3AFAQ+)
 01.  ❌ `2023/00/00` [Making Sim Configs](Making-Sim-Configs) ⭐
-01.  ☑️ `2024/03/25` [Python Developer Setup](Python-Developer-Setup)
+01.  ✅ `2024/11/11` [Python Developer Setup](Python-Developer-Setup)
 01.  ☑️ `2023/09/18` [C++ Developer Setup](Cpp-Developer-Setup)
 01.  ☑️ `2024/06/18` [Make a New Python System](Make-New-Python-System)
 01.  ☑️ `2024/03/25` [Python API Docs](Python-API-Docs)
