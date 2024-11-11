@@ -1,7 +1,7 @@
 | [Simulation Development Workflow](Home#simulation-development-workflow) → Making Sim Configs |
 |------------------------------------|
 
-### Up to date for Platform 0.19.0
+### Up to date for Platform 0.25.0
 
 Written by Connor Jakubik
 
@@ -9,6 +9,7 @@ Written by Connor Jakubik
 
 # Making Sim Configs
 
-Duplicate `SC_Demos/empty.json` and add things from there.
+- Duplicate `SC_Demos/empty.json` and add things from there.
+- Can use `Create New Sim` interface in SpaceCRAFT application to begin from a starting point and use a UI for initial sim editing.
 
 > Work in progress.
