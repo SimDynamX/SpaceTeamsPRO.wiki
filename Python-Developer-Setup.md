@@ -29,6 +29,7 @@ Written by Connor Jakubik
     01. **OneDrive / Backup & Sync with Google Drive**
         01. **Be very wary of whether these affect the directories you place Platform files in! Many developer projects are VERY MUCH NOT friendly with these file syncing programs, as they have lots of tiny files that get regenerated often, and many huge files that result in a slow sync. It's not useful to have a backup of Platform files or any other GitHub repo, because once you commit and push changes, they're already backed up in GitHub. It's often very difficult or tedious to remove these files from the sync'd data once they've been sync'd.**
         01. You might want to disable these services in their entirety.
+        01. `AppData/Local` and `AppData/LocalLow` are typically not synced by default.
 
 # How to set up your development environment
 
