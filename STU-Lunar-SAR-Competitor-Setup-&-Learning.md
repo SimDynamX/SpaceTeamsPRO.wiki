@@ -137,15 +137,17 @@ https://www.youtube.com/watch?v=aMUDOElaqtU&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQI
 ### Related Documentation
 1. [STU Lunar SAR API Docs](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-API-Docs)
 
-## Lesson 10: Mission Manager - Entity Telemetry & Sending Commands
-> This lesson focuses on programming the Mission Manager, which for this competition is key for putting your search and rescue strategy into action.
+## Lesson 10: Command and Control:  Lunar Search and Rescue
+> This lesson focuses on programming the Mission Manager, which for this competition is key for putting your search and rescue strategy into action.  It covers how to access entity data/telemetry and how to send commands to control all entities within your simulation.  
 ### Tutorial Video:
-https://www.youtube.com/watch?v=-gtWYXvbAh8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=9
+https://www.youtube.com/watch?v=zrobcd-xjGk&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=12
+### Code Examples
+
 ### Related Documentation
 1. [STU Lunar SAR API Docs](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-API-Docs)
-1. [The Entity](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Entity)
-1. [The Parameter](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Parameter)
-1. [The Entity Config](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Entity-Config)
+2. [The Entity](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Entity)
+3. [The Parameter](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Parameter)
+4. [The Entity Config](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Entity-Config)
 
 ## Lesson 11: Running a Demo Simulation in VR (OPTIONAL)
 > In this lesson, you will learn how to launch Space Teams in VR and how to run a VR demo simulation. 
