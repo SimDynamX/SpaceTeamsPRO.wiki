@@ -75,6 +75,8 @@ To make a simulation in Space Teams, one makes a Simulation Configuration (sim c
 
 # Logging / Error Handling
 
+Main wiki page: [Logging & Error Handling](Logging-Error-Handling)
+
 On the Compute_Server or any Python System, console output as well as logging to a file are all handled by our custom-made _Atomic Logger_ feature. This is a threadsafe logging framework that has configurable console and file outputs, does colored text output with ANSI escape sequences, and allows many separately-configured Logger objects to write to overlapping sets of output files / pipes with proper mutual-exclusion locking.
 
 When an unhandled exception or other internal error occurs in either a C++ System or a Python System, unless a particular option is changed, the exception is caught and printed by the Fatal log function.
