@@ -49,7 +49,7 @@ After some loading time, you should see the Earth from above, exactly how it sho
 ## Also try the sim in VR
 Open the SpaceCRAFT app through `SpaceCRAFT_VR.bat`. From there, you are presented with the normal flat screen UI. Interact with this by pointing with your VR controller and clicking with the trigger.
 
-You may need to log in once in flat-screen mode once before starting in VR mode. The login UI is (as of now) partially flat screen only.
+You may need to log in once in flat-screen mode once before starting in VR mode. The login UI is (as of 0.27.5) partially flat screen only.
 
 ## What to Do
 Post screenshots in the [Discussions section](https://github.com/SimDynamX/SpaceTeamsPro/discussions/categories/screenshots-videos) of this repository!
