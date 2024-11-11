@@ -44,7 +44,7 @@ This skips the menus and starts the Unreal app directly into a simulation, with 
 
 Optional arguments include:
 - `-vr`: Start in VR mode (can also be done by itself to open the menu in VR)
-- `-raytracing`: Run the sim with higher-fidelity raytraced shadows (as opposed to Cascaded Shadowmaps)
+- (temporarily removed in v0.25.0+) `-raytracing`: Run the sim with higher-fidelity raytraced shadows
 > Work in progress.
 
 # 3) Starting the Compute_Server by itself
@@ -60,7 +60,12 @@ Optional arguments include:
 > Work in progress.
 
 # 4) Running a sim through the Python API
-01. `sc.standalone_sim("packages/path/to/your/sim.json")`
+- Must be running python through the Space Teams python venv for the ST version you're using. 
+    - Can use `Compute_Server/sc_python.bat` to take care of this for you. 
+- Use `import spaceteams as st` for importing the spaceteams python API 
+    - The `spaceteams` python module is only installed in that venv, and it installs per-version when you run `FirstTimeSetup.bat`.
+- Working directory must be `/Compute_Server` in the install directory.
+01. `st.standalone_sim("packages/path/to/your/sim.json")`
     01. The directory can also start with `Core/packages/......` to correspond to the `Compute_Server/packages` folder in the STPro install directory, or `Local/......` to correspond to the `AppData/Local/SimDynamX/STPro/Assets` folder.
 
 > Work in progress.
