@@ -1,7 +1,7 @@
 | [Installing Space Teams](Home#installing-space-teams) → Starting your First Sim |
 |------------------------------------|
 
-### Up to date for Platform 0.27.1
+### Up to date for Platform 0.27.5
 
 Written by Connor Jakubik
 
@@ -47,7 +47,7 @@ After some loading time, you should see the Earth from above, exactly how it sho
 
 
 ## Also try the sim in VR
-> Work in progress instructions
+> Work in progress written instructions; see video
 
 ## What to Do
 Post screenshots in the [Discussions section](https://github.com/SimDynamX/SpaceTeamsPro/discussions/categories/screenshots-videos) of this repository!
