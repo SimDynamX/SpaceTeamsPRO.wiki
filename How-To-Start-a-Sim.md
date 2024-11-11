@@ -1,7 +1,7 @@
 | [The Fundamentals](Home#the-fundamentals) → How To Start a Sim |
 |------------------------------------|
 
-### Up to date for Platform 0.26.2
+### Up to date for Platform 0.27.5
 
 Written by Connor Jakubik
 
@@ -33,6 +33,8 @@ This is the typical way users will be interacting with the application when not 
 
 ## Differences for VR
 Open the SpaceCRAFT app through `SpaceCRAFT_VR.bat`. From there, you are presented with the normal flat screen UI. Interact with this by pointing with your VR controller and clicking with the trigger.
+
+You may need to log in once in flat-screen mode once before starting in VR mode. The login UI is (as of 0.27.5) partially flat screen only.
 
 # 2) Command line scripted start of Unreal UI
 This skips the menus and starts the Unreal app directly into a simulation, with some options.
