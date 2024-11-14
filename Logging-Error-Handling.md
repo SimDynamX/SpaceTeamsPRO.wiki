@@ -25,4 +25,7 @@ Sort by most-recently-modified while browsing these folders.
 > WIP
 
 # Log Severities
+- `Info` - Standard message
+- `Warning` - Something concerning has happened
+- `Error` - 
 > WIP
