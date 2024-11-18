@@ -194,6 +194,30 @@ This section lists the commands available for use in the mission manager script.
         capture_command = Command_CaptureImage(LTV2, 4.0, "Capture1")
         ```
 
+## Antenna Commands
+
+* **`Command_PickUpAntenna(en, task_id)`**
+    * Commands an entity to pick up an antenna.
+    * Parameters:
+        * `en`: The entity that will pick up the antenna.
+        * `task_id`: A unique string identifier for this command.
+    * Example Usage:
+        ```python
+        # Create a PickUpAntenna command for LTV1 with task ID "PickUp1"
+        pick_up_command = Command_PickUpAntenna(LTV1, "PickUp1")
+        ```
+
+* **`Command_PlaceDownAntenna(en, task_id)`**
+    * Commands an entity to place down an antenna.
+    * Parameters:
+        * `en`: The entity that will place down the antenna.
+        * `task_id`: A unique string identifier for this command.
+    * Example Usage:
+        ```python
+        # Create a PlaceDownAntenna command for LTV1 with task ID "PlaceDown1"
+        place_down_command = Command_PlaceDownAntenna(LTV1, "PlaceDown1")
+        ```
+
 ## Image Processing
 
 This section describes how to process images captured by an entity's camera.
