@@ -11,6 +11,7 @@ Written by Neil McHenry and Connor Jakubik
 | ----- | ----- | ----- | ----- |
 
 ### Changelog:
+- `2024/11/19` Many changes for Task 3, including new API functions and revised gaussian speed vs slope curves.
 - `2024/11/09` Updates for Platform 0.27.5.
 - `2024/11/08` Documentation for GetStateOfCharge and GetChargingStationXY Entity Telemetry functions.
 - `2024/11/06` Small updates for Task 2.
@@ -345,11 +346,20 @@ Each entity utilizes a variable amount of power based on the slope angle it sees
 ## Slope vs. Speed Curves
 Each entity's speed is limited based on the slope angle it encounters. Please reference the plots below for each entity:
 
-![LTV Slope Speed Curve](https://drive.google.com/uc?export=view&id=1-HrKrbXMnRFhWppe83guOOFOv27mNZ5y)
-![Scout Slope Speed Curve](https://drive.google.com/uc?export=view&id=1j_JKgBCK-H0duDLoOpGhZbSp2NUnFqHG)
-![Sampling Slope Speed  Curve](https://drive.google.com/uc?export=view&id=1s2ttIWbMQkORVDCCQztTaFIMcRAiVLMZ)
-![Truck Slope Speed Curve](https://drive.google.com/uc?export=view&id=1BQWQayKReRFFz0vvPuNcskLioT5wacAi)
-![Excavator Slope Speed Curve](https://drive.google.com/uc?export=view&id=11AfXBm_tDhjppmSiFX-tHqxro7FCGMnM)
+### LTV
+![ltv_speed](https://github.com/user-attachments/assets/945a9c9a-86bd-4e6c-b03b-02abe5a4f701)
+
+### Scout
+![scout_speed](https://github.com/user-attachments/assets/c30ee9ea-c35c-43c7-8589-ba56971be51d)
+
+### Sampling Rover
+![sampler_speed](https://github.com/user-attachments/assets/b80c1e89-d47b-4a61-9398-2a7865da28de)
+
+### Truck Rover
+![truck_speed](https://github.com/user-attachments/assets/26921104-f8a9-4eae-8eb7-845c5e5179c9)
+
+### Excavator Rover
+![excavator_speed](https://github.com/user-attachments/assets/6af5b6ca-8281-4884-a78e-effface25cfb)
 
 ## Task Graph
 The `TaskGraph` module provides a way to define and manage a sequence of tasks with dependencies. Each task represents an action to be performed by an entity, such as moving to a location or capturing an image. The task graph ensures that tasks are executed in the correct order and that dependencies between tasks are met.
