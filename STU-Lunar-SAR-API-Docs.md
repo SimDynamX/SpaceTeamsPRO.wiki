@@ -152,6 +152,7 @@ This section lists the commands available for use in the mission manager script.
         # Check for LTV1 comms
         has_comms = mm.EnHasComms(LTV1)
         ```
+    * An equivalent function called `HasComms` is provided in `EntityTelemetry`
 
 ## Movement Commands
 
@@ -168,6 +169,17 @@ This section lists the commands available for use in the mission manager script.
 
         # Create a MoveToCoord command for LTV1 with task ID "Move1"
         move_command = Command_MoveToCoord(LTV1, target_xy, "Move1")
+        ```
+
+* **`Command_Stop(en, task_id)`**
+    * Stops an entity that is currently moving. Has no effect if the entity is not moving; always completes (doesn't fail) if the entity has comms.
+    * Parameters:
+        * `en`: The entity to be stopped (e.g., `LTV1`).
+        * `task_id`: A unique string identifier for this stop command.
+    * Example Usage:
+        ```python
+        # Create a Stop command for LTV1 with task ID "Stop1"
+        stop_command = Command_Stop(LTV1, "Stop1")
         ```
 
 ## Orientation Commands
