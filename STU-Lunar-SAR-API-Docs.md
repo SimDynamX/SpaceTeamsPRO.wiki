@@ -305,6 +305,14 @@ st.logger_info("Lidar info: " + str(rel_vecs) + ", " + str(radii) + ", " + str(h
 
 ## Entity Telemetry Functions
 
+* **`LatLonAltToXY(lla)`**
+    * Converts an `st.PlanetUtils.LatLonAlt` object (consisting of latitude, longitude, and altitude) to local XY coordinates.
+    * Returns: an `XY` object with properties `XY.x` and `XY.y`.
+
+* **`XYToLatLonAlt(xy)`**
+    * Converts an `XY` object (consisting of local x and y location) to an `st.PlanetUtils.LatLonAlt` object (consisting of latitude, longitude, and altitude).
+    * Returns: an `st.PlanetUtils.LatLonAlt` object (lla) with member getter functions `lla.lat()`, `lla.lon()`, and `lla.alt()`.
+
 * **`HasComms(en)`**
     * Checks if an entity has communication capabilities.
     * Returns: `True` if the entity has comms, `False` otherwise.
