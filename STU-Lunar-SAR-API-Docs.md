@@ -256,7 +256,7 @@ image.properties.FOV = payload.GetParam(st.VarType.double, "FOV")
 ProcessImage(image)
 ```
 
-## Entity Telemetry
+# Entity Telemetry
 
 The `EntityTelemetry` module provides functions to access telemetry data for entities in the simulation. This data includes position, orientation, sensor readings, and communication status.
 
@@ -334,16 +334,26 @@ st.logger_info("Lidar info: " + str(rel_vecs) + ", " + str(radii) + ", " + str(h
 * **`GetChargingStationXY()`**
     * Returns the XY coordinate of the charging station.
     * Returns: An `XY` object representing the charging station coordinates.
-## Slope vs. Power Curves
+
+# Slope vs. Power Curves
 Each entity utilizes a variable amount of power based on the slope angle it sees. Please reference the plots below for each entity:
 
+### LTV
 ![LTV Slope Power Curve](https://drive.google.com/uc?export=view&id=1mWkVoXnlbouZEuHkC9lPMTEwPaYihfFl)
+
+### Scout
 ![Scout Slope Power Curve](https://drive.google.com/uc?export=view&id=1WhbujNmp5mjXrlMBGvDF218tH-6lBfOC)
+
+### Sampling Rover
 ![Sampling Slope Power Curve](https://drive.google.com/uc?export=view&id=1TMpxcNSRTqrulci-POMMngPEXg9gXXVn)
+
+### Truck Rover
 ![Truck Slope Power Curve](https://drive.google.com/uc?export=view&id=1InTrHxjfKAiCEopQNSHqe_BCzU15SRhk)
+
+### Excavator Rover
 ![Excavator Slope Power Curve](https://drive.google.com/uc?export=view&id=1VmXjS77OrIhbV0H0FkW2UGjdoKSaqXiU)
 
-## Slope vs. Speed Curves
+# Slope vs. Speed Curves
 Each entity's speed is limited based on the slope angle it encounters. Please reference the plots below for each entity:
 
 ### LTV
@@ -361,7 +371,7 @@ Each entity's speed is limited based on the slope angle it encounters. Please re
 ### Excavator Rover
 ![excavator_speed](https://github.com/user-attachments/assets/6af5b6ca-8281-4884-a78e-effface25cfb)
 
-## Task Graph
+# Task Graph
 The `TaskGraph` module provides a way to define and manage a sequence of tasks with dependencies. Each task represents an action to be performed by an entity, such as moving to a location or capturing an image. The task graph ensures that tasks are executed in the correct order and that dependencies between tasks are met.
 
 **Example Usage:**
