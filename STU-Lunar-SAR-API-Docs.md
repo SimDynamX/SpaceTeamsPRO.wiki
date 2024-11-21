@@ -322,12 +322,29 @@ st.logger_info("Lidar info: " + str(rel_vecs) + ", " + str(radii) + ", " + str(h
     * Returns: A tuple containing:
         *  The movement state (e.g., "Moving", "Stopped").
         *  A boolean indicating comms status.
+    * Docstring:
+        ```python
+        Get the movement state of the entity.
+        Also returns whether the entity had comms.
+        If the entity does not have comms, the function will return a default value.
+
+        Movement states:
+        Loiter      - The entity is stationary.
+        LoiterUntil - (unused) The entity is stationary until a certain time.
+        Ride        - (unused) The entity is embarked on another entity.
+        StopRide    - (unused) The Entity is disembarking from another entity.
+        Startup     - (unused) The entity is starting up.
+        Moving      - The entity is moving to a destination.
+        Reversing   - The entity is moving in reverse to a destination.
+        Cooldown    - (unused) The entity is shutting down.
+        ```
 
 * **`IsMoving(en)`**
     * Checks if an entity is currently in motion.
     * Returns: A tuple containing:
         * A boolean indicating if the entity is moving.
         * A boolean indicating comms status.
+
 
 * **`GetCurrentXY(en)`**
     * Gets the current XY coordinates of an entity.
