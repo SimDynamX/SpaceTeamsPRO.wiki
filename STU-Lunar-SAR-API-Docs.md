@@ -137,6 +137,22 @@ XY coordinates (meters):
 
 This section lists the commands available for use in the mission manager script. Each command is designed to control specific actions of an entity within the simulation environment.
 
+## Checking for Communications Line of Sight
+
+* **`EnHasComms(en)`**
+    * Checks if an entity has line of sight to any communications antenna.
+    * Parameters:
+        * `en`: The entity to check (e.g., `LTV1`).
+    * Example Usage:
+        ```python
+        # Import Mission Manager
+        import API.MissionManagerFuncs as MM
+        mm = MM.MissionManager()
+        
+        # Check for LTV1 comms
+        has_comms = mm.EnHasComms(LTV1)
+        ```
+
 ## Movement Commands
 
 * **`Command_MoveToCoord(en, xy, task_id)`**
