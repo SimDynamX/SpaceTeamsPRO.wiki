@@ -137,6 +137,88 @@ XY coordinates (meters):
 
 This section lists the commands available for use in the mission manager script. Each command is designed to control specific actions of an entity within the simulation environment.
 
+## Commanding (In General)
+
+* **`SendCommand(en, command_type, command)`**
+    * _NOTE_: Call this directly when you are _not_ using a taskgraph to dispatch this command.
+    * Sends a command to an entity.
+    * The payload can be used to send additional information about the command.
+    * Returns whether command sent successfully; will need to call this function again if
+    the subject entity is not in comms.
+    * Use EnHasComms(en) to check if entity has comms.
+    * Parameters:
+        * `en`: The entity to command (e.g., `LTV1`).
+        * `command_type`: The command type (e.g., `MoveToCoord`).
+        * `command`: `Command` object constructed with a valid `Command_`[command name] function (listed in the next section).
+    * Example Usage:
+        ```python
+        # Send a camera pan command
+        azimuth = 150.0 #deg
+        elevation = 10.0 #deg
+        mm.SendCommand(LTV1, "CameraPan", Command_CameraPan(LTV1, azimuth, elevation, ""))
+        ```
+
+* **`OnCommandComplete(en, command_type, reaction)`**
+    * Registers a reaction (Python function with an `st.ParamMap` argument) to a command completion.
+        * A `lambda` function can also be used as a reaction if additional inputs are needed.
+    * Parameters:
+        * `en`: The entity to register a reaction for (e.g., `LTV1`).
+        * `command_type`: The command type (e.g., `MoveToCoord`).
+        * `reaction`: Python function object (type the name only unless using a lambda).
+    * Example Usage (no lambda):
+        ```python
+        # Reaction to a stop command
+        def Stop_Complete_LTV1(payload : st.ParamMap):
+            # Example of a reaction (printing something)
+            st.OnScreenLogMessage("LTV1: Stop command complete.", "MM Surface Movement", st.Severity.Info)
+            # If this command is part of a taskgraph, also run the following to mark this task as completed.
+            LTV1_TaskComplete(payload)
+        # Registering the reaction
+        mm.OnCommandComplete(LTV1, "Stop", Stop_Complete_LTV1)
+        ```
+    * Example Usage (with lambda):
+        ```python
+        # Reaction to a stop command
+        def Stop_Complete(payload : st.ParamMap, en : st.Entity):
+            # Example of a reaction (printing something)
+            st.OnScreenLogMessage(f"{en.getName()}: Stop command complete.", "MM Surface Movement", st.Severity.Info)
+            # If this command is part of a taskgraph, also run the following to mark this task as completed.
+            General_TaskComplete(payload, en)
+        # Registering the reaction
+        mm.OnCommandComplete(LTV1, "Stop", lambda payload : Stop_Complete(payload, LTV1))
+        ```
+        ```
+
+* **`OnCommandFail(en, command_type, reaction)`**
+    * Registers a reaction (Python function with an `st.ParamMap` argument) to a command failure.
+        * A `lambda` function can also be used as a reaction if additional inputs are needed.
+    * Parameters:
+        * `en`: The entity to register a reaction for (e.g., `LTV1`).
+        * `command_type`: The command type (e.g., `MoveToCoord`).
+        * `reaction`: Python function object (type the name only unless using a lambda).
+    * Example Usage (no lambda):
+        ```python
+        # Reaction to a stop command
+        def Stop_Fail_LTV1(payload : st.ParamMap):
+            # Example of a reaction (printing something)
+            st.OnScreenLogMessage("LTV1: Stop command complete.", "MM Surface Movement", st.Severity.Info)
+            # If this command is part of a taskgraph, also run the following to mark this task as completed.
+            LTV1_TaskComplete(payload)
+        # Registering the reaction
+        mm.OnCommandFail(LTV1, "Stop", Stop_Fail_LTV1)
+        ```
+    * Example Usage (with lambda):
+        ```python
+        # Reaction to a stop command
+        def Stop_Fail(payload : st.ParamMap, en : st.Entity):
+            # Example of a reaction (printing something)
+            st.OnScreenLogMessage(f"{en.getName()}: Stop command failed.", "MM Surface Movement", st.Severity.Error)
+            # If this command is part of a taskgraph, also run the following to mark this task as completed.
+            General_TaskFail(payload, en)
+        # Registering the reaction
+        mm.OnCommandFail(LTV1, "Stop", lambda payload : Stop_Fail(payload, LTV1))
+        ```
+
 ## Checking for Communications Line of Sight
 
 * **`EnHasComms(en)`**
@@ -145,10 +227,6 @@ This section lists the commands available for use in the mission manager script.
         * `en`: The entity to check (e.g., `LTV1`).
     * Example Usage:
         ```python
-        # Import Mission Manager
-        import API.MissionManagerFuncs as MM
-        mm = MM.MissionManager()
-        
         # Check for LTV1 comms
         has_comms = mm.EnHasComms(LTV1)
         ```
