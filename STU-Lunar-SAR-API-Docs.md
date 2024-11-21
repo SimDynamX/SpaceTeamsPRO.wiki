@@ -190,7 +190,6 @@ This section lists the commands available for use in the mission manager script.
         # Registering the reaction
         mm.OnCommandComplete(LTV1, "Stop", lambda payload : Stop_Complete(payload, LTV1))
         ```
-        ```
 
 * **`OnCommandFail(en, command_type, reaction)`**
     * Registers a reaction (Python function with an `st.ParamMap` argument) to a command failure.
