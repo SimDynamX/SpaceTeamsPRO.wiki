@@ -324,6 +324,7 @@ st.logger_info("Lidar info: " + str(rel_vecs) + ", " + str(radii) + ", " + str(h
         *  A boolean indicating comms status.
     * Docstring:
         ```python
+        '''
         Get the movement state of the entity.
         Also returns whether the entity had comms.
         If the entity does not have comms, the function will return a default value.
@@ -337,6 +338,7 @@ st.logger_info("Lidar info: " + str(rel_vecs) + ", " + str(radii) + ", " + str(h
         Moving      - The entity is moving to a destination.
         Reversing   - The entity is moving in reverse to a destination.
         Cooldown    - (unused) The entity is shutting down.
+        '''
         ```
 
 * **`IsMoving(en)`**
@@ -344,25 +346,56 @@ st.logger_info("Lidar info: " + str(rel_vecs) + ", " + str(radii) + ", " + str(h
     * Returns: A tuple containing:
         * A boolean indicating if the entity is moving.
         * A boolean indicating comms status.
-
+    * Docstring:
+        ```python
+        '''
+        Get whether the entity is currently moving.
+        Also returns whether the entity had comms.
+        If the entity does not have comms, the function will return a default value.
+        '''
+        ```
 
 * **`GetCurrentXY(en)`**
     * Gets the current XY coordinates of an entity.
     * Returns: A tuple containing:
         * An `XY` object representing the coordinates.
         * A boolean indicating comms status.
+    * Docstring:
+        ```python
+        '''
+        Get the current XY coordinate of the entity.
+        Also returns whether the entity had comms.
+        If the entity does not have comms, the function will return a default value.
+        '''
+        ```
 
 * **`GetMoveToXY(en)`**
     * Gets the target XY coordinates to which an entity is moving.
     * Returns: A tuple containing:
         * An `XY` object representing the target coordinates.
         * A boolean indicating comms status.
+    * Docstring:
+        ```python
+        '''
+        Get the current move-to waypoint XY coordinate of the entity.
+        Also returns whether the entity had comms.
+        If the entity does not have comms, the function will return a default value.
+        '''
+        ```
 
 * **`GetAzimuth(en)`**
     * Gets the current azimuth angle of an entity.
     * Returns: A tuple containing:
         * The azimuth angle in degrees.
         * A boolean indicating comms status.
+    * Docstring:
+        ```python
+        '''
+        Get the current azimuth of the entity.
+        Also returns whether the entity had comms.
+        If the entity does not have comms, the function will return a default value.
+        '''
+        ```
 
 * **`GetLidarObstacles(en)`**
     * Retrieves lidar sensor data about obstacles around an entity.
@@ -370,6 +403,16 @@ st.logger_info("Lidar info: " + str(rel_vecs) + ", " + str(radii) + ", " + str(h
         * A list of relative vectors to obstacles.
         * A list of their radii.
         * A boolean indicating comms status.
+    * Docstring:
+        ```python
+        '''
+        Returns a list of relative vectors to obstacles and their radii.
+        3rd element of the returned tuple is whether the entity has comms and thus whether the
+        returned values are valid.
+        Also returns whether the entity had comms.
+        If the entity does not have comms, the function will return a default value.
+        '''
+        ```
 
 * **`GetTargetScanStatus(en)`**
     * Checks if the target has been detected by the scanner.
@@ -377,16 +420,51 @@ st.logger_info("Lidar info: " + str(rel_vecs) + ", " + str(radii) + ", " + str(h
         * A boolean indicating target detection.
         * The target's location as an `XY` object. 
         * A boolean indicating comms status.
+    * Docstring:
+        ```python
+        '''
+        Returns whether a target has been found and the location of the found target.
+        Also returns whether the entity had comms.
+        If the entity does not have comms, the function will return a default value.
+        '''
+        ```
 
 * **`GetStateOfCharge(en)`**
     * Returns the 0-1 fraction of charge of the entity's battery.
     * Returns: A tuple containing:
         * The state of charge.
         * A boolean indicating comms status. 
+    * Docstring:
+        ```python
+        '''
+        Returns the 0-1 fraction of charge of the entity's battery.
+        Also returns whether the entity had comms.
+        If the entity does not have comms, the function will return a default value.
+        '''
+        ```
 
 * **`GetChargingStationXY()`**
     * Returns the XY coordinate of the charging station.
     * Returns: An `XY` object representing the charging station coordinates.
+    * Docstring:
+        ```python
+        '''
+        Returns the XY coordinate of the charging station.
+        Doesn't require comms.
+        '''
+        ```
+
+* **`GetAntennaXY(index)`**
+    * Returns the XY coordinate of the appropriate antenna.
+    * Returns: An `XY` object representing the antenna coordinates.
+    * Docstring:
+        ```python
+        '''
+        Returns the XY coordinate of the appropriate antenna.
+        Index is 1->3.
+        Doesn't require comms.
+        '''
+        ```
 
 # Slope vs. Power Curves
 Each entity utilizes a variable amount of power based on the slope angle it sees. Please reference the plots below for each entity:
