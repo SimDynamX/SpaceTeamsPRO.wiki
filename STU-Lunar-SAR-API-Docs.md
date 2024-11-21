@@ -72,6 +72,9 @@ Where you should start is making small modifications to the starter code in `Exa
 # Which files to modify for Task 2
 Same as Task 1. There are more `EntityBehavior_` Systems to modify the `Source` on than before.
 
+# Which files to modify for Final Task
+Same as Task 2.
+
 # How to run the Task sims in SpaceCRAFT (the graphics portion of SpaceTeamsPRO)
 - Do the path rename change mentioned above (after having done all the setup steps)
 - Open `SpaceCRAFT.exe`
