@@ -4,8 +4,8 @@ Written by Fernando Arias and Connor Jakubik
 
 ---
 
-| [Rules & Info](https://github.com/SimDynamX/SpaceTeamsPro/discussions/33) | [Setup & Learning (Here)](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-Competitor-Setup-&-Learning) | [STU API Docs](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-API-Docs) | [Q&A Discussions Category](https://github.com/SimDynamX/SpaceTeamsPro/discussions/categories/2024-lunar-sar-competition-q-a) |
-| ----- | ----- | ----- | ----- |
+| [Rules & Info](https://github.com/SimDynamX/SpaceTeamsPro/discussions/33) | [Setup & Learning (Here)](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-Competitor-Setup-&-Learning) | [STU API Docs](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-API-Docs) | [Q&A Discussions Category](https://github.com/SimDynamX/SpaceTeamsPro/discussions/categories/2024-lunar-sar-competition-q-a) | [Starter Code](https://github.com/SimDynamX/STU_Lunar_SAR) | [Starter Code Releases](https://github.com/SimDynamX/STU_Lunar_SAR/releases)
+| ----- | ----- | ----- | ----- | ----- | ----- |
 
 ### Changelog:
 - `2024/10/27` Added video errata.
