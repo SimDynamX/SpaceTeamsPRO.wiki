@@ -7,8 +7,8 @@ Written by Neil McHenry and Connor Jakubik
 
 ---
 
-| [Rules & Info](https://github.com/SimDynamX/SpaceTeamsPro/discussions/33) | [Setup & Learning](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-Competitor-Setup-&-Learning) | [STU API Docs (Here)](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-API-Docs) | [Q&A Discussions Category](https://github.com/SimDynamX/SpaceTeamsPro/discussions/categories/2024-lunar-sar-competition-q-a) |
-| ----- | ----- | ----- | ----- |
+| [Rules & Info](https://github.com/SimDynamX/SpaceTeamsPro/discussions/33) | [Setup & Learning](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-Competitor-Setup-&-Learning) | [STU API Docs (Here)](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-API-Docs) | [Q&A Discussions Category](https://github.com/SimDynamX/SpaceTeamsPro/discussions/categories/2024-lunar-sar-competition-q-a) | [Starter Code](https://github.com/SimDynamX/STU_Lunar_SAR) | [Starter Code Releases](https://github.com/SimDynamX/STU_Lunar_SAR/releases)
+| ----- | ----- | ----- | ----- | ----- | ----- |
 
 ### Changelog:
 - `2024/11/19` Many changes for Task 3, including new API functions and revised gaussian speed vs slope curves.
