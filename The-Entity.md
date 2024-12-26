@@ -188,6 +188,13 @@ Entities are spawned in different ways depending on their type. Different nodes 
     * `Username`: a string, set to `"(No User)"` initially, that indicates the username of the client that takes ownership of this pawn.
     * `GraphicsFrame`: an EntityRef to the Entity which this Pawn uses the body-fixed frame of as a Graphics Frame. If you possess (switch control to) this pawn, the Graphics Frame will be changed to match this Entity. More details in [reference frames docs](ReferenceFrames).
 
+### `Camera`
+  * Since v0.27.4.
+  * Move this entity into place by setting its location/rotation, resident frame. Capture an image using C++ or Python functions:
+    * C++: `st_camera::CaptureImage()` and `st_camera::OnImageReceived()`
+    * Python: `st.CaptureImage()` and `st.OnImageReceived()`
+  * No `#Camera` parameters section.
+
 ### `Assembly`
   * This (WIP) type is similar to a `FromTemplate` type, except this `Assembly`-type Entity will be kept during the simulation.
   * Upon spawning its subparts, this Assembly will hold `EntityRef` parameters to them in each of the `#Assembly`/`Subparts`/`<subpart name>`/`Ref` locations.
