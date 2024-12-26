@@ -226,7 +226,12 @@ Entities are spawned in different ways depending on their type. Different nodes 
 
 ### `Assembly`
   * This (WIP) type is similar to a `FromTemplate` type, except this `Assembly`-type Entity will be kept during the simulation.
+  * An assembly defines Subparts as well as Edges.
+    * Subparts are similar to FromTemplate type, and all get loaded in "with" this assembly entity. As of v0.28.0, rigid physical connection to the parent Assembly entity is assumed.
+    * Edges define connections between Subparts. All edges have a To and a From EntityRef, a 
   * Upon spawning its subparts, this Assembly will hold `EntityRef` parameters to them in each of the `#Assembly`/`Subparts`/`<subpart name>`/`Ref` locations.
+  * Upon spawning its edges, this Assembly will hold `EntityRef` parameters to them in each of the `#Assembly`/`Edges`/`<edge name>`/`Ref` locations.
+  * NOTE: the parameters that are defined in `#Assembly`/`Subparts`/`<subpart name>`/ and `#Assembly`/`Edges`/`<edge name>`/ are only the INITIAL values of those parameters. The real values that are updated by the sim are in the parameters of the separate Entity referred to by `"Ref"`.
   * `#Assembly` required parameters:
     * `Subparts`: a param map with a nested param map for each Subpart of this Assembly
     * Required parameters for each Subpart:
@@ -236,5 +241,8 @@ Entities are spawned in different ways depending on their type. Different nodes 
         * `Rel_Rotation`: a `doubleV4` with the quaternion rotation of this subpart relative to its parent.
         * `Socket`: an `int32` that denotes which of the parent's sockets the subpart occupies, and is -1 if the subpart does not occupy a socket.
         * `Attachment`: a `string` that matches one of a set of possible ways this subpart is attached to its parent: (TODO).
+    * `Edges`: a param map with a nested param map for each Edge of this Assembly
+    * Required parameters for each Edge:
+      * > (WIP)
 
 We may add more Entity types in the future. The variable type for the `type` field is a string, so unfamiliar entity types on a certain client program can still be parsed without error.
