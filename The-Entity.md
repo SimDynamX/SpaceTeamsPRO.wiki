@@ -19,42 +19,34 @@ An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https:
 
 `Entity` is a subclass of `GenParamMap` (explained in [The Parameter wiki doc](The-Parameter)). The parameters held in an Entity's ParamMap define the entire sim representation of that Entity.
 
-## Entity Member Variables
+Each Entity has an `id` in UUID format, which uniquely identifies that entity. The UUID is generated from an integer if the entity was in the sim config, and generated with randomness if the entity is added to the sim. 
 
-### On both `Compute_Server` and UE Client:
-01. `EntityID_t id`
-    * UUID (Universally Unique Identifier)
-    * constant per Entity
-01. `string name`
-    * We do not yet know if we're going to specify this to be unique. At the moment, Entities only need to have a unique name in the Sim Config (for EntityRef assignment purposes). Internal developer discussion here: https://github.com/SimDynamX/SC_Platform/issues/660.
-    * constant per Entity
-01. `string type`
-    * This type affects how this Entity is spawned.
-    * constant per Entity
+Each entity has a `Type`, which affects how this Entity is constructed depending on the program that is loading it. The Compute_Server has almost no distinction in behavior between types, and the SpaceCRAFT application treats each type differently to set up graphics and interaction functionality. For example, a `Planet`-type Entity will be constructed with code that handles procedural 3D planet surface rendering.
 
-### On `Compute_Server`:
-01. Class `Entity` is a subclass of `Entity_Base`.
-
-### On UE Client:
-01. Class `EntityComp` is a subclass of both `Entity_Base` and UE class `UComponent`
-01. An `EntityComp` is applied to base Entity `AActor`-subclass classes like `AEntity_Impl` and `AEntity_Pawn`.
+Each entity has a `Name`, which is either specified in the sim config or supplied as part of the `EntityConfig` for the `AddEntity()` function call. Entity names are used for creating EntityRef values in a sim config, and show in various sim UI, so we typically like to keep them deduplicated, even though the `id` of each entity is enough to uniquely identify it. We may change this later to ensure no duplicate names.
 
 ---
 
 # Entity Common Parameters
+
+These parameter keys correspond to standardized parameters that are used across Space Teams to control sim functionality. Some of these parameters are wrapped with get/set functions in the `Entity_Base` class. If those functions exist, they should be used in place of directly accessing parameter values, as they may have extra side effects and error handling.
+
 ## Basic 
 - `#Required`/`Name` (string)
   - Sets the `name` on the Entity.
+  - Functions: `getName()`
 - `#Required`/`Type` (string)
   - Sets the `type` on the Entity.
+  - Functions: `getType()`
 - `#Required`/`Systems` (JSON array of string)
   - Not parsed as a parameter; used only in the Sim Config. Assigns Systems on this Entity.
-  - Unused in an EntityConfig (as of v0.25.0)
+  - Unused in an EntityConfig (as of v0.28.0)
 
 ## Dynamics
 - `Dynamics`/`PropagationType` (string)
   - Sets what PropagationType the Entity uses.
-  - Default is `NoPropagation`.
+  - Functions: `getPropagationType()`, `setPropagationType()`
+  - Default: `NoPropagation`.
   - Typically, most entities should use `ComputeAcceleration`.
   - Propagation Types:
     - (Most common types have * next to them)
@@ -96,12 +88,13 @@ An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https:
 - `Dynamics`/`ResidentFrame` (`EntityRef`)
   - Chooses a body-fixed frame of an Entity to be the coordinate basis to express all dynamics parameters on this Entity.
   - For example, if you set a ResidentFrame of Mars for an entity, and set its location to [1.1 * Mars Radius, 0, 0], the Entity will start at 0,0 Latitude/Longitude above the surface.
+  - Functions: `getResidentFrame()`, `setResidentFrame()`
   - Default: Sim Base Frame
     - Highly recommended to always use a ResidentFrame that is not defaulted.
 - `Location`, `Rotation`, `Velocity`, `AngVelocity`, `Acceleration`, `AngAcceleration`
   - All of type `doubleV3` besides `Rotation` which is `doubleV4`
   - These are the state parameters of an Entity. They are used in combination with their sim timestamp to extrapolate the state of an Entity.
-  - Almost always, these are not directly get/set; use Reference Frame-aware Entity `getLocation()`, `getRotation()`, `setLocation()`, `setRotation()`, etc functions instead.
+  - **Almost always, these are not directly get/set; use Reference Frame-aware Entity `getLocation()`, `getRotation()`, `setLocation()`, `setRotation()`, etc functions instead.**
   - The parameter values are expressed in the Resident Frame.
   - `Rotation` is a `x,y,z,w` Hamilton quaternion, corresponding to the passive Transformation matrix (as opposed to active Rotation matrix) from the ResidentFrame to the body frame of this Entity.
   - `Rotation` `w` value is the scalar term, and our core code typically normalizes the quaternion to have a positive `w` term when getting/setting a quaternion in Space Teams.
@@ -112,9 +105,13 @@ An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https:
 ### Necessary for RigidBodyPropagator
 - `Dynamics`/`Mass` (`double`)
   - Body mass
+  - Functions: `getMass()`, `setMass()`
+    - Not forcibly synchronized with Inertia.
   - Default: 1 kg
 - `Dynamics`/`Inertia_BodyFixed` (`doubleM3x3`)
   - Body inertia tensor
+  - Functions: > (WIP)
+    - Not forcibly synchronized with Mass.
   - Default: 1-meter homogenous sphere with total mass from Mass parameter.
   - Expressed In: Body Axes, kg * m^2
   - NOTE: RigidBodyPropagator currently assumes the entity body axes origin is co-located with the center of mass. 
@@ -162,7 +159,7 @@ An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https:
 
 # Entity Types
 
-Entities are spawned in different ways depending on their type. Different nodes (client & server programs) in the Platform handle Entity Types differently. The following describes the significance of each Entity Type as specified in a `Sim Config` or `Entity Template` / `Entity Config`. Besides `FromTemplate` and `Assembly`, these only become significant in our Unreal Engine (UE) client program.
+Entities are spawned in different ways depending on their type. Different programs in the Platform handle Entity Types differently. The following describes the significance of each Entity Type as specified in a `Sim Config` or `Entity Template` / `Entity Config`. Besides `FromTemplate` and `Assembly`, these only become significant in our Unreal Engine (UE) client program.
 
 ### `Data`
   * Minimal, parameters only.
@@ -252,3 +249,25 @@ Entities are spawned in different ways depending on their type. Different nodes 
   * Read above for details.
 
 We may add more Entity types in the future. The variable type for the `type` field is a string, so unfamiliar entity types on a certain client program can still be parsed without error.
+
+---
+
+# Entity Member Variables
+
+## On both `Compute_Server` and UE Client:
+01. `EntityID_t id`
+    * UUID (Universally Unique Identifier)
+    * constant per Entity
+01. `string name`
+    * We do not yet know if we're going to specify this to be unique. At the moment, Entities only need to have a unique name in the Sim Config (for EntityRef assignment purposes). Internal developer discussion here: https://github.com/SimDynamX/SC_Platform/issues/660.
+    * constant per Entity
+01. `string type`
+    * This type affects how this Entity is spawned.
+    * constant per Entity
+
+## On `Compute_Server`:
+01. Class `Entity` is a subclass of `Entity_Base`.
+
+## On UE Client:
+01. Class `EntityComp` is a subclass of both `Entity_Base` and UE class `UComponent`
+01. An `EntityComp` is applied to base Entity `AActor`-subclass classes like `AEntity_Impl` and `AEntity_Pawn`.
