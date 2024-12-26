@@ -98,6 +98,7 @@ Here's an example of a dictionary (in this case, a JSON object):
 
 Most of the time, you'll be using `GenParamMap`s subclasses (like `Entity` or `System`), but all of them have the same Param interface. Here is an example of this interface in action. We assume here that there is an already constructed `GenParamMap` "`pmap`" that we can access with the pointer `GenParamMap* pmap`.
 ```c++
+// C++
 // Get (a copy of) the value of the Mass param, and
 // save that to an intermediate variable.
 double mass = pmap->GetParam<double>("Mass");
@@ -113,6 +114,24 @@ pmap->AddParam<bool>("IsHeavy", is_heavy);
 // Use a parameter if it's there
 if(pmap->HasParam<SC_DoubleV3>("SomeVector"))
     doSomething(pmap->GetParam<SC_DoubleV3>("SomeVector"));
+```
+```python
+# Python
+# Get (a copy of) the value of the Mass param, and
+# save that to an intermediate variable.
+mass = pmap.GetParam(st.VarType.double, "Mass")
+# Find a new mass value through some calculation.
+new_mass = 0.9 * mass
+# Set the Mass param to the new value
+pmap.SetParam(st.VarType.double, "Mass", new_mass)
+
+# Add a new parameter
+is_heavy = True
+pmap.AddParam(st.VarType.bool, "IsHeavy", is_heavy)
+
+# Use a parameter if it's there
+if pmap.HasParam(st.VarType.doubleV3, "SomeVector"))
+    doSomething(pmap.GetParam(st.VarType.doubleV3, "SomeVector"))
 ```
 
 ---
