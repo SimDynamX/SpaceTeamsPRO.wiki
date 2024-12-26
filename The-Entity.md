@@ -97,7 +97,7 @@ An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https:
   - Chooses a body-fixed frame of an Entity to be the coordinate basis to express all dynamics parameters on this Entity.
   - For example, if you set a ResidentFrame of Mars for an entity, and set its location to [1.1 * Mars Radius, 0, 0], the Entity will start at 0,0 Latitude/Longitude above the surface.
   - Default: Sim Base Frame
-  - Highly recommended to always use a ResidentFrame that is not defaulted.
+    - Highly recommended to always use a ResidentFrame that is not defaulted.
 - `Location`, `Rotation`, `Velocity`, `AngVelocity`, `Acceleration`, `AngAcceleration`
   - All of type `doubleV3` besides `Rotation` which is `doubleV4`
   - These are the state parameters of an Entity. They are used in combination with their sim timestamp to extrapolate the state of an Entity.
