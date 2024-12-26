@@ -1,7 +1,7 @@
 | [The Fundamentals](Home#the-fundamentals) → The Entity / Entity Types |
 |------------------------------------|
 
-### Up to date for Platform 0.25.0
+### Up to date for Platform 0.28.0
 
 Written by Connor Jakubik.
 
@@ -100,6 +100,7 @@ An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https:
   - All of type `doubleV3` besides `Rotation` which is `doubleV4`
   - These are the state parameters of an Entity. They are used in combination with their sim timestamp to extrapolate the state of an Entity.
   - Usually these are not directly get/set; use Reference Frame-aware Entity getLocation, getRotation, setLocation, setRotation, etc functions instead.
+  - Parameter values are expressed in the Resident Frame.
 
 ### Necessary for RigidBodyPropagator
 - `Dynamics`/`Mass` (`double`)
@@ -107,27 +108,48 @@ An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https:
   - Default: 1 kg
 - `Dynamics`/`Inertia_BodyFixed` (`doubleM3x3`)
   - Body inertia tensor
-  - Default: 1-meter homogenous sphere with Mass
+  - Default: 1-meter homogenous sphere with Mass from Mass parameter.
+  - Expressed In: Body Axes, kg * m^2
+  - NOTE: RigidBodyPropagator currently assumes the entity body axes origin is co-located with the center of mass. 
+  - > TODO check on if this could be accounted for by inertia tensor changes alone or would require continuously computing parallel axis theorem.
 - `Dynamics`/`Force` (`doubleV3`)
-  - > WIP
+  - A single parameter that can be get/set using Entity functions `get`/`setForce`. This is used as an "external force" by propagators such as `RigidBodyPropagator`.
+  - Limitation: Must sum external forces elsewhere then apply to the entity in one place, with the exception of forces included in the propagator code itself.
+  - Default: Zero vector
+  - Expressed In: Resident Frame, N
 - `Dynamics`/`Torque` (`doubleV3`)
-  - > WIP
-- `Dynamics`/`Impulses` (`array, doubleV3`)
-  - > WIP
+  - A single parameter that can be get/set using Entity functions `get`/`setTorque`. This is used as an "external torque" by propagators such as `RigidBodyPropagator`.
+  - Default: Zero vector
+  - Limitation: Must sum external torques elsewhere then apply to the entity in one place, with the exception of torques included in the propagator code itself.
+  - Expressed In: Resident Frame, N * m
+- `Dynamics`/`Impulses` (`map, doubleV3`)
+  - A set of impulses that can be produced from anywhere in the sim and are consumed by a propagator such as `RigidBodyPropagator`.
+  - Each impulse is its own object, and those objects are referenced by the name passed with the `addImpulse()` call. When the impulse is consumed by a `getImpulse()` call, the impulse object under that name in the map is set to zero.
+  - Limitation: If the same impulse name is used to add another impulse before the consumer consumes the impulse, the previous impulse value will be lost and not used by the consumer (resulting in missing momentum).
+  - Default: Zero vector
+  - Expressed In: Resident Frame, N * s
 
 ## Graphics
-- `Graphics`/`RenderFar` (`bool`)
-  - Not yet implemented.
 - `Graphics`/`IsLightSource` (`bool`)
   - Only should be true for the main light source entity in the sim. Usually this is the Sun.
   - Default: `false`
 - `Graphics`/`Scale` (double)
   - Scale multiplier from original dimensions.
-  - Used only by Entity Type `Object` for now (v0.25.0).
+  - Used only by Entity Type `Object` for now (v0.28.0).
   - Default: `1.0`
 - `Graphics`/`VisualRadius_m` (`double`)
   - Visual radius of this object in meters.
   - Default: (no value; user-defined behavior)
+- `Graphics`/`RenderFar` (`bool`)
+  - Not yet implemented. 
+  - Far-Render is currently (v0.28.0) turned on by the entity being present as an `EntityRef` in the SimEntity's `CelestialObjects` param map.
+- `Graphics`/`FarRender`
+  - Param map for Far-Render feature (pixels-wide impostor rendering to show bright objects at extreme distance).
+  - `FarRender`/`Radius_m` (`double`)
+    - Approximate visual radius which matches disk area to this entity's approximate side profile area.
+  - `FarRender`/`AlbedoRGB` (`doubleV3`)
+    - Red-Green-Blue Albedo values (fraction of incident light reflected), 0.0->1.0 for 0->100%.
+    - Default: `1.0, 1.0, 1.0`
 
 ---
 
