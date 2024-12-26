@@ -130,7 +130,7 @@ is_heavy = True
 pmap.AddParam(st.VarType.bool, "IsHeavy", is_heavy)
 
 # Use a parameter if it's there
-if pmap.HasParam(st.VarType.doubleV3, "SomeVector"))
+if pmap.HasParam(st.VarType.doubleV3, "SomeVector"):
     doSomething(pmap.GetParam(st.VarType.doubleV3, "SomeVector"))
 ```
 
@@ -161,6 +161,7 @@ if pmap.HasParam(st.VarType.doubleV3, "SomeVector"))
 
 The C++ code from earlier can be directly reused for the example of accessing and modifying parameters on an Entity:
 ```c++
+// C++
 // Get (a copy of) the value of the Mass param, and
 // save that to an intermediate variable.
 double mass = entity->GetParam<double>("Mass");
@@ -177,6 +178,24 @@ entity->AddParam<bool>("IsHeavy", is_heavy);
 if(pmap->HasParam<SC_DoubleV3>("SomeVector"))
     doSomething(entity->GetParam<SC_DoubleV3>("SomeVector"));
 ```
+```python
+# Python
+# Get (a copy of) the value of the Mass param, and
+# save that to an intermediate variable.
+mass = entity.GetParam(st.VarType.double, "Mass")
+# Find a new mass value through some calculation.
+new_mass = 0.9 * mass
+# Set the Mass param to the new value
+entity.SetParam(st.VarType.double, "Mass", new_mass)
+
+# Add a new parameter
+is_heavy = True
+entity.AddParam(st.VarType.bool, "IsHeavy", is_heavy)
+
+# Use a parameter if it's there
+if entity.HasParam(st.VarType.doubleV3, "SomeVector"):
+    doSomething(entity.GetParam(st.VarType.doubleV3, "SomeVector"))
+```
 
 The difference for using `Entity` instead of `GenParamMap` is the `Entity` has utility code in the Platform core that automatically replicates the Param value changes from `SetParam<double>("Mass"` and `AddParam<bool>("IsHeavy"` to other computers in the multiuser simulation. So, any param-changing code only needs to run on one computer, and the Platform core netcode keeps every parameter value in sync across the internet by sending change data to other users.
 
@@ -186,6 +205,7 @@ At this point, the Platform's ParamMap-based data structures are starting to res
 
 Systems have parameters too! Their Param functions prefix `Inst` in front of `Param` in order to better distinguish them from the Entity ones. **This may change, though; param functions without `Inst` already work the same.**
 ```c++
+// C++
 void SomeSystem::init()
 {
     if(GetInstParam<bool>("WaitDuringInit"))
@@ -193,6 +213,15 @@ void SomeSystem::init()
         sc_sleep_microsec(1000000);
     }
 }
+```
+```python
+# Python, in a ST Python System
+
+this = st.GetThisSystem()
+
+if this.GetParam(st.VarType.bool, "WaitDuringInit"):
+    time.sleep(1.0)
+
 ```
 
 Notably, Systems do NOT have their param changes replicated to any other computers. This is because Systems are each only supposed to run on one computer in the multiuser simulation.
@@ -203,6 +232,7 @@ For organization purposes and other reasons, `GenParamMap` supports nesting. It 
 
 In order to access parameters that aren't at the top level of the ParamMap, use Nested param accessors, which just change out the single `key` argument (`param_key_t) for `keys` (`nested_param_key_t`), which is easy to create with [List Initialization](https://en.cppreference.com/w/cpp/language/list_initialization) as demonstrated below.
 ```c++
+// C++
 // Get the mass
 double mass = entity->GetParam<double>({"Dynamics","Mass"});
 // Reduce the mass
@@ -223,19 +253,40 @@ entity->AddParam<bool>({"n1","n2","n3","n4","n5","IsHeavy"}, is_heavy);
 entity->AddParam<bool>({"IsHeavy_2"}, is_heavy); // This errors!
 entity->AddParam<bool>("IsHeavy_2", is_heavy); // Use this instead in this case.
 ```
+```python
+# Python (shortened)
+# Python nested keys are just a list of keys:
+mass = entity.GetParam(st.VarType.double, ["Dynamics","Mass"])
+if entity.HasParam(st.VarType.doubleV3, ["This","That","TheOther","SomeVector"]):
+    doSomething()
+```
 
 # EntityRef
 An EntityRef parameter is basically a wrapper around a pointer to an `Entity`, which can be used across the network like any other parameter. Use the `SC_EntityRef` type as the type for param Get/Set/Add. `SC_EntityRef` wraps a non-owning `Entity::ref` (`std::weak_ptr`), so you'll need to `.lock()` it to get an owning `Entity::owned` (`std::shared_ptr`). Setting or Adding an EntityRef requires passing a `SC_EntityRef` as input. You can construct a `SC_EntityRef` by passing an `Entity::owned` or `Entity::ref` value into a `SC_EntityRef` constructor.
 
 Usage example:
 ```c++
+// C++
 // "SomeOtherEntity" is the key for an EntityRef param holding a reference to the "other" entity.
 // Notice how the key of the param does not necessarily correspond with the "other" entity's name.
-Entity::owned other_en = entity->GetParam<SC_EntityRef>("SomeOtherEntity").lock();
+Entity::owned other_en = entity->GetParam<SC_EntityRef>("SomeOtherEntity").lock<Entity>();
+//NOTE: can also omit <Entity> portion if only need access to Entity_Base functions
 
 // Get (a copy of) the value of the Mass param, and
 // save that to an intermediate variable.
 double mass = other_en->GetParam<double>("Mass");
+```
+```python
+# Python
+# "SomeOtherEntity" is the key for an EntityRef param holding a reference to the "other" entity.
+# Notice how the key of the param does not necessarily correspond with the "other" entity's name.
+other_en = entity->GetParam(st.VarType.EntityRef, "SomeOtherEntity")
+#NOTE: No need to .lock() in python; we have manipulated the Python API functions to do .lock() internally.
+# This could result in an exception if the referenced entity has been deleted from the sim.
+
+# Get (a copy of) the value of the Mass param, and
+# save that to an intermediate variable.
+mass = other_en.GetParam(st.VarType.double, "Mass")
 ```
 
 # ParamArrays
@@ -243,34 +294,11 @@ double mass = other_en->GetParam<double>("Mass");
 ## Creating Dynamic Arrays
 You can create dynamically-sized arrays of `GenParam`s using the special `GenParamArray` class. The C++ type for these ParamArrays is a `std::vector<T>` where `T` is the corresponding C++ type of the array element objects. These arrays must be of a homogenous param type, and support static- or dynamic-sized types. Some Param types may be unsupported for ParamArrays, especially soon after a new param type is added.
 
-Param accessor functions also use C++ templates based on the array element type, so creating one is similar to a regular `GenParam`. There are three main methods of constructing a new one:
-
-1. Start with an empty array and add the members onto it
-```c++
-GenParamArray<double>* my_array = new GenParamArray<double>;
-my_array->push_back(0.0);
-my_array->push_back(1.0);
-my_array->push_back(42.0);
-// my_array now contains [ 0.0, 1.0, 42.0 ]
-```
-
-2. Construct a `std::vector` and pass it into the constructor
-```c++
-std::vector<double> vec = { 0.0, 1.0, 42.0 };
-GenParamArray<double>* my_array = new GenParamArray<double>(vec);
-// my_array now contains [ 0.0, 1.0, 42.0 ]
-```
-
-3. Pass in an initializer list
-```c++
-GenParamArray<double>* my_array = new GenParamArray<double>({ 0.0, 1.0, 42.0 });
-// my_array now contains [ 0.0, 1.0, 42.0 ]
-```
-
 ## Getting a ParamArray from a `GenParamMap`
 
 As with the `GenParam`s, you'll almost always be using them as part of a `GenParamMap`. As with before, there are Get/Set/Add functions to help out with this. Here is an example using all of these, assuming we already have an `GenParamMap* pmap` pointer available to us.
 ```c++
+// C++
 // Get a dynamic array
 std::vector<double> my_array = pmap->GetParamArray<double>("MyArray");
 // Add a new value to the returned array
@@ -282,5 +310,18 @@ pmap->SetParamArray<double>("MyArray", my_array);
 std::vector<bool> new_array = { true, false, false, true };
 pmap->AddParamArray<bool>("NewArray", new_array);
 // pmap now has an array at key "NewArray" with value [ true, false, false, true ]
-
+```
+```python
+# Python
+# Get a dynamic array (will by a python List object)
+my_array = pmap.GetParamArray(st.VarType.double, "MyArray")
+# Add a new value to the returned array
+my_array.append(42.0)
+# NOTE: This DOES NOT modify the "MyArray" parameter on the param map
+# To do that, we need to set the new value
+pmap.SetParamArray(st.VarType.double, "MyArray", my_array)
+# Add a new array to the param map
+new_array = [ True, False, False, True ]
+pmap.AddParamArray(st.VarType.bool, "NewArray", new_array)
+# pmap now has an array at key "NewArray" with value [ true, false, false, true ]
 ```
