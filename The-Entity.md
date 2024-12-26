@@ -108,7 +108,7 @@ An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https:
   - Default: 1 kg
 - `Dynamics`/`Inertia_BodyFixed` (`doubleM3x3`)
   - Body inertia tensor
-  - Default: 1-meter homogenous sphere with Mass from Mass parameter.
+  - Default: 1-meter homogenous sphere with total mass from Mass parameter.
   - Expressed In: Body Axes, kg * m^2
   - NOTE: RigidBodyPropagator currently assumes the entity body axes origin is co-located with the center of mass. 
   - > TODO check on if this could be accounted for by inertia tensor changes alone or would require continuously computing parallel axis theorem.
