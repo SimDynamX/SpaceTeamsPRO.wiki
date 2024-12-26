@@ -1,7 +1,7 @@
 | [The Fundamentals](Home#the-fundamentals) → The Parameter |
 |------------------------------------|
 
-### Up to date for Platform 0.24.1
+### Up to date for Platform 0.28.0
 
 Written by Connor Jakubik.
 
@@ -182,7 +182,7 @@ Notably, Systems do NOT have their param changes replicated to any other compute
 
 For organization purposes and other reasons, `GenParamMap` supports nesting. It does this by itself being another `GenParam` subclass.
 
-In order to access parameters that aren't at the top level of the ParamMap, use Nested param accessors, which just change out the `std::string key` for a `std::vector<std::string> keys`, which is easy to do with [List Initialization](https://en.cppreference.com/w/cpp/language/list_initialization) as demonstrated below.
+In order to access parameters that aren't at the top level of the ParamMap, use Nested param accessors, which just change out the single `key` argument (`param_key_t) for `keys` (`nested_param_key_t`), which is easy to create with [List Initialization](https://en.cppreference.com/w/cpp/language/list_initialization) as demonstrated below.
 ```c++
 // Get the mass
 double mass = entity->GetParam<double>({"Dynamics","Mass"});
