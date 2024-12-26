@@ -245,4 +245,10 @@ Entities are spawned in different ways depending on their type. Different nodes 
     * Required parameters for each Edge:
       * > (WIP)
 
+### `Edge`
+  * Edge on an Assembly.
+  * Cannot be directly created from a sim config.
+  * No `#Edge` parameters section.
+  * Read above for details.
+
 We may add more Entity types in the future. The variable type for the `type` field is a string, so unfamiliar entity types on a certain client program can still be parsed without error.
