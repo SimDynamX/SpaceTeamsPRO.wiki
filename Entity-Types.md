@@ -45,7 +45,7 @@ Entities are spawned in different ways depending on their type. Different progra
         * Example: `Core/SharedData/SCAssets/LoadableMeshes/SpaceX_Starship/SpaceX_Starship.gltf`
       * Local assets: `Local/`...path to the file inside Local Assets folder
         * Example: `Local/Repos/MySpaceshipStuff/Soyuz1.glb`
-    * If the mesh has material assignments that aren't part of the core library of materials, those can use a combination of numbers and imported images.
+    * If the mesh has material assignments that aren't part of the core library of materials, those can use a combination of numbers and imported images defined through parameters.
       * See [`Object_Loaded`-specific documentation](Runtime-Model-Import)
 
 
