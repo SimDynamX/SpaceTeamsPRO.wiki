@@ -13,7 +13,7 @@ Written by Connor Jakubik.
 
 # Entity Types
 
-Entities are spawned in different ways depending on their type. Different programs in the Platform handle Entity Types differently. The following describes the significance of each Entity Type as specified in a `Sim Config` or `Entity Template` / `Entity Config`. Besides `FromTemplate` and `Assembly`, these only become significant in our Unreal Engine (UE) client program.
+Entities are spawned in different ways depending on their type. Different programs in the Platform handle Entity Types differently. The following describes the significance of each Entity Type as specified in a `Sim Config` or `Entity Template` / `Entity Config`. Besides `FromTemplate` and `Assembly`-related types, these only become significant in our Unreal Engine (UE) client program.
 
 ### `Data`
   * Minimal, parameters only.
