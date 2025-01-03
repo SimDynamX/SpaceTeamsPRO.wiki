@@ -15,12 +15,10 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
 
+01. `2025/01/02` [The Entity / Entity Types](The-Entity)
 01. `2024/12/26` [Space Teams Platform Simulation Structure](Sim-Structure)
 01. `2024/12/25` [The Parameter](The-Parameter)
 01. `2024/12/25` [The Entity / Entity Types](The-Entity)
-01. `2024/11/11` [Logging & Error Handling](Logging-Error-Handling)
-01. `2024/11/11` [Python Developer Setup](Python-Developer-Setup)
-01. `2024/11/11` [How to Start a Sim](How-To-Start-a-Sim)
 
 ***
 
@@ -42,7 +40,8 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01.  ✅ `2024/11/11` [How to Start a Sim](How-To-Start-a-Sim) ⭐
 01.  ✅ `2024/12/26` [Space Teams Platform Simulation Structure](Sim-Structure) ⭐
 01.  ✅ `2024/12/25` [The Parameter](The-Parameter) ⭐
-01.  ✅ `2024/12/25` [The Entity / Entity Types](The-Entity) ⭐
+01.  ✅ `2025/01/02` [The Entity / Entity Common Parameters](The-Entity) ⭐
+01.  ✅ `2025/01/02` [Entity Types](Entity-Types) ⭐
 01.  ☑️ `2024/01/23` [The System](The-System) ⭐
 01.  ☑️ `2024/08/03` [The Sim Config](The-Sim-Config) ⭐
 01.  🚧 `2021/10/18` [The Entity Config](The-Entity-Config) ⭐
