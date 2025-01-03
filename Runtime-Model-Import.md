@@ -67,7 +67,8 @@ In the Entity with `"Type": "Object_Loaded"`, the `#Object_Loaded` param map hol
   * `Emissive`
     * Emitted light from the surface in red, green, and blue channels
     * 1 is 1 nit, possible to go far above 1.
-    * Default: (0.0, 0.0, 0.0)
+    * NOTE: The light from emissive surfaces doesn't light the scene as effectively as the "real" light sources in the scene (sunlight, point and spotlights that are added in the sim, etc).
+    * Default: Zero light emitted (0.0, 0.0, 0.0)
 
 Example:
 ```json
@@ -78,8 +79,9 @@ Example:
             "International_Habitation_Module": {
               "Albedo": "Core/SharedData/SCAssets/LoadableMeshes/Gateway/International_Habitation_Module_albedo.jpg",
               "Metallic": "Core/SharedData/SCAssets/LoadableMeshes/Gateway/International_Habitation_Module_metallic.jpg",
-              "Roughness": "Core/SharedData/SCAssets/LoadableMeshes/Gateway/International_Habitation_Module_roughness.jpg",
-              "Normal": "Core/SharedData/SCAssets/LoadableMeshes/Gateway/International_Habitation_Module_normal.png"
+              "Roughness": 0.5,
+              "Normal": "Core/SharedData/SCAssets/LoadableMeshes/Gateway/International_Habitation_Module_normal.png",
+              "Emissive": ["doubleV3", 0.0, 0.0, 0.0]
             }
           }
         },
