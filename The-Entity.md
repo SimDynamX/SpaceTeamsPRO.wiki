@@ -43,6 +43,7 @@ These parameter keys correspond to standardized parameters that are used across 
   - Unused in an EntityConfig (as of v0.28.0)
 
 ## Dynamics & Propagation Types
+The `PropagationType` of an entity controls how the entity 3D graphics representation moves with respect to its parameters.
 - `Dynamics`/`PropagationType` (string)
   - Sets what PropagationType the Entity uses.
   - Functions: `getPropagationType()`, `setPropagationType()`
