@@ -40,11 +40,14 @@ Entities are spawned in different ways depending on their type. Different progra
 ### `Object_Loaded`
   * Uses a runtime-loaded GLTF / GLB 3D model as its physical representation.
   * `#Object_Loaded` required parameters:
-    * `Mesh_Path`: a `string` with the filepath to the .
+    * `Mesh_Path`: a `string` with the filepath to the GLTF-formatted file to load. `.gltf` and `.glb` are supported.
       * Core assets: `Core/`...path to the file in ST install directory.
         * Example: `Core/SharedData/SCAssets/LoadableMeshes/SpaceX_Starship/SpaceX_Starship.gltf`
       * Local assets: `Local/`...path to the file inside Local Assets folder
         * Example: `Local/Repos/MySpaceshipStuff/Soyuz1.glb`
+    * If the mesh has material assignments that aren't part of the core library of materials, those can use a combination of numbers and imported images.
+      * See [`Object_Loaded`-specific documentation](Runtime-Model-Import)
+
 
 ### `Planet`
   * Procedural-Mesh-Generation Planet.
