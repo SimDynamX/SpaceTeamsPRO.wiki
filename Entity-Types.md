@@ -24,7 +24,7 @@ Entities are spawned in different ways depending on their type. Different progra
 
 ### `FromTemplate`
   * This type only exists for loading purposes; you will never encounter an actual loaded Entity with type `FromTemplate`; only maybe an `EntityConfig`.
-  * The name (`#Required`/`Name`) of this FromTemplate Entity will be used in place of the name on the Entity Template that is loaded.
+  * The name (`#Required`/`Name`) of this FromTemplate Entity will be used in place of the name on the Entity Config that is loaded.
   * `#FromTemplate` required parameters:
     * `Source_Path`: a `string` with the filepath (relative to the Platform root directory) to an Entity Config to load.
       * _**(TODO): documentation on Entity Template files.**_
