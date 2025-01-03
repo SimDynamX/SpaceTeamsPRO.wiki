@@ -13,6 +13,25 @@ Written by Connor Jakubik
 Space Teams provides a 3D Model and Texture import functionality to allow users to use their own CAD and graphics work in their sims. The entity type `Object_Loaded` is used to create an entity with an imported mesh as its body. As of v0.28.0, only the GLTF format is supported (both .glb and .gltf).
 
 ## Core library of materials
+| Name | 
+| --- |
+| M_Metal_Aluminum         |
+| M_Metal_Aluminum_Brushed |
+| M_Metal_Aluminum_Coated  |
+| M_Metal_Dark			   |
+| M_PlasticWhite		   |
+| M_PlasticGray			   |
+| M_PlasticBlue			   |
+| M_Metal_Black			   |
+| M_Light				   |
+| M_Foil_Gold			   |
+| M_Metal_Brown			   |
+| M_Metal_Brass			   |
+| M_Radiator			   |
+| M_Solar_Panel			   |
+| M_Metal_Green			   |
+| M_Metal_Red			   |
+| M_Glass				   |
 > WIP
 
 ## Blender Material and Export Settings
