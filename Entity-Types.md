@@ -1,4 +1,4 @@
-| [The Fundamentals](Home#the-fundamentals) → The Entity / Entity Common Parameters |
+| [The Fundamentals](Home#the-fundamentals) → Entity Types |
 |------------------------------------|
 
 ### Up to date for Platform 0.28.0
