@@ -27,7 +27,7 @@ Entities are spawned in different ways depending on their type. Different progra
   * The name (`#Required`/`Name`) of this FromTemplate Entity will be used in place of the name on the Entity Config that is loaded.
   * `#FromTemplate` required parameters:
     * `Source_Path`: a `string` with the filepath (relative to the Platform root directory) to an Entity Config to load.
-      * _**(TODO): documentation on Entity Template files.**_
+      * See [Entity Config Documentation](Entity-Config).
     * (Optional) `ParamOverrides`: a param map that you can put parameters in to either overwrite or add onto the loaded template's parameters, including special parameters such as type.
 
 ### `Object`
