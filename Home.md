@@ -53,7 +53,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01.  🚧 `2024/11/11` [Logging & Error Handling](Logging-Error-Handling) ⭐
 01.  ❌ `2023/00/00` [Making Sim Configs](Making-Sim-Configs) ⭐
 01.  🚧 `2024/03/27` [Sim Config Editor](Sim-Config-Editor) ⭐
-01.  ✅ `2025/01/03` [Importing 3D Models](Runtime-Model-Import)
+01.  🚧 `2025/01/03` [Importing 3D Models](Runtime-Model-Import)
 
 ### Python
 01.  ✅ `2024/11/11` [Python Developer Setup](Python-Developer-Setup)
