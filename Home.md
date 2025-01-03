@@ -48,14 +48,20 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 
 # Simulation Development Workflow
 ### 0. **FAQ:** Issues marked [question](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=label%3Aquestion+) and [FAQ](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=+label%3AFAQ+)
+### General
 01.  🚧 `2024/11/11` [Logging & Error Handling](Logging-Error-Handling) ⭐
 01.  ❌ `2023/00/00` [Making Sim Configs](Making-Sim-Configs) ⭐
+01.  🚧 `2024/03/27` [Sim Config Editor](Sim-Config-Editor) ⭐
+01.  ✅ `2025/01/03` [Importing 3D Models](Runtime-Model-Import)
+
+### Python
 01.  ✅ `2024/11/11` [Python Developer Setup](Python-Developer-Setup)
-01.  ☑️ `2023/09/18` [C++ Developer Setup](Cpp-Developer-Setup)
 01.  ☑️ `2024/06/18` [Make a New Python System](Make-New-Python-System)
 01.  ☑️ `2024/03/25` [Python API Docs](Python-API-Docs)
+
+### C++
+01.  ☑️ `2023/09/18` [C++ Developer Setup](Cpp-Developer-Setup)
 01.  ❌ `2024/00/00` [C++ API Docs](Cpp-API-Docs)
-01.  🚧 `2024/03/27` [Sim Config Editor](Sim-Config-Editor) ⭐
 
 # Physics and Propagation
 **Explanations of the methods and implementations of our physics and propagation (dynamics integration) systems.**
