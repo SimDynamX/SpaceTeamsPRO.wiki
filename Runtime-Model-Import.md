@@ -12,6 +12,8 @@ Written by Connor Jakubik
 # Runtime Model Import
 Space Teams provides a 3D Model and Texture import functionality to allow users to use their own CAD and graphics work in their sims. The entity type `Object_Loaded` is used to create an entity with an imported mesh as its body. As of v0.28.0, only the GLTF format is supported (both .glb and .gltf).
 
+> NOTE: The previous method of model import was the `Entity_Loaded_BP` `BP`-type entity. `Object_Loaded` is an improved replacement that takes in the same models, with somewhat different parameter layout.
+
 ## Core library of materials
 | Name | 
 | --- |
