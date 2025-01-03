@@ -52,23 +52,23 @@ In the Entity with `"Type": "Object_Loaded"`, the `#Object_Loaded` param map hol
   * `Albedo`
     * Base Color of the object.
     * Required (will log an error if missing)
-    * Default: Magenta (1.0, 0.0, 1.0)
+    * Default: Magenta (`1.0, 0.0, 1.0`)
   * `Metallic`
     * How metal-like the object is.
       * > TODO Give details on proper usage
-    * Default: 0.0
+    * Default: `0.0`
   * `Roughness`
     * How rough the surface is at a small scale. 0 is mirror-like. 1 is completely diffuse.
-    * Default: 0.5
+    * Default: `0.5`
   * `Normal`
     * Deviation from the geometry normal vector, to be used for shading.
       * > TODO Give details on numbers to geometry mapping
-    * Default: Use geometry normal vector (0.0, 0.0, 1.0)
+    * Default: Use geometry normal vector (`0.0, 0.0, 1.0`)
   * `Emissive`
     * Emitted light from the surface in red, green, and blue channels
     * 1 is 1 nit, possible to go far above 1.
     * NOTE: The light from emissive surfaces doesn't light the scene as effectively as the "real" light sources in the scene (sunlight, point and spotlights that are added in the sim, etc).
-    * Default: Zero light emitted (0.0, 0.0, 0.0)
+    * Default: Zero light emitted (`0.0, 0.0, 0.0`)
 
 Example:
 ```json
