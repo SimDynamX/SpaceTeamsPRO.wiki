@@ -37,7 +37,7 @@ Take a look at how we make `packages/TestingTools/ParamWrangler.py`.
 **During a simulation, this is a timeline of events relevant to Systems in the Compute_Server:**
 - `SimState::Loading`
 - C++ Systems are constructed by loading from DLLs.
-- Python System processes are started but will hang on `sc.connect_to_sim()` until `SimState::Runtime` happens.
+- Python System processes are started but will hang on `st.connect_to_sim()` until `SimState::Runtime` happens.
 - All Systems' `load()` functions get run.
 - `SimState::Lobby`
 - `SimState::Runtime`
