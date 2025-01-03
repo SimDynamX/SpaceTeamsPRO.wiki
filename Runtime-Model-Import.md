@@ -10,10 +10,77 @@ Written by Connor Jakubik
 
 ---
 # Runtime Model Import
-Space Teams includes many 3D models as a baseline, but it needs to support runtime 3D model loading to 
-  * `#Object_Loaded` required parameters:
-    * `Mesh_Path`: a `string` with the filepath to the GLTF-formatted file to load. `.gltf` and `.glb` are supported.
+Space Teams provides a 3D Model and Texture import functionality to allow users to use their own CAD and graphics work in their sims. The entity type `Object_Loaded` is used to create an entity with an imported mesh as its body. As of v0.28.0, only the GLTF format is supported (both .glb and .gltf).
+
+## Core library of materials
+> WIP
+
+## Blender Material and Export Settings
+> WIP
+
+## `Object_Loaded` Entity type parameters
+In the Entity with `"Type": "Object_Loaded"`, the `#Object_Loaded` param map holds the parameters that are used to import the mesh.
+
+### `#Object_Loaded` Required Parameters:
+* `Mesh_Path`: a `string` with the filepath to the GLTF-formatted file to load. `.gltf` and `.glb` are supported.
+  * Core assets: `Core/`...path to the file in ST install directory.
+    * Example: `Core/SharedData/SCAssets/LoadableMeshes/SpaceX_Starship/SpaceX_Starship.gltf`
+  * Local assets: `Local/`...path to the file inside Local Assets folder
+    * Example: `Local/Repos/MySpaceshipStuff/Soyuz1.glb`
+* `Scale3D`: a `doubleV3` of x,y,z axis scale which is applied to the mesh
+
+### Materials
+* If the GLTF file has any mesh sections with materials assigned to them that do not match with our Core Library of materials, the `Materials` param map in the `#Object_Loaded` map is checked for a user-configured material.
+* The name of the material, which would match with the material assignment on a mesh section, is the param map name inside `Materials`.
+* Inside each Material map, there are several channels of material information
+  * Each channel can contain either a `double`, `doubleV3`, or `string` value, or sometimes can be omitted.
+  * If a `double` value exists, it is used as a 0 to 1 fraction of black to white, which is used in all three Red, Green, Blue bands of whatever channel the value is for.
+  * If a `doubleV3` value exists, its x,y,z values are passed directly to Red, Green, Blue as a 0 to 1 fraction of black to "white".
+  * If a `string` value exists, the string is used as a filepath to load an image as a Texture for the material.
+    * Valid file types: `jpg`, `png`, some others. 
+      * > NEEDS VALIDATION
+    * Must be 8 bits per channel. The 8-bit 0-255 scale maps to 0 to 1 for the channel value.
+      * > NEEDS VALIDATION
+    * Best performance if image resolution is a power-of-2 size square.
+    * Filepath rules:
       * Core assets: `Core/`...path to the file in ST install directory.
-        * Example: `Core/SharedData/SCAssets/LoadableMeshes/SpaceX_Starship/SpaceX_Starship.gltf`
+        * Example: `Core/SharedData/SCAssets/LoadableMeshes/Gateway/International_Habitation_Module_metallic.jpg`
       * Local assets: `Local/`...path to the file inside Local Assets folder
-        * Example: `Local/Repos/MySpaceshipStuff/Soyuz1.glb`
+        * Example: `Local/Repos/MySpaceshipStuff/Soyuz1.png`
+  * If the value does not exist, or an error occurs, the default value is used.
+* List of material channels:
+  * `Albedo`
+    * Base Color of the object.
+    * Required (will log an error if missing)
+    * Default: Magenta (1.0, 0.0, 1.0)
+  * `Metallic`
+    * How metal-like the object is.
+      * > TODO Give details on proper usage
+    * Default: 0.0
+  * `Roughness`
+    * How rough the surface is at a small scale. 0 is mirror-like. 1 is completely diffuse.
+    * Default: 0.5
+  * `Normal`
+    * Deviation from the geometry normal vector, to be used for shading.
+      * > TODO Give details on numbers to geometry mapping
+    * Default: Use geometry normal vector (0.0, 0.0, 1.0)
+  * `Emissive`
+    * Emitted light from the surface in red, green, and blue channels
+    * 1 is 1 nit, possible to go far above 1.
+    * Default: (0.0, 0.0, 0.0)
+
+Example:
+```json
+        "#Object_Loaded": {
+          "Scale3D": [ "doubleV3", 100.0, 100.0, 100.0 ],
+          "Mesh_Path": "SharedData/SCAssets/LoadableMeshes/Gateway/Gateway_IHAB.gltf",
+          "Materials": {
+            "International_Habitation_Module": {
+              "Albedo": "Core/SharedData/SCAssets/LoadableMeshes/Gateway/International_Habitation_Module_albedo.jpg",
+              "Metallic": "Core/SharedData/SCAssets/LoadableMeshes/Gateway/International_Habitation_Module_metallic.jpg",
+              "Roughness": "Core/SharedData/SCAssets/LoadableMeshes/Gateway/International_Habitation_Module_roughness.jpg",
+              "Normal": "Core/SharedData/SCAssets/LoadableMeshes/Gateway/International_Habitation_Module_normal.png"
+            }
+          }
+        },
+```
