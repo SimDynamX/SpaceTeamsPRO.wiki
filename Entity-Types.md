@@ -38,11 +38,13 @@ Entities are spawned in different ways depending on their type. Different progra
   * Uses the `Graphics`/`Scale` parameter to set scale.
 
 ### `Object_Loaded`
-  * TEMPORARILY DISABLED AS OF 0.8.2-0.14.0+.
-    * In 0.14.0 we implemented a Blueprint quick version of this type. A C++ version that reuses this designation is forthcoming.
-  * Uses a runtime-loaded 3D model as its physical representation.
+  * Uses a runtime-loaded GLTF / GLB 3D model as its physical representation.
   * `#Object_Loaded` required parameters:
-    * `Mesh_Path`: a `string` with the filepath relative to the Platform root directory for where to look for this 3D model to load.
+    * `Mesh_Path`: a `string` with the filepath to the .
+      * Core assets: `Core/`...path to the file in ST install directory.
+        * Example: `Core/SharedData/SCAssets/LoadableMeshes/SpaceX_Starship/SpaceX_Starship.gltf`
+      * Local assets: `Local/`...path to the file inside Local Assets folder
+        * Example: `Local/Repos/MySpaceshipStuff/Soyuz1.glb`
 
 ### `Planet`
   * Procedural-Mesh-Generation Planet.
