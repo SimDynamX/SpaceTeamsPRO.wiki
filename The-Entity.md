@@ -42,13 +42,13 @@ These parameter keys correspond to standardized parameters that are used across 
   - Not parsed as a parameter; used only in the Sim Config. Assigns Systems on this Entity.
   - Unused in an EntityConfig (as of v0.28.0)
 
-## Dynamics
+## Dynamics & Propagation Types
 - `Dynamics`/`PropagationType` (string)
   - Sets what PropagationType the Entity uses.
   - Functions: `getPropagationType()`, `setPropagationType()`
   - Default: `NoPropagation`.
   - Typically, most entities should use `ComputeAcceleration`.
-  - Propagation Types:
+  - **Propagation Types**:
     - (Most common types have * next to them)
     - `* NoPropagation`: The entity does not have a meaningful location or physics state, and doesn't get moved in a 3D client program like SpaceCRAFT. Trying to set a location, for example, on an entity with this propagation type is invalid.
     - `ComputePosition`: 
