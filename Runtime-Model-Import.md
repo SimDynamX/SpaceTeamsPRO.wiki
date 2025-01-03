@@ -29,6 +29,9 @@ In the Entity with `"Type": "Object_Loaded"`, the `#Object_Loaded` param map hol
     * Example: `Local/Repos/MySpaceshipStuff/Soyuz1.glb`
 * `Scale3D`: a `doubleV3` of x,y,z axis scale which is applied to the mesh
 
+### Optional parameters
+* `RotateX`: a `bool`, which if present and `true`, rotates the mesh by 180 degrees on the entity X axis.
+
 ### Materials
 * If the GLTF file has any mesh sections with materials assigned to them that do not match with our Core Library of materials, the `Materials` param map in the `#Object_Loaded` map is checked for a user-configured material.
 * The name of the material, which would match with the material assignment on a mesh section, is the param map name inside `Materials`.
