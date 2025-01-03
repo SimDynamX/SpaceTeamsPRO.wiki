@@ -1,4 +1,4 @@
-| [Simulation Development Workflow](Home#simulation-development-workflow) → Runtime Model Import |
+| [Simulation Development Workflow](Home#simulation-development-workflow) → Importing 3D Models |
 |------------------------------------|
 
 ### Up to date for Platform 0.28.0
@@ -9,7 +9,7 @@ Written by Connor Jakubik
 > - https://github.com/SimDynamX/SpaceTeamsPro/wiki/Entity-Types
 
 ---
-# Runtime Model Import
+# Importing 3D Models
 Space Teams provides a 3D Model and Texture import functionality to allow users to use their own CAD and graphics work in their sims. The entity type `Object_Loaded` is used to create an entity with an imported mesh as its body. As of v0.28.0, only the GLTF format is supported (both .glb and .gltf).
 
 > NOTE: The previous method of model import was the `Entity_Loaded_BP` `BP`-type entity. `Object_Loaded` is an improved replacement that takes in the same models, with somewhat different parameter layout.
