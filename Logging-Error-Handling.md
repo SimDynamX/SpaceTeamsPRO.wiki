@@ -1,7 +1,7 @@
 | [Simulation Development Workflow](Home#simulation-development-workflow) → Logging & Error Handling |
 |------------------------------------|
 
-### Up to date for Platform 0.27.5
+### Up to date for Platform 0.28.0
 
 Written by Connor Jakubik
 
@@ -15,17 +15,45 @@ When an unhandled exception or other internal error occurs in either a C++ Syste
 
 On-Screen Log Messages and On-Screen Alerts are typically broadcast across an entire sim, and show up in both the Compute_Server / Python System console / logs as well as on-screen on connected SpaceCRAFT clients.
 
-In the SpaceCRAFT Unreal Engine client, fatal errors are typically handled by popping up a modal window with the error message and asking if the user wants to quit or return to the menu. Non-fatal errors are typically indicated in the on-screen log message console. SpaceCRAFT doesn't have logging-to-file enabled in the User Release at this time (v0.27.5); that only happens in development builds.
+In the SpaceCRAFT Unreal Engine client, fatal errors are typically handled by popping up a modal window with the error message and asking if the user wants to quit or return to the menu. Non-fatal errors are typically indicated in the on-screen log message console. SpaceCRAFT doesn't have logging-to-file enabled in the User Release at this time (v0.28.0); that only happens in development builds.
+
+# How to use the Logger
+C++:
+```c++
+// In a System:
+logger.Info("My message");
+logger.Fatal("Something bad happened, more details should be provided for debugging"); 
+// This routes to both the main simulation log file and the System Instance specific log file.
+
+// From a place where no logger exists yet
+AtomicLogger::Logger logger;
+// TODO example on setting logger options
+logger.Info("My message"); // Same usage from here
+```
+
+Python
+```python
+# In a System:
+st.logger_Info("My message");
+st.logger_fatal("Something bad happened, more details should be provided for debugging"); 
+# This routes to only the PySys log file for this system.
+```
+> WIP
+
+# How to use OnScreen functions
+> WIP
 
 # Log output directories
 Sort by most-recently-modified while browsing these folders.
 - `Compute_Server/Logs/*.log`
 - `Compute_Server/Logs/*_PySys_*.log`
 - `Compute_Server/Logs/Systems/`
-> WIP
+
+When a new log file is created that matches the name of an old log file, we move the old copy to the same filepath with `-BACKUP-.log` instead of `.log`.
 
 # Log Severities
 - `Info` - Standard message
 - `Warning` - Something concerning has happened
-- `Error` - 
-> WIP
+- `Error` - Something is not functioning correctly and should be resolved but this does not end the simulation
+- `Fatal` - Something has gone wrong and the sim is being terminated because to continue would be undefined behavior
+- `Chat` - Special use severity indicating this is for a chat message
