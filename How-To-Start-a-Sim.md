@@ -45,7 +45,8 @@ This skips the menus and starts the Unreal app directly into a simulation, with 
 Optional arguments include:
 - `-vr`: Start in VR mode (can also be done by itself to open the menu in VR)
 - (temporarily removed in v0.25.0+) `-raytracing`: Run the sim with higher-fidelity raytraced shadows
-> Work in progress.
+- `-firstRole` bypasses Role Picker, choosing the first option in the role selection.
+- `-quitOnStop` closes the application upon sim stopping externally, instead of presenting a pop-up message.
 
 # 3) Starting the Compute_Server by itself
 01. From the `/Compute_Server` directory
