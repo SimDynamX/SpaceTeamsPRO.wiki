@@ -70,5 +70,3 @@ Optional arguments include:
     01. The directory can also start with `Core/packages/......` to correspond to the `Compute_Server/packages` folder in the STPro install directory, or `Local/......` to correspond to the `AppData/Local/SimDynamX/STPro/Assets` folder.
 01. Use `st.stop_sim()` to end this sim, before starting another sim. 
     01. _(UNTESTED)_ Alternatively, you can wait for `st.GetSimState()` to return `st.SimState.Stopping` to wait for the sim to stop for another reason, then do `st.stop_sim()` to clean up the running sim.
-
-> Work in progress.
