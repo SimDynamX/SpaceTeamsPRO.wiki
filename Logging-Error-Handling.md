@@ -7,15 +7,22 @@ Written by Connor Jakubik
 
 ---
 
-# Logging & Error Handling
+# Logging
 
 On the Compute_Server or any Python System, console output as well as logging to a file are all handled by our custom-made _Atomic Logger_ feature. This is a threadsafe logging framework that has configurable console and file outputs, does colored text output with ANSI escape sequences, and allows many separately-configured Logger objects to write to overlapping sets of output files / pipes with proper mutual-exclusion locking.
-
-When an unhandled exception or other internal error occurs in either a C++ System or a Python System, unless a particular option is changed, the exception is caught and printed by the Fatal log function.
 
 On-Screen Log Messages and On-Screen Alerts are typically broadcast across an entire sim, and show up in both the Compute_Server / Python System console / logs as well as on-screen on connected SpaceCRAFT clients.
 
 In the SpaceCRAFT Unreal Engine client, fatal errors are typically handled by popping up a modal window with the error message and asking if the user wants to quit or return to the menu. Non-fatal errors are typically indicated in the on-screen log message console. SpaceCRAFT.exe doesn't have logging-to-file enabled in the User Release at this time (v0.28.0); that only happens in development builds.
+
+# Error Handling
+
+## C++ System / Compute_Server
+When an unhandled exception or other internal error occurs in a C++ System, unless the `-noCatchSystemExceptions` argument is passed directly to the `run_Server` executable, the exception is caught and printed by the Fatal log function. As of 0.28.0, operating system level crashes such as a Read Access Violation (segfault) are not handled as exceptions, and instead immediately terminate the program. Attaching a debugger program such as Visual Studio to the `run_Server.exe` process before starting a sim can help to diagnose this issue.
+> We are testing a change to allow handling these crashes as typical exceptions.
+
+## Python System
+When an unhandled exception or other internal error happens in a Python System, the `custom_exception_handler` that is set up at the top of the Python System reroutes and prints the traceback and exception text to that Python System's log file. Additionally, the "normal" output of the Python System (`print()`) is rerouted to buffers in the main Compute_Server process (`run_Server`). In the event of a presumed crash on one of the Python Systems, this buffer is printed to the main log file. There are some edge cases where a Python System may exit immediately without logging, usually due to a complex error in async Python code created by the user.
 
 # How to use the Logger
 C++:
