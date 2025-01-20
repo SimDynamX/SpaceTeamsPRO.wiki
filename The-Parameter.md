@@ -325,3 +325,19 @@ new_array = [ True, False, False, True ]
 pmap.AddParamArray(st.VarType.bool, "NewArray", new_array)
 # pmap now has an array at key "NewArray" with value [ true, false, false, true ]
 ```
+
+---
+---
+
+# Advanced
+
+## Creating an empty Param Map
+Creating a fresh Param Map is necessary for a few tasks such as generating a `payload` for the global `DispatchEvent()` function. Note that this is not the same as manipulating parameters on an Entity, as the standalone Param Map does not replicate changes to anything in a Space Teams sim.
+```c++
+// C++
+auto my_pmap = std::make_shared<GenParamMap>();
+```
+```python
+# Python
+my_pmap = st.ParamMap()
+```
