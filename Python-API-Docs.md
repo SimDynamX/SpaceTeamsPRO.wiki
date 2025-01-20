@@ -15,6 +15,8 @@ We took most of the functionality that is available to sim developers in C++ and
 
 | Parameter type name | C++ typename | Python typename |
 | -------- | -------- | -------- |
+| double | double | float or (numpy object) np.float64 |
+| float | float | (numpy object) np.float32 |
 | int8, int16, int32, int64 | int8_t, int16_t, int32_t, int64_t | (numpy object) np.int8, np.int16, np.int32, np.int64 |
 | uint8, uint16, uint32, uint64 | uint8_t, uint16_t, uint32_t, uint64_t | (numpy object) np.uint8, np.uint16, np.uint32, np.uint64|
 | doubleV2, doubleV3, doubleV4 | SC_DoubleV2, SC_DoubleV3, SC_DoubleV4 | (numpy object) np.array([]) |
