@@ -31,17 +31,36 @@ AtomicLogger::Logger logger;
 logger.Info("My message"); // Same usage from here
 ```
 
-Python
+Python:
 ```python
 # In a System:
-st.logger_Info("My message");
-st.logger_fatal("Something bad happened, more details should be provided for debugging"); 
+st.logger_Info("My message")
+st.logger_fatal("Something bad happened, more details should be provided for debugging")
 # This routes to only the PySys log file for this system.
 ```
-> WIP
 
 # How to use OnScreen functions
-> WIP
+- OnScreenAlert: Send alert that is shown on all app screens, is deduplicated by topic name, and is erased after a few seconds.
+- OnScreenLogMessage: Send message that is shown on all app screens, and stays in a log.
+
+C++:
+```c++
+// During a sim:
+SimGlobals::OnScreenLogMessage("My message", "TheCategory", st_global::Severity::Info);
+SimGlobals::OnScreenLogMessage("Something bad happened, more details should be provided for debugging", "TheCategory", st_global::Severity::Error);
+SimGlobals::OnScreenAlert("My message", "TheTopic", st_global::Severity::Info);
+SimGlobals::OnScreenAlert("Something bad happened, more details should be provided for debugging", "TheTopic", st_global::Severity::Error);
+// All OnScreen messages/alerts cause a log message to be saved on all programs which receive it.
+```
+
+Python:
+```python
+# During a sim:
+st.OnScreenLogMessage("My message", "TheCategory", st.Severity.Info)
+st.OnScreenLogMessage("Something bad happened, more details should be provided for debugging", "TheCategory", st.Severity.Error)
+st.OnScreenAlert("My message", "TheTopic", st.Severity.Info)
+st.OnScreenAlert("Something bad happened, more details should be provided for debugging", "TheTopic", st.Severity.Error)
+```
 
 # Log output directories
 Sort by most-recently-modified while browsing these folders.
