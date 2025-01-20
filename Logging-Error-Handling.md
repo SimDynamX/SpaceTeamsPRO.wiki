@@ -54,9 +54,9 @@ C++:
 ```c++
 // During a sim:
 SimGlobals::OnScreenLogMessage("My message", "TheCategory", st_global::Severity::Info);
-SimGlobals::OnScreenLogMessage("Something bad happened, more details should be provided for debugging", "TheCategory", st_global::Severity::Error);
+SimGlobals::OnScreenLogMessage("Something bad happened", "TheCategory", st_global::Severity::Error);
 SimGlobals::OnScreenAlert("My message", "TheTopic", st_global::Severity::Info);
-SimGlobals::OnScreenAlert("Something bad happened, more details should be provided for debugging", "TheTopic", st_global::Severity::Error);
+SimGlobals::OnScreenAlert("Something bad happened", "TheTopic", st_global::Severity::Error);
 // All OnScreen messages/alerts cause a log message to be saved on all programs which receive it.
 ```
 
@@ -64,9 +64,9 @@ Python:
 ```python
 # During a sim:
 st.OnScreenLogMessage("My message", "TheCategory", st.Severity.Info)
-st.OnScreenLogMessage("Something bad happened, more details should be provided for debugging", "TheCategory", st.Severity.Error)
+st.OnScreenLogMessage("Something bad happened", "TheCategory", st.Severity.Error)
 st.OnScreenAlert("My message", "TheTopic", st.Severity.Info)
-st.OnScreenAlert("Something bad happened, more details should be provided for debugging", "TheTopic", st.Severity.Error)
+st.OnScreenAlert("Something bad happened", "TheTopic", st.Severity.Error)
 ```
 
 # Log output directories
