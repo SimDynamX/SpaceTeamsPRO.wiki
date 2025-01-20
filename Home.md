@@ -38,7 +38,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 
 # The Fundamentals
 **Explanation of the building blocks of a Space Teams Platform simulation.**
-01.  ✅ `2024/11/11` [How to Start a Sim](How-To-Start-a-Sim) ⭐
+01.  ☑️ `2024/11/11` [How to Start a Sim](How-To-Start-a-Sim) ⭐
 01.  ✅ `2024/12/26` [Space Teams Platform Simulation Structure](Sim-Structure) ⭐
 01.  ✅ `2024/12/25` [The Parameter](The-Parameter) ⭐
 01.  ✅ `2025/01/02` [The Entity / Entity Common Parameters](The-Entity) ⭐
@@ -57,7 +57,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01.  ❌ `2025/01/03` [Catalog of Core Assets](Asset-Catalog)
 
 ### Python
-01.  ✅ `2024/11/11` [Python Developer Setup](Python-Developer-Setup)
+01.  ☑️ `2024/11/11` [Python Developer Setup](Python-Developer-Setup)
 01.  ☑️ `2024/06/18` [Make a New Python System](Make-New-Python-System)
 01.  ☑️ `2024/03/25` [Python API Docs](Python-API-Docs)
 
