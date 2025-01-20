@@ -15,7 +15,7 @@ When an unhandled exception or other internal error occurs in either a C++ Syste
 
 On-Screen Log Messages and On-Screen Alerts are typically broadcast across an entire sim, and show up in both the Compute_Server / Python System console / logs as well as on-screen on connected SpaceCRAFT clients.
 
-In the SpaceCRAFT Unreal Engine client, fatal errors are typically handled by popping up a modal window with the error message and asking if the user wants to quit or return to the menu. Non-fatal errors are typically indicated in the on-screen log message console. SpaceCRAFT doesn't have logging-to-file enabled in the User Release at this time (v0.28.0); that only happens in development builds.
+In the SpaceCRAFT Unreal Engine client, fatal errors are typically handled by popping up a modal window with the error message and asking if the user wants to quit or return to the menu. Non-fatal errors are typically indicated in the on-screen log message console. SpaceCRAFT.exe doesn't have logging-to-file enabled in the User Release at this time (v0.28.0); that only happens in development builds.
 
 # How to use the Logger
 C++:
