@@ -17,9 +17,9 @@ Written by Connor Jakubik.
 
 An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https://github.com/SimDynamX/SC_Platform/blob/master/Compute_Server/server/Entity_Base.h)) is an object in the simulation. An Entity contains Parameters, which define everything there is to know about that Entity. Entities are either defined in the Sim Config or added during the simulation by an `AddEntity` function call.
 
-`Entity` is a subclass of `GenParamMap` (explained in [The Parameter wiki doc](The-Parameter)). The parameters held in an Entity's ParamMap define the entire sim representation of that Entity.
+`Entity` is a subclass of `GenParamMap` (described in [The Parameter wiki doc](The-Parameter)). This means each entity holds Parameters and any ParamMap function can also be used on an Entity. The parameters held in an Entity's ParamMap define the entire sim representation of that Entity, such as location, mass, visual properties, etc.
 
-Each Entity has an `id` in UUID format, which uniquely identifies that entity. The UUID is generated from an integer if the entity was in the sim config, and generated with randomness if the entity is added to the sim. 
+Each Entity has an `id` in UUID format, which uniquely identifies that entity in a sim. If an entity was defined in the sim config, its `id` is an integer which starts at 1 and increases per each entity. If an entity is added to the sim, its `id` is generated randomly. UUIDs are Universally Unique because they are long (16 byte) sequences that are generated in a manner that is statistically unlikely to ever generate the same ID twice, across all computers worldwide.
 
 Each entity has a `Type`, which affects how this Entity is constructed depending on the program that is loading it. The Compute_Server has almost no distinction in behavior between types, and the SpaceCRAFT application treats each type differently to set up graphics and interaction functionality. For example, a `Planet`-type Entity will be constructed with code that handles procedural 3D planet surface rendering.
 - See [Entity Types documentation](Entity-Types) for more info.
