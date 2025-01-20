@@ -22,6 +22,7 @@ An `Entity` (class definition in internal SimDynamX repo: [Entity_Base.h](https:
 Each Entity has an `id` in UUID format, which uniquely identifies that entity. The UUID is generated from an integer if the entity was in the sim config, and generated with randomness if the entity is added to the sim. 
 
 Each entity has a `Type`, which affects how this Entity is constructed depending on the program that is loading it. The Compute_Server has almost no distinction in behavior between types, and the SpaceCRAFT application treats each type differently to set up graphics and interaction functionality. For example, a `Planet`-type Entity will be constructed with code that handles procedural 3D planet surface rendering.
+- See [Entity Types documentation](Entity-Types) for more info.
 
 Each entity has a `Name`, which is either specified in the sim config or supplied as part of the `EntityConfig` for the `AddEntity()` function call. Entity names are used for creating EntityRef values in a sim config, and show in various sim UI, so we typically like to keep them deduplicated, even though the `id` of each entity is enough to uniquely identify it. We may change this later to ensure no duplicate names.
 
@@ -38,9 +39,10 @@ These parameter keys correspond to standardized parameters that are used across 
 - `#Required`/`Type` (string)
   - Sets the `type` on the Entity.
   - Functions: `getType()`
+  - See [Entity Types documentation](Entity-Types) for more info.
 - `#Required`/`Systems` (JSON array of string)
   - Not parsed as a parameter; used only in the Sim Config. Assigns Systems on this Entity.
-  - Unused in an EntityConfig (as of v0.28.0)
+  - Unused in an `EntityConfig` (as of v0.28.0)
 
 ## Dynamics & Propagation Types
 The `PropagationType` of an entity controls how the entity 3D graphics representation moves with respect to its parameters.
