@@ -170,9 +170,11 @@ The `PropagationType` of an entity controls how the entity 3D graphics represent
 
 ---
 
-# Entity Member Variables
+# Advanced
 
-## On both `Compute_Server` and UE Client:
+## Entity Member Variables
+
+### On both `Compute_Server` and UE Client:
 01. `EntityID_t id`
     * UUID (Universally Unique Identifier)
     * constant per Entity
@@ -183,9 +185,9 @@ The `PropagationType` of an entity controls how the entity 3D graphics represent
     * This type affects how this Entity is spawned.
     * constant per Entity
 
-## On `Compute_Server`:
+### On `Compute_Server`:
 01. Class `Entity` is a subclass of `Entity_Base`.
 
-## On UE Client:
+### On UE Client:
 01. Class `EntityComp` is a subclass of both `Entity_Base` and UE class `UComponent`
 01. An `EntityComp` is applied to base Entity `AActor`-subclass classes like `AEntity_Impl` and `AEntity_Pawn`.
