@@ -28,7 +28,7 @@ Each entity has a `Name`, which is either specified in the sim config or supplie
 
 ---
 
-# Entity Common Parameters
+# Entity Parameters
 
 A majority of the functionality in every Space Teams sim happens by any of the programs in a sim reading and modifying parameter values. For example, to change the mass of an Entity, its `Mass` and `Inertia_BodyFixed` parameters must be modified. There are many "Common" parameters which have their name (key) and type standardized to ensure a System written for one sim can easily work in another. In some cases such as dynamics-relevant parameters, there is a specific set of functions on the `Entity` / `Entity_Base` class that should be used in place of directly accessing parameter values. These functions typically are safer to use due to extra checks on invalid input, default behavior for missing params, and other reasons.
 
@@ -36,6 +36,8 @@ The below lists of Common parameters are not the only parameters that can be use
 - Consider whether the param should go on an Entity, on a System Instance, or on the SimEntity. Typically, if the param describes some property that is different per Entity, put it on each Entity. If the param changes some details that should be kept consistent across the sim AND does not need to be accessible across multiple programs, put that param in the System Instance that uses it. If the param needs to be globally accessible for convenience and code design reasons, put it in the SimEntity.
 - Use nested param maps to group added params into neat sections.
 - Maintain a consistent naming pattern through the use of capitalization and underscores.
+
+# Entity Common Parameters
 
 ## Basic 
 - `#Required`/`Name` (string)
