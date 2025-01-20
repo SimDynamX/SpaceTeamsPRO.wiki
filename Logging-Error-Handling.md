@@ -47,7 +47,7 @@ st.logger_fatal("Something bad happened, more details should be provided for deb
 ```
 
 # How to use OnScreen functions
-- OnScreenAlert: Send alert that is shown on all app screens, is deduplicated by topic name, and is erased after a few seconds.
+- OnScreenAlert: Send alert that is shown on all app screens, is deduplicated by topic name, and is erased after a few seconds. The deduplication works by the alert changing to show the freshest message per topic in the alert view.
 - OnScreenLogMessage: Send message that is shown on all app screens, and stays in a log.
 
 C++:
