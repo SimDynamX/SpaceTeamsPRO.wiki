@@ -30,7 +30,12 @@ Each entity has a `Name`, which is either specified in the sim config or supplie
 
 # Entity Common Parameters
 
-These parameter keys correspond to standardized parameters that are used across Space Teams to control sim functionality. Some of these parameters are wrapped with get/set functions in the `Entity_Base` class. If those functions exist, they should be used in place of directly accessing parameter values, as they may have extra side effects and error handling.
+A majority of the functionality in every Space Teams sim happens by any of the programs in a sim reading and modifying parameter values. For example, to change the mass of an Entity, its `Mass` and `Inertia_BodyFixed` parameters must be modified. There are many "Common" parameters which have their name (key) and type standardized to ensure a System written for one sim can easily work in another. In some cases such as dynamics-relevant parameters, there is a specific set of functions on the `Entity` / `Entity_Base` class that should be used in place of directly accessing parameter values. These functions typically are safer to use due to extra checks on invalid input, default behavior for missing params, and other reasons.
+
+The below lists of Common parameters are not the only parameters that can be used in a simulation. As long as new Entity params don't reuse the same name (key), the user can Add/Set/Get/Delete any param for their own use case. Some general guidance on how to organize new parameters in a simulation:
+- Consider whether the param should go on an Entity, on a System Instance, or on the SimEntity. Typically, if the param describes some property that is different per Entity, put it on each Entity. If the param changes some details that should be kept consistent across the sim AND does not need to be accessible across multiple programs, put that param in the System Instance that uses it. If the param needs to be globally accessible for convenience and code design reasons, put it in the SimEntity.
+- Use nested param maps to group added params into neat sections.
+- Maintain a consistent naming pattern through the use of capitalization and underscores.
 
 ## Basic 
 - `#Required`/`Name` (string)
@@ -82,7 +87,7 @@ The `PropagationType` of an entity controls how the entity 3D graphics represent
       - All other programs in the sim receive and react to these parameters to match the motion of this Entity.
     - `PhysXInteractible`: (Unimplemented)
     - `CoordinateFrame_Static`: (Unimplemented)
-- `Dynamics`/`IsRebaseCenter` (bool)
+- `Dynamics`/`IsRebaseCenter` (bool) (DEPRECATED)
   - Also aliased as `Dynamics`/`ControlledObject`.
   - Functionality unnecessary and removed as of v0.25.0.
   - Set one entity as true for this to have coordinate rebasing be centered around it.
