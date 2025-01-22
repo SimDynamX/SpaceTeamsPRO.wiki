@@ -1,4 +1,4 @@
-| [Home](Home#physics-and-propagation) → Timekeeping |
+| [Physics and Propagation](Home#physics-and-propagation) → Timekeeping |
 |------------------------------------|
 
 ### Up to date for Platform 0.20.4.
