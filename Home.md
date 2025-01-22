@@ -81,12 +81,13 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 **Various papers about Space Teams presented at technical conferences by ASTRO Lab & SimDynamX employees.** Ordered most to least recent.
 > Note: Space Teams used to be called SpaceCRAFT.
 01.  ❌ `2025/01/22` [Celestial and Horizon Matching Navigation Techniques for Lunar Surface Operations (AAS/AIAA SFM 2025)](Horizon-Matching-AAS_SFM-2025)
-01.  ☑️ `2020/12/01` [SpaceCRAFT Platform Paper (AIAA SciTech 2021)](Platform-Paper-AIAA-SciTech-2021)
-01.  ☑️ `2020/12/05` [STEM Education Through Virtual Space System Design Competitions (AIAA SciTech 2021)](STEM-Education-Through-Virtual-Space-System-Design-Competitions-AIAA-SciTech-2021)
-01.  ☑️ `2020/12/05` [Planet Rendering Paper (IEEE 2020)](Planet-Paper)
+01.  ☑️ `2024/03/03` [Asynchronous Multiphysics for Spacecraft System Modeling and Simulation (IEEE Aero 2024)](Asynchronous-Multiphysics-IEEE-Aero-2024)
+01.  ☑️ `2024/01/10` [Exploring Interaction Modalities for Hands-Free Menu Navigation: Insights from Immersive Experimentation (AIAA SciTech 2024)](Interaction-Modality-AIAA-SciTech-2024)
 01.  ❌ `2022/00/00` [SimBAD IEEE Aerospace Conference Submission](SimBAD-Conf)
 01.  ❌ `2022/00/00` [William Young Thesis - SimBAD](SimBAD-Thesis)
 01.  ❌ `2021/00/00` [Michael McCarthy Thesis - Prox Ops w/ Obstacle Avoidance](Michael-McCarthy-Thesis)
+01.  ☑️ `2020/12/05` [Planet Rendering Paper (IEEE 2020)](Planet-Paper)
+01.  ☑️ `2020/12/05` [STEM Education Through Virtual Space System Design Competitions (AIAA SciTech 2021)](STEM-Education-Through-Virtual-Space-System-Design-Competitions-AIAA-SciTech-2021)
+01.  ☑️ `2020/12/01` [SpaceCRAFT Platform Paper (AIAA SciTech 2021)](Platform-Paper-AIAA-SciTech-2021)
 01.  ☑️ `2022/08/01` [Nikita Beebe Thesis - Astrogation AR Interface](Nikita-Beebe-Thesis)
-01.  ☑️ `2024/01/10` [Exploring Interaction Modalities for Hands-Free Menu Navigation: Insights from Immersive Experimentation (AIAA SciTech 2024)](Interaction-Modality-AIAA-SciTech-2024)
-01.  ☑️ `2024/03/03` [Asynchronous Multiphysics for Spacecraft System Modeling and Simulation (IEEE Aero 2024)](Asynchronous-Multiphysics-IEEE-Aero-2024)
+
