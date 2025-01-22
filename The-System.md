@@ -1,17 +1,52 @@
 | [The Fundamentals](Home#the-fundamentals) → The System |
 |------------------------------------|
 
-### Up to date for Platform 0.18.0.
+### Up to date for Platform 0.28.0.
 
 Written by Connor Jakubik.
 
 ---
 
+# The System
+
+Space Teams Systems are pieces of code that hold all of the behavior of the simulation. Systems are applied to Entities, and during simulation execution they affect the Parameters of the entities to evolve the simulation over time. Systems typically have zero or very few dependencies on other Systems, meaning they can be specialized to a certain environmental effect (e.g. gravity), physical process (e.g. heat transfer), analysis computation (e.g. logging telemetry), or autonomous logic (e.g. path-planning) which can be applied on any Entity.
+
+## Example System Pseudocode
+### System simulating a component on a vehicle:
+01. On each update,
+01. Read parameters to see current state of things such as a battery.
+01. React to those parameters by changing internally tracked state and/or modifying Entity parameters.
+
+### Dynamics Propagator System:
+01. On each update,
+01. Read in the states of each entity in the previous update's time context.
+01. Use numerical integration with a certain set of ODEs to propagate dynamics forward from the previous update to the current update's time.
+01. Set the states of each entity with the propagated values.
+
+### System set up to incorporate external telemetry into this sim:
+01. On each update, or with an on-receive async task,
+01. Parse input from a socket or other inter-process messaging system.
+01. Set Entity parameters or trigger other functionality based on the latest telemetry.
+
+### System for taking controller input:
+01. On each update, or with a loop handled by third party code,
+01. Read button and axis states.
+01. Apply those directly to Entity parameter values, or 
+01. Perform operations to present the button presses and axis changes to Entity parameters in a different way, such as applying a response curve to axes, or treating button presses as events.
+
+# System Instances
+
+In a Space Teams sim, all Systems are initialized as _System Instances_ in the `SimConfig`. A System Instance has a `Nametag`, `Type`, `Source`, and other properties that depend on the type. All Systems additionally have Instance Parameters. System Instance Parameters differ from Entity parameters in that they are entirely internal to that System; they are only accessible on that System Instance and don't have value changes transmitted to other programs in the sim. 
+
+Multiple instances of the same System code (same `Source`) can be declared in a Sim Config, each with a different `Nametag`, `Inst_Parameters`, `Frequency`, assignment to entities, etc.
+
+System Instances are applied to Entities by adding their `Nametag` to the Entity's `Systems` list. Alternatively, Systems can be given access to Entities through `EntityRef` parameters, either on the System Instance Params or on the params of another Entity the System has direct access to.
+
 # C++ Systems
 
-To write simulation behavior in C++, a user duplicates our template System subclass through a tool to establish all the boilerplate code, then writes code inside the `load()`, `init()`, `update()` and other System member functions that will be called by the Compute_Server in a thread specific to that System during the simulation. The Space Teams Platform is distributed publicly with certain C++ core code header files available, which allows users to integrate their System code directly with the server for maximum performance. Systems are subclasses of the core `System` class. Before running the simulation, Systems are compiled into dynamically linked libraries, then used to create System Instances according to what is specified in a Sim Config file.
+To write simulation behavior in C++, a user duplicates our template System subclass through a tool to establish all the boilerplate code, then writes code inside the `load()`, `init()`, `update()` and other System member functions that will be called by the Compute_Server in a thread specific to that System during the simulation. The Space Teams Platform is distributed publicly with certain C++ core code header files available, which allows users to integrate their System code directly with the server for maximum performance. Systems are subclasses of the core `System` class. Before running the simulation, Systems are compiled into dynamically linked libraries which are loaded to create System Instances according to what is specified in a Sim Config file.
 
-For a particular `Source` DLL, there can be several System Instances declared in a Sim Config, with different `Inst_Parameters`, `Frequency`, assignment to entities, etc. Each System Instance gets its own thread, where the Compute_Server attempts to call its update functions at the specified frequency, or as close to that as possible.
+Each C++ System Instance gets its own thread, where the Compute_Server attempts to call its update functions at the specified frequency, or as close to that as possible.
 
 # Taskflows
 
@@ -52,6 +87,8 @@ Take a look at how we make `packages/TestingTools/ParamWrangler.py`.
 - After all Systems `end()`, simulation program is allowed to terminate.
 
 If the program is terminated by other means such as a `Ctrl-C` in the terminal or through Task Manager, the program terminates immediately without finishing init/update stuff or calling the `end()` function.
+
+---
 
 # Events
 
