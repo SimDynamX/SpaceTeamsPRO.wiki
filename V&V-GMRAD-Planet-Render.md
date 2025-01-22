@@ -1,4 +1,4 @@
-| [Verification & Validation](Home#verification-&-validation) → GMRAD Planet Rendering |
+| [Verification & Validation](Home#verification--validation) → GMRAD Planet Rendering |
 |------------------------------------|
 
 ### Up to date for Platform 0.28.0.
