@@ -38,7 +38,7 @@ Space Teams Systems are pieces of code that hold all of the behavior of the simu
 
 In a Space Teams sim, all Systems are initialized as _System Instances_ in the `SimConfig`. A System Instance has a `Nametag`, `Type`, `Source`, and other properties that depend on the type. All Systems additionally have Instance Parameters. System Instance Parameters differ from Entity parameters in that they are entirely internal to that System; they are only accessible on that System Instance and don't have value changes transmitted to other programs in the sim. 
 
-Multiple instances of the same System code (same `Source`) can be declared in a Sim Config, each with a different `Nametag`, `Inst_Parameters`, `Frequency`, assignment to entities, etc.
+Multiple instances of the same System code (same `Source`) can be declared in a Sim Config, each with a different `Nametag`, `Inst_Parameters`, assignment to entities, etc.
 
 System Instances are applied to Entities by adding their `Nametag` to the Entity's `Systems` list. Alternatively, Systems can be given access to Entities through `EntityRef` parameters, either on the System Instance Params or on the params of another Entity the System has direct access to.
 
@@ -46,7 +46,7 @@ System Instances are applied to Entities by adding their `Nametag` to the Entity
 
 To write simulation behavior in C++, a user duplicates our template System subclass through a tool to establish all the boilerplate code, then writes code inside the `load()`, `init()`, `update()` and other System member functions that will be called by the Compute_Server in a thread specific to that System during the simulation. The Space Teams Platform is distributed publicly with certain C++ core code header files available, which allows users to integrate their System code directly with the server for maximum performance. Systems are subclasses of the core `System` class. Before running the simulation, Systems are compiled into dynamically linked libraries which are loaded to create System Instances according to what is specified in a Sim Config file.
 
-Each C++ System Instance gets its own thread, where the Compute_Server attempts to call its update functions at the specified frequency, or as close to that as possible.
+Each C++ System Instance gets its own thread, where the Compute_Server attempts to call its update functions at the specified frequency, or as close to that as possible. This frequency is specified in `Frequency` on the definition of that System Instance.
 
 # Taskflows
 
