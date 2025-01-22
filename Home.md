@@ -65,10 +65,17 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01.  🚧 `2023/09/18` [C++ Developer Setup](Cpp-Developer-Setup)
 01.  ❌ `2024/00/00` [C++ API Docs](Cpp-API-Docs)
 
+### Dataset Import
+01.  ❌ `2025/00/00` [GMRAD Raster Data Import](GMRAD-Raster-Import)
+
 # Physics and Propagation
 **Explanations of the methods and implementations of our physics and propagation (dynamics integration) systems.**
 01.  ☑️ `2024/03/18` [Timekeeping](Timekeeping)
 01.  ☑️ `2023/10/19` [ReferenceFrames](ReferenceFrames) ⭐
+
+# Verification & Validation
+01. ❌ `2025/00/00` [RigidBodyPropagator](VV-RigidBodyPropagator)
+01. ❌ `2025/00/00` [GMRAD Planet Rendering](VV-GMRAD-Planet-Render)
 
 # Publications / Theses
 **Various papers about Space Teams presented at technical conferences by ASTRO Lab & SimDynamX employees.**
