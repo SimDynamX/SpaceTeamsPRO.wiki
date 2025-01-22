@@ -37,9 +37,11 @@ Space Teams provides a 3D Model and Texture import functionality to allow users 
 > WIP
 
 ## Blender Material and Export Settings
-01. When you are ready to export your model, go to `File > Export` and select `glTF 2.0 (.glb/.gltf)` ![image](https://github.com/user-attachments/assets/b2b8a87c-df65-45ed-b15c-e68172048ca7)
+01. When you are ready to export your model, go to `File > Export` and select `glTF 2.0 (.glb/.gltf)`
+![image](https://github.com/user-attachments/assets/b2b8a87c-df65-45ed-b15c-e68172048ca7)
     01. If you only want certain objects to be exported, select them before clicking `Export`
-01. The recommended export settings are: ![image](https://github.com/user-attachments/assets/ab74087c-e265-498c-92a9-60100fed966d)
+01. The recommended export settings are: 
+![image](https://github.com/user-attachments/assets/ab74087c-e265-498c-92a9-60100fed966d)
     01. It's recommended to limit the export to visible objects (second checkbox under `Include`). This ensures no unwanted invisible objects accidentally get exported.
     01. Under `Data > Material` ensure that the `Materials` dropdown is set to `Export`---not doing this will result in your model not having the right material slots, and consequently looking bad.
 
