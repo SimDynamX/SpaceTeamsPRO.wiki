@@ -51,7 +51,9 @@ Space Teams provides a 3D Model and Texture import functionality to allow users 
 3. It's recommended to limit the export to visible objects (second checkbox under `Include`). This ensures no unwanted invisible objects accidentally get exported.
 4. Under `Data > Material` ensure that the `Materials` dropdown is set to `Export`---not doing this will result in your model not having the right material slots, and consequently being rendered as a blank material.
 
-## `Object_Loaded` Entity type parameters
+---
+
+# `Object_Loaded` Entity type parameters
 In the Entity with `"Type": "Object_Loaded"`, the `#Object_Loaded` param map holds the parameters that are used to import the mesh.
 
 ### `#Object_Loaded` Required Parameters:
