@@ -16,6 +16,7 @@ Space Teams Systems are pieces of code that hold all of the behavior of the simu
 01. On each update,
 01. Read parameters to see current state of things such as a battery.
 01. React to those parameters by changing internally tracked state and/or modifying Entity parameters.
+    01. For example, a System simulating the power system on a vehicle may update the battery state of charge based on the total power usage of the vehicle.
 
 ### Dynamics Propagator System:
 01. On each update,
