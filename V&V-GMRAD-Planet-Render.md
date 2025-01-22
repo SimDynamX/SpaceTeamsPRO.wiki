@@ -11,10 +11,12 @@ Written by Connor Jakubik.
 
 Known or probable sources of error are _italicized_.
 
+Some of the functionality in this page is developed open-source in the [stp-planet-data-tools repo](https://github.com/SimDynamX/stp-planet-data-tools).
+
 ---
 
 # Coordinate Transformations
-**Most of the functionality in this section is developed open-source in the [stp-planet-data-tools repo](https://github.com/SimDynamX/stp-planet-data-tools).**
+
 01. Data in original state are georeferenced rasters
     - Earth and some other global rasters are georeferenced by hand.
 01. Reprojection into Gnomonic projection
