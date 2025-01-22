@@ -88,14 +88,18 @@ In the Entity with `"Type": "Object_Loaded"`, the `#Object_Loaded` param map hol
     * Default: Magenta (`1.0, 0.0, 1.0`)
   * `Metallic`
     * How metal-like the object is.
-      * > TODO Give details on proper usage
+      * `0.0` represents a non-metal (plastic, rock, sand, etc.)
+      * `1.0` represents a metal (copper, aluminum, etc.)
+      * Values between `0.0` and `1.0` are not recommended, as they rarely represent physical materials. For "metallic paint" materials, a "clear coat" implementation is necessary; however, this is currently unsupported.
     * Default: `0.0`
   * `Roughness`
     * How rough the surface is at a small scale. 0 is mirror-like. 1 is completely diffuse.
     * Default: `0.5`
   * `Normal`
-    * Deviation from the geometry normal vector, to be used for shading.
-      * > TODO Give details on numbers to geometry mapping
+    * Surface-relative vector defining per-pixel surface normal vector, to be used for shading.
+      * No deviation from the geometry normal vector: `0.0, 0.0, 1.0`, or blue
+      * Any red/green (x/y) components: surface is angled away from the geometry normal at that pixel.
+    * Space Teams PRO uses the "DirectX" convention for normal maps (the other option is "OpenGL," which will result in a flipped y-direction for all normals).
     * Default: Use geometry normal vector (`0.0, 0.0, 1.0`)
   * `Emissive`
     * Emitted light from the surface in red, green, and blue channels
