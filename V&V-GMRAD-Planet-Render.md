@@ -1,5 +1,13 @@
+| [Verification & Validation](Home#verification-&-validation) → GMRAD Planet Rendering |
+|------------------------------------|
+
+### Up to date for Platform 0.28.0.
+
+Written by Connor Jakubik.
+
+---
+
 # Verification & Validation for GMRAD Planet Rendering
-Last updated for Platform `v0.28.0`.
 
 Known or probable sources of error are _italicized_.
 
