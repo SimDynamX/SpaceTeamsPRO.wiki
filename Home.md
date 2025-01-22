@@ -15,6 +15,7 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
 
+01. `2025/01/21` [GMRAD Planet Rendering](V&V-GMRAD-Planet-Render)
 01. `2025/01/21` [The System](The-System)
 01. `2025/01/21` [Importing 3D Models](Runtime-Model-Import)
 01. `2025/01/19` [Logging & Error Handling](Logging-Error-Handling)
@@ -74,8 +75,8 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01.  ☑️ `2023/10/19` [ReferenceFrames](ReferenceFrames) ⭐
 
 # Verification & Validation
-01. ❌ `2025/00/00` [RigidBodyPropagator](VV-RigidBodyPropagator)
-01. ❌ `2025/00/00` [GMRAD Planet Rendering](VV-GMRAD-Planet-Render)
+01. ❌ `2025/00/00` [RigidBodyPropagator](V&V-RigidBodyPropagator)
+01. ✅ `2025/01/21` [GMRAD Planet Rendering](V&V-GMRAD-Planet-Render)
 
 # Publications / Theses
 **Various papers about Space Teams presented at technical conferences by ASTRO Lab & SimDynamX employees.** Ordered most to least recent.
