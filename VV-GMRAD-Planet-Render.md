@@ -10,8 +10,9 @@ Known or probable sources of error are _italicized_.
 01. Data in original state are georeferenced rasters
     - Earth and some other global rasters are georeferenced by hand.
 01. Reprojection into Gnomonic projection
-    - Somewhat janky self-made frame definition `.proj` files define the Gnomonic transformation for each individual celestial body.
-      - This is a major bottleneck on the work to expanding GMRAD coverage to more planets.
+    - Frame definition `.proj` files define the Gnomonic transformation for each individual celestial body.
+      - _Frame definition files were created by trial-and-error to make a valid definition, and they vary in structure from dataset to dataset._
+      - The manual trial-and-error involved to make these is a major bottleneck on the work to expanding GMRAD coverage to more planets.
     - Using python `gdal.Warp()`
       - Shouldn't be anything in here that degrades the data besides normal bilinear resampling error.
       - Hand-defined meters-per-pixel to use
