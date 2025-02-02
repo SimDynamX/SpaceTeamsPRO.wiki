@@ -116,6 +116,7 @@ Some of the functionality in this page is developed open-source in the [stp-plan
     - Disabled as of v0.25.0 due to issues in UE 5.4.
 01. Virtual Shadowmaps
     - Range (camera to cast-upon) is ~2600 km, enough for surface details on planets to be shadowed far enough away.
+      - Possible to add additional cascades for more distance at a performance cost.
     - _After sunset, near back-faces of planets are not properly shadowed by far front-face geometry, leading to specks of light leaking through the planet._
       - Several straightforward solutions possible.
 01. Realtime-captured skylighting
