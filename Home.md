@@ -15,10 +15,10 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
 
+01. `2025/02/01` [Logging & Error Handling](Logging-Error-Handling)
 01. `2025/01/21` [GMRAD Planet Rendering](V&V-GMRAD-Planet-Render)
 01. `2025/01/21` [The System](The-System)
 01. `2025/01/21` [Importing 3D Models](Runtime-Model-Import)
-01. `2025/01/19` [Logging & Error Handling](Logging-Error-Handling)
 01. `2025/01/02` [Entity Types](Entity-Types)
 01. `2025/01/02` [The Entity / Entity Common Parameters](The-Entity)
 
@@ -51,7 +51,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 # Simulation Development Workflow
 ### 0. **FAQ:** Issues marked [question](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=label%3Aquestion+) and [FAQ](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=+label%3AFAQ+)
 ### General
-01.  ✅ `2025/01/19` [Logging & Error Handling](Logging-Error-Handling) ⭐
+01.  ✅ `2025/02/01` [Logging & Error Handling](Logging-Error-Handling) ⭐
 01.  ❌ `2023/00/00` [Making Sim Configs](Making-Sim-Configs) ⭐
 01.  🚧 `2024/03/27` [Sim Config Editor](Sim-Config-Editor) ⭐
 01.  🚧 `2025/01/21` [Importing 3D Models](Runtime-Model-Import)
