@@ -15,6 +15,12 @@ _On-Screen Log Messages_ and _On-Screen Alerts_ are typically broadcast across a
 
 In the SpaceCRAFT Unreal Engine client, _Fatal_ errors are typically handled by popping up a modal window with the error message and asking if the user wants to quit or return to the menu. Non-Fatal errors are typically indicated in the on-screen log message console. SpaceCRAFT.exe (the Unreal Engine client program) doesn't have logging-to-file enabled in the User Release at this time (v0.28.0); that only happens in development builds.
 
+## Log Severities
+- `Info`/`INFO`: Normal information output.
+- `Warning`/`WARN`: Something happened that is unusual and could indicate a problem.
+- `Error`/`ERROR`: There is a problem that requires attention, and the sim accuracy could be compromised as a result.
+- `Fatal`/`FATAL`: There is a problem that the sim cannot recover from, and the sim should close immediately.
+
 # Error Handling
 
 ## C++ System / Compute_Server
