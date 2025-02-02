@@ -9,19 +9,48 @@ Written by Connor Jakubik
 
 # Logging
 
-On the Compute_Server or any Python System, console output as well as logging to a file are all handled by our custom-made _Atomic Logger_ feature. This is a threadsafe logging framework that has configurable console and file outputs, does colored text output with ANSI escape sequences, and allows many separately-configured Logger objects to write to overlapping sets of output files / pipes with proper mutual-exclusion locking.
-
-_On-Screen Log Messages_ and _On-Screen Alerts_ are typically broadcast across an entire sim, and show up in both the Compute_Server / Python System console / logs as well as on-screen on connected SpaceCRAFT clients.
-
-In the SpaceCRAFT Unreal Engine client, _Fatal_ errors are typically handled by popping up a modal window with the error message and asking if the user wants to quit or return to the menu. Non-Fatal errors are typically indicated in the on-screen log message console. SpaceCRAFT.exe (the Unreal Engine client program) doesn't have logging-to-file enabled in the User Release at this time (v0.28.0); that only happens in development builds.
+Space Teams sims span multiple threads per program, multiple programs per computer, and multiple computers connected to a sim. In order to provide logging that works between all of these, we have made our own log-to-file libraries and utility functions that show messages on-screen.
 
 ## Log Severities
 - `Info`/`INFO`: Normal information output.
 - `Warning`/`WARN`: Something happened that is unusual and could indicate a problem.
 - `Error`/`ERROR`: There is a problem that requires attention, and the sim accuracy could be compromised as a result.
 - `Fatal`/`FATAL`: There is a problem that the sim cannot recover from, and the sim should close immediately.
+- `Chat` - Special-use severity indicating this is for a chat message.
+- `Verbose`/`VERBOSE`: (Not implemented yet in most of our logging tools.) Information that is too verbose to display normally but can be accessed through changing settings.
+
+## How Space Teams programs handle logging
+
+On the Compute_Server or any Python System, console output as well as logging to a file are all handled by our custom-made _Atomic Logger_ feature. This is a threadsafe logging framework that has configurable console and file outputs, does colored text output with ANSI escape sequences, and allows many separately-configured Logger objects to write to overlapping sets of output files / pipes with proper mutual-exclusion locking.
+
+_On-Screen Log Messages_ and _On-Screen Alerts_ are typically broadcast across an entire sim, and show up in both the Compute_Server / Python System console / logs as well as on-screen on connected SpaceCRAFT clients.
+
+In the SpaceCRAFT Unreal Engine client, most Pawns will have a UI that includes a scrollable on-screen log view and a place for on-screen alerts to show as well.
+
+
+# Log output directories
+Sort by most-recently-modified while browsing these folders.
+- `Compute_Server/Logs/*.log`
+- `Compute_Server/Logs/*_PySys_*.log`
+- `Compute_Server/Logs/Systems/`
+
+When a new log file is created that matches the name of an old log file, we move the old copy to the same filepath with `-BACKUP-.log` instead of `.log`.
+
+---
 
 # Error Handling
+
+## Reporting an unexpected error
+Please report errors that you run into during normal use by:
+01. [Search here (Issues) for previous reports of similar issues](https://github.com/SimDynamX/SpaceTeamsPro/issues)
+  01. If you find an Issue that seems to match the error you encountered, please write a new comment on that issue describing what you were doing when the error happened and what you expected the program to do instead of the error.
+  01. On that comment, also upload your log file(s) and copy the text from the Unreal Crash Reporter if applicable.
+01. If you didn't find a similar issue, [create a new Issue report here](https://github.com/SimDynamX/SpaceTeamsPro/issues/new/choose).
+
+## Unreal Engine Client (SpaceCRAFT.exe)
+In the SpaceCRAFT Unreal Engine client, _Fatal_ errors are typically handled by popping up a modal window with the error message and asking if the user wants to quit or return to the menu. Non-Fatal errors are typically indicated in the on-screen log message console. SpaceCRAFT.exe doesn't have logging-to-file enabled in the User Release at this time (v0.28.0); that only happens in development builds.
+
+In the event of an unhandled exception, a GPU crash, or some other crash, the Unreal Crash Reporter comes up with a window that gives some information about the error that happened. There is an option to submit an error report here, but that **does not get sent to SimDynamX; it gets sent to Epic Games**. Instead, to report a bug to us, you will need to copy the error log output and include it in your report as mentioned above.
 
 ## C++ System / Compute_Server
 When an unhandled exception or other internal error occurs in a C++ System, unless the `-noCatchSystemExceptions` argument is passed directly to the `run_Server` executable, the exception is caught and printed by the Fatal log function. As of 0.28.0, operating system level crashes such as a Read Access Violation (segfault) are not handled as exceptions, and instead immediately terminate the program. Attaching a debugger program such as Visual Studio to the `run_Server.exe` process before starting a sim can help to diagnose this issue.
@@ -74,18 +103,3 @@ st.OnScreenLogMessage("Something bad happened", "TheCategory", st.Severity.Error
 st.OnScreenAlert("My message", "TheTopic", st.Severity.Info)
 st.OnScreenAlert("Something bad happened", "TheTopic", st.Severity.Error)
 ```
-
-# Log output directories
-Sort by most-recently-modified while browsing these folders.
-- `Compute_Server/Logs/*.log`
-- `Compute_Server/Logs/*_PySys_*.log`
-- `Compute_Server/Logs/Systems/`
-
-When a new log file is created that matches the name of an old log file, we move the old copy to the same filepath with `-BACKUP-.log` instead of `.log`.
-
-# Log Severities
-- `Info` - Standard message
-- `Warning` - Something concerning has happened
-- `Error` - Something is not functioning correctly and should be resolved but this does not end the simulation
-- `Fatal` - Something has gone wrong and the sim is being terminated because to continue would be undefined behavior
-- `Chat` - Special use severity indicating this is for a chat message
