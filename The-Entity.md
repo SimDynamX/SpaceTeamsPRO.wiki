@@ -155,8 +155,10 @@ The `PropagationType` of an entity controls how the entity 3D graphics represent
   - Visual radius of this object in meters.
   - Default: (no value; user-defined behavior)
 - `Graphics`/`RenderFar` (`bool`)
-  - Not yet implemented. 
-  - Far-Render is currently (v0.28.0) turned on by the entity being present as an `EntityRef` in the SimEntity's `CelestialObjects` param map.
+  - Whether the entity should render as a distant object when too small to "see" normally.
+  - Default: `false`
+  - Implemented in v0.29.0.
+  - Also need the `FarRender` params below. Only `Radius_m` is mandatory.
 - `Graphics`/`FarRender`
   - Param map for Far-Render feature (pixels-wide impostor rendering to show bright objects at extreme distance).
   - `FarRender`/`Radius_m` (`double`)
