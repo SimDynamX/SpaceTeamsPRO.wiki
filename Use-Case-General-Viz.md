@@ -26,3 +26,5 @@ Written by Connor Jakubik.
   - (WIP) Set up points, lines, splines, solids, and other 3D visualization techniques
     - Useful for things such as prox ops keep-out zones, conjunction analysis, visualizing trajectories and paths, etc
   - Set up entity with physics propagation or to follow telemetry, and watch what happens
+  - Create STEM activities with experiential space exploration
+    - Activities and lessons that take advantage of the immersive and interactive multiuser environment
