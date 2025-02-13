@@ -1,4 +1,4 @@
-| [Use Cases](Home#use-cases) → Human-in-the-Loop Analysis & Training |
+| [Use Cases](Home#use-cases) → Human-in-the-Loop Operations Evaluation & Training |
 |------------------------------------|
 
 ### Up to date for Platform 0.29.0.
@@ -7,7 +7,7 @@ Written by Connor Jakubik.
 
 ---
 
-# Human-in-the-Loop Analysis & Training Use Case
+# Human-in-the-Loop Operations Evaluation & Training Use Case
 > Documentation WIP
 
 - VR multiuser in general
