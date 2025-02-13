@@ -82,10 +82,11 @@ Note that almost always, the videos will be less up-to-date than the written doc
 01.  🚧 `2025/00/00` [Image Generation](Use-Case-Image-Gen)
 01.  🚧 `2025/00/00` [Human-in-the-Loop Analysis and Training](Use-Case-HITL)
 01.  ❌ `2025/00/00` [Flight Ops Situational Awareness Digital Twin](Use-Case-Ops-Digital-Twin)
-01.  ❌ `2025/00/00` [Lunar Lander Integrated Simulation](Use-Case-Lunar-Lander)
 01.  ❌ `2025/00/00` [Orbit Simulation & Maneuver Planning](Use-Case-Orbital-Mechanics)
 01.  ❌ `2025/00/00` [Autonomous Robotics Simulation](Use-Case-Autonomous-Robotics)
 01.  ❌ `2025/00/00` [Resource Flow & Multiphysics](Use-Case-Multiphysics)
+### Specific Domains
+01.  ❌ `2025/00/00` [Lunar Lander Integrated Simulation](Use-Case-Lunar-Lander)
 
 # Verification & Validation
 01. ❌ `2025/00/00` [RigidBodyPropagator](V&V-RigidBodyPropagator)
