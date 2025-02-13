@@ -15,6 +15,7 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
 
+01. `2025/02/01` [(Section) Use Cases](Home#use-cases)
 01. `2025/02/01` [Logging & Error Handling](Logging-Error-Handling)
 01. `2025/01/21` [GMRAD Planet Rendering](V&V-GMRAD-Planet-Render)
 01. `2025/01/21` [The System](The-System)
