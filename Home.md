@@ -92,6 +92,7 @@ Note that almost always, the videos will be less up-to-date than the written doc
 01.  ❌ `2025/00/00` [Multi-Sim-Run, Monte Carlo, Machine Learning](Use-Case-Multi-Sim-Run)
 ### Specific Domains
 01.  ❌ `2025/00/00` [Lunar Lander Integrated Simulation](Use-Case-Lunar-Lander)
+01.  ❌ `2025/00/00` [Robotic Planet Surface Operations](Use-Case-Surface-Ops)
 
 # Verification & Validation
 01. ❌ `2025/00/00` [RigidBodyPropagator](V&V-RigidBodyPropagator)
