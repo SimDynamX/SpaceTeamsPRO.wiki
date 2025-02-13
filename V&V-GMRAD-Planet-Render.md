@@ -15,7 +15,7 @@ Some of the functionality in this page is developed open-source in the [stp-plan
 
 ---
 
-# Coordinate Transformations
+# Methods - Coordinate Transformations
 
 01. Data in original state are georeferenced rasters
     - Earth and some other global rasters are georeferenced by hand.
@@ -52,7 +52,7 @@ Some of the functionality in this page is developed open-source in the [stp-plan
 
 ---
 
-# Numerical Integrity of Raster Data Point Values
+# Methods - Numerical Integrity of Raster Data Point Values
 ## Surface Altimetry
 01. Original values bilinear resampled into Gnomonic.
 01. Bilinear resampled again into grid-aligned dataset.
@@ -86,6 +86,13 @@ Some of the functionality in this page is developed open-source in the [stp-plan
 01. _Very difficult to find color-space standards information required to perform photometry calculations to determine physically-based emissivity value. At the moment it's just eyeballed._
 01. Definitely possible to do blackbody radiation simulation in a DataBand with accurate physical photometric properties. We haven't done it yet.
 
+## Ocean / Lakes / Rivers
+01. Earth water surfaces are rendered with lower roughness and higher specularity, along with some normalization
+01. ~~_Land/Water Mask currently based on Bathymetry dataset, which has significant flaws (threshold away from coastlines, improperly covers sub-sea-level areas like the Dead Sea)._~~
+01. _Land/Water Mask currently based on Vis Color dataset, which has significant flaws (doesn't have good fit with real coastlines due to color changes, various near-blue land areas are improperly considered water)._
+
+# Methods - Other Rendering Tech
+
 ## Atmosphere / Clouds
 01. Physical values drive UE SkyAtmosphere Rayleigh and Mie scattering simulation.
 01. General atmosphere properties
@@ -100,11 +107,6 @@ Some of the functionality in this page is developed open-source in the [stp-plan
 01. _Auroras are not modeled yet._
 01. _Flat clouds Blue Marble dataset has lots of artifacts (seams, etc)._
 01. Volumetric clouds are WIP.
-
-## Ocean / Lakes / Rivers
-01. Earth water surfaces are rendered with lower roughness and higher specularity, along with some normalization
-01. ~~_Land/Water Mask currently based on Bathymetry dataset, which has significant flaws (threshold away from coastlines, improperly covers sub-sea-level areas like the Dead Sea)._~~
-01. _Land/Water Mask currently based on Vis Color dataset, which has significant flaws (doesn't have good fit with real coastlines due to color changes, various near-blue land areas are improperly considered water)._
 
 ## Lighting
 01. Direct sun lighting
