@@ -91,8 +91,8 @@ Some of the functionality in this page is developed open-source in the [stp-plan
 01. ~~_Land/Water Mask currently based on Bathymetry dataset, which has significant flaws (threshold away from coastlines, improperly covers sub-sea-level areas like the Dead Sea)._~~
 01. _Land/Water Mask currently based on Vis Color dataset, which has significant flaws (doesn't have good fit with real coastlines due to color changes, various near-blue land areas are improperly considered water)._
 
+---
 # Methods - Other Rendering Tech
-
 ## Atmosphere / Clouds
 01. Physical values drive UE SkyAtmosphere Rayleigh and Mie scattering simulation.
 01. General atmosphere properties
@@ -134,3 +134,9 @@ Some of the functionality in this page is developed open-source in the [stp-plan
     - _Disabled currently due to possible incompatibility with realtime-captured skylight._
 01. Atmospheric scattering transmission tints Sun bloom
     - _Broken or improperly configured as of v0.28.0 / UE 5.4._
+
+---
+# Verification - Geometry and Coordinates
+## 3D location of various fixed points
+01. Apollo 17 Descent Module
+> WIP
