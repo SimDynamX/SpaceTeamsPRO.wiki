@@ -87,7 +87,7 @@ Note that almost always, the videos will be less up-to-date than the written doc
 01.  ❌ `2025/00/00` [Orbit Simulation & Maneuver Planning](Use-Case-Orbital-Mechanics)
 01.  ❌ `2025/00/00` [Autonomous Robotics Simulation](Use-Case-Autonomous-Robotics)
 01.  ❌ `2025/00/00` [Resource Flow & Multiphysics](Use-Case-Multiphysics)
-01.  ❌ `2025/00/00` [Multi-Sim-Run and Monte Carlo](Use-Case-Multi-Sim-Run)
+01.  ❌ `2025/00/00` [Multi-Sim-Run, Monte Carlo, Machine Learning](Use-Case-Multi-Sim-Run)
 ### Specific Domains
 01.  ❌ `2025/00/00` [Lunar Lander Integrated Simulation](Use-Case-Lunar-Lander)
 
