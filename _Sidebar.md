@@ -4,8 +4,12 @@
 
 [The Fundamentals](Home#the-fundamentals)
 
-[Publications / Theses](Home#publications--theses)
-
 [Simulation Development Workflow](Home#simulation-development-workflow)
 
+[Use Cases](Home#use-cases)
+
 [Physics and Propagation](Home#physics-and-propagation)
+
+[Verification & Validation](Home#verification--validation)
+
+[Publications / Theses](Home#publications--theses)
