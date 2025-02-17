@@ -140,6 +140,7 @@ Note that almost always, the videos will be less up-to-date than the written doc
 01.  ❌ `2022/09/01` (AR EVA Suit UI) C. Pouwels, N. McHenry, I. Gomez, G. Chamitoff. A. Diaz Artiles, **_Applications of Augmented Reality for Extravehicular Activity: Field Results from the implementation of SCOUT Assistant on EVA Spacesuits_**, International Astronautical Conference (IAC), Paris, France, September 2022. [(Access)](SCOUT-IAC-2022)
 01.  ❌ `2022/03/01` (AR EVA Suit UI) N. McHenry, L. Brady, J. Vives-Cortes, E. Cana, I. Gomez, M. Carrera, K. Mayorga, J. Mustafa, G. Chamitoff, A. Diaz-Artiles, **_Adaptive Navigation for Lunar Surface Operations Using Deep Learning and Holographic Telepresence_**, IEEE Aerospace Conference, Big Sky, Montana, MT, March 2022. [(Access)](SCOUT-IEEE-Aero-2022)
 01.  ❌ `2020/03/01` (AR EVA Suit UI) N. McHenry, L. Davis, I. Gomez, N. Coute, N. Roehrs, C. Villagran, G. Chamitoff, A. Diaz-Artiles, **_Design of an AR Visor Display System for Extravehicular Activity Operations_**, IEEE Aerospace Conference, Big Sky, Montana, MT, March 2020. [(Access)](SCOUT-IEEE-Aero-2020)
+01.  [List of non-Space-Teams-related ASTRO lab publications.](Non-ST-ASTRO-Publications)
 
 
 > WIP conversion to new format
