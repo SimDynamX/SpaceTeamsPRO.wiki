@@ -101,6 +101,19 @@ Note that almost always, the videos will be less up-to-date than the written doc
 # Publications / Theses
 **Various papers about Space Teams presented at technical conferences by ASTRO Lab & SimDynamX employees.** Ordered most to least recent.
 > Note: Space Teams used to be called SpaceCRAFT.
+01.  🚧 `2025/01/22` [W. Lee, A. Sein, C. Jakubik, G. Chamitoff, _Celestial and Horizon Matching Navigation Techniques for_
+_Lunar Surface Operations_, AAS/AIAA Space Flight Mechanics Meeting, Kauai, Hawaii, January 19-23, 2025.](Horizon-Matching-AAS_SFM-2025)
+01.  🚧 `2025/01/10` [K. Vellore, H. Cervantes, G. Gray, I. El-Loubani, I. Orrego, G. Szot, N. Wigginton, B. Wilson, G. Chamitoff, _Real-time Multi-regime Aerodynamic Modeling for Arbitrary Geometries in Planetary Atmospheric Flight_, AIAA SciTech Conference, Orlando, FL, January 6-10, 2025.]()
+01.  🚧 `2025/01/10` []()
+01.  🚧 `2025/01/10` []()
+01.  🚧 `2025/01/10` []()
+01.  🚧 `2025/01/10` []()
+01.  🚧 `2025/01/10` []()
+01.  🚧 `2025/01/10` []()
+
+
+
+> WIP conversion to new format
 01.  ❌ `2025/01/22` [Celestial and Horizon Matching Navigation Techniques for Lunar Surface Operations (AAS/AIAA SFM 2025)](Horizon-Matching-AAS_SFM-2025)
 01.  ☑️ `2024/03/03` [Asynchronous Multiphysics for Spacecraft System Modeling and Simulation (IEEE Aero 2024)](Asynchronous-Multiphysics-IEEE-Aero-2024)
 01.  ☑️ `2024/01/10` [Exploring Interaction Modalities for Hands-Free Menu Navigation: Insights from Immersive Experimentation (AIAA SciTech 2024)](Interaction-Modality-AIAA-SciTech-2024)
