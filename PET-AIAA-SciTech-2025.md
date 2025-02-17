@@ -1,7 +1,7 @@
 | [Publications / Theses](Home#publications--theses)|
 |------------------------------------|
 
-# TODO
+# The Planetary Exploration Transport
 
 ### Authors 
 [Abbigail F. Lanham](https://arc.aiaa.org/doi/10.2514/6.2025-2395#), [Isabel Short](https://arc.aiaa.org/doi/10.2514/6.2025-2395#), [Jericho Elegores](https://arc.aiaa.org/doi/10.2514/6.2025-2395#), [Kai Elmore](https://arc.aiaa.org/doi/10.2514/6.2025-2395#), [Madison Miller](https://arc.aiaa.org/doi/10.2514/6.2025-2395#), [Kevin Correa](https://arc.aiaa.org/doi/10.2514/6.2025-2395#), [Matthew Bradberry](https://arc.aiaa.org/doi/10.2514/6.2025-2395#), [Nathan Maupin](https://arc.aiaa.org/doi/10.2514/6.2025-2395#), [Nicholas Siodlarz](https://arc.aiaa.org/doi/10.2514/6.2025-2395#), [Charles Lubin](https://arc.aiaa.org/doi/10.2514/6.2025-2395#), [Maverick Boyle](https://arc.aiaa.org/doi/10.2514/6.2025-2395#), [Win Truoy](https://arc.aiaa.org/doi/10.2514/6.2025-2395#), [Waylon Lee](https://arc.aiaa.org/doi/10.2514/6.2025-2395#), [Alexandr Sein](https://arc.aiaa.org/doi/10.2514/6.2025-2395#) and [Dr. Gregory Chamitoff](https://arc.aiaa.org/doi/10.2514/6.2025-2395#)
