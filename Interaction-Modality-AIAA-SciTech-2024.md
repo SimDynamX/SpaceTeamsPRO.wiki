@@ -36,7 +36,7 @@ The results of this study will inform the design and implementation of future in
 enabling improved efficiency and comfort for individuals operating in constrained environments.
 
 ### Link to PDF
-[Interaction-Modality-AIAA-SciTech-2024.pdf](https://github.com/SimDynamX/SpaceTeamsPro/files/13896112/Interaction-Modality-AIAA-SciTech-2024.pdf)
+[Interaction-Modality-AIAA-SciTech-2024.pdf](https://github.com/SimDynamX/SpaceTeamsPro/blob/main/readmeFiles/Publications/Interaction-Modality-AIAA-SciTech-2024.pdf)
 
 ### Link to AIAA ARC
 https://arc.aiaa.org/doi/10.2514/6.2024-1807
