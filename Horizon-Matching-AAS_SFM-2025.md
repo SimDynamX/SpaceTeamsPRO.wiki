@@ -1,8 +1,7 @@
 | [Publications / Theses](Home#publications--theses)|
 |------------------------------------|
 
-# Celestial and Horizon Matching Navigation Techniques for
-Lunar Surface Operations
+# Celestial and Horizon Matching Navigation Techniques for Lunar Surface Operations
 
 ### Authors 
 - Waylon Lee
