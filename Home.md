@@ -132,13 +132,13 @@ Note that almost always, the videos will be less up-to-date than the written doc
 01.  ❌ `2017/01/01` (VR Situational Awareness for Robotics) V. Goecks, G. Chamitoff, S. Borissov, A. Probe, et al., **_Virtual Reality for Enhanced 3D Astronaut Situational Awareness During Robotic Operations in Space_**, AIAA SciTech Conference, Grapevine, Texas, January 2017. [(Access)](VR-SA-AIAA-SciTech-2017)
 
 ### Related Non-Space-Teams Work
+01.  [List of non-Space-Teams-related ASTRO lab publications.](Non-ST-ASTRO-Publications)
 01.  ❌ `2023/03/01` (AR EVA Suit UI) C. Pouwels, N. McHenry, I. Gomez, G. Chamitoff, A. Diaz Artiles, **_Applications of Augmented Reality for Extravehicular Activity: Field Results from the Implementation of SCOUT Assistant on EVA Spacesuits_**, Acta Astronautica, March 2023. [(Access)](SCOUT-Acta-Astronautica-2023)
 01.  ❌ `2022/10/28` (AR EVA Suit UI) L. Davis, N. McHenry, M. Carrera, L. Brady, K. Mayorga, B. Balthazor, I. Gomez, G. Chamitoff, A. Diaz-Artiles, **_Remote virtual whiteboard assistance for improving task performance during lunar surface operations_**, Virtual Reality 26, 559–570 (2022). https://doi.org/10.1007/s10055-021-00596-1 [(Access)](SCOUT-Virtual-Reality-2022)
 01.  ❌ `2022/10/01` (ISRU Mission Design and Analysis) C. Erwin, C. Jakubik, B Mathews, K. Mabe, D. Robledo, L. McFarling, N. Manavi, G. Chamitoff, **_Autonomous Rover Mission Design for Lunar ISRU H2O Extraction_**, ASCEND, Las Vegas, Oct 2022. [(Access)](Lunar-ISRU-AIAA-Ascend-2022)
 01.  ❌ `2022/09/01` (AR EVA Suit UI) C. Pouwels, N. McHenry, I. Gomez, G. Chamitoff. A. Diaz Artiles, **_Applications of Augmented Reality for Extravehicular Activity: Field Results from the implementation of SCOUT Assistant on EVA Spacesuits_**, International Astronautical Conference (IAC), Paris, France, September 2022. [(Access)](SCOUT-IAC-2022)
 01.  ❌ `2022/03/01` (AR EVA Suit UI) N. McHenry, L. Brady, J. Vives-Cortes, E. Cana, I. Gomez, M. Carrera, K. Mayorga, J. Mustafa, G. Chamitoff, A. Diaz-Artiles, **_Adaptive Navigation for Lunar Surface Operations Using Deep Learning and Holographic Telepresence_**, IEEE Aerospace Conference, Big Sky, Montana, MT, March 2022. [(Access)](SCOUT-IEEE-Aero-2022)
 01.  ❌ `2020/03/01` (AR EVA Suit UI) N. McHenry, L. Davis, I. Gomez, N. Coute, N. Roehrs, C. Villagran, G. Chamitoff, A. Diaz-Artiles, **_Design of an AR Visor Display System for Extravehicular Activity Operations_**, IEEE Aerospace Conference, Big Sky, Montana, MT, March 2020. [(Access)](SCOUT-IEEE-Aero-2020)
-01.  [List of non-Space-Teams-related ASTRO lab publications.](Non-ST-ASTRO-Publications)
 
 
 > WIP conversion to new format
