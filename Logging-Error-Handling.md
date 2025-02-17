@@ -43,7 +43,7 @@ When a new log file is created that matches the name of an old log file, we move
 # Error Handling
 
 ## Reporting an unexpected error
-Please report errors that you run into during normal use by:
+Please report unexpected errors that you run into during normal use by:
 01. [Search here (Issues) for previous reports of similar issues](https://github.com/SimDynamX/SpaceTeamsPro/issues)
     01. If you find an Issue that seems to match the error you encountered, please write a new comment on that issue describing what you were doing when the error happened and what you expected the program to do instead of the error.
     01. On that comment, also upload your log file(s) and copy the text from the Unreal Crash Reporter if applicable.
