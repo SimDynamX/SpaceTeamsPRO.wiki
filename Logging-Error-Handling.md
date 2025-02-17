@@ -29,7 +29,7 @@ In the SpaceCRAFT Unreal Engine client, most Pawns will have a UI that includes 
 
 
 # Log output directories
-For each simulation, log files are generated with names according to this syntax: `Sim_`<sim config filename>`.log`. Variants of this filename are used for each Python System, as well as a filtered log file for each C++ System.
+For each simulation, log files are generated with names according to this syntax: `Sim_`sim config filename`.log`. Variants of this filename are used for each Python System, as well as a filtered log file for each C++ System.
 - `Compute_Server/Logs/*.log`
 - `Compute_Server/Logs/*_PySys_*.log`
 - `Compute_Server/Logs/Systems/`
