@@ -1,6 +1,8 @@
 | [Publications / Theses](Home#publications--theses) → Non-Space-Teams-Related ASTRO Publications|
 |------------------------------------|
 
+Up to date as of `2025-02-01`.
+
 # List of Non-Space-Teams-Related ASTRO Publications:
 
 1. M. Wong, X. Wu, A. McEwan, J. Guo, S. Rutkov, G. Chamitoff, Biomonitoring for human spaceflight, Journal of Progress in Aerospaee Sciences, Elsevier, Dec, 2023.
