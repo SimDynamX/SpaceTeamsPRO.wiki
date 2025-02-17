@@ -1,7 +1,7 @@
 | [Simulation Development Workflow](Home#simulation-development-workflow) → Logging & Error Handling |
 |------------------------------------|
 
-### Up to date for Platform 0.28.0
+### Up to date for Platform 0.29.0
 
 Written by Connor Jakubik
 
