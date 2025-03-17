@@ -48,6 +48,9 @@ Video errata (updated 2024/10/27):
 > This lessons explains the Space Teams PRO application user interface.  Learn how to set up the initial conditions of a simulation including selection of location and assets, placement, initial conditions, and choice of built-in models.
 ### Tutorial Video:
 (https://www.youtube.com/watch?v=pYcoKw95eiM&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=3)
+
+Video errata: (TBD)
+
 ### Related Documentation
 1. [Starting your First Sim](https://github.com/SimDynamX/SpaceTeamsPro/wiki/Starting-your-First-Sim)
 
@@ -94,6 +97,9 @@ https://drive.google.com/file/d/1v8InF2F_aSa6oEFYGgNVITD0ZYGbpFMJ/view?usp=shari
 > This lesson demonstrates the example of setting up a spacecraft in orbit around a planetary body. NOTE: The competition does not rely on any orbital sim elements.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=Z-sUqkTrO-Y&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=4
+
+Video errata: (TBD)
+
 ### Code Examples
 https://drive.google.com/file/d/182rRVFEPo-Wq1-pe29zJ2GL7GQLAIpLZ/view?usp=sharing
 
@@ -101,6 +107,9 @@ https://drive.google.com/file/d/182rRVFEPo-Wq1-pe29zJ2GL7GQLAIpLZ/view?usp=shari
 > This lesson explains how any CAD models created external to Space Teams can be imported and used within simulations. NOTE: The competition does not require user customized use of Model Import.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=_3P4UlP1OhY&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=5
+
+Video errata: (TBD)
+
 ### Code Examples
 https://drive.google.com/file/d/1rD2aIb-Ie0iYvzn2JSvl22nbRlv1sKf_/view?usp=sharing
 
@@ -108,6 +117,9 @@ https://drive.google.com/file/d/1rD2aIb-Ie0iYvzn2JSvl22nbRlv1sKf_/view?usp=shari
 > Pawns are entities for users to control their own movement within a simulation, which could be as a spectator or one of the entities.  For example, walking on a planetary surface, or flying through the solar system, utilize different pawns. NOTE: The competition starter code sims already have all the pawns they need; the Spectator pawn allows the user to fly around the mission area and see operations happening in real time.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=pSupeGar1U8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=6
+
+Video errata: (TBD)
+
 ### Code Examples
 https://drive.google.com/file/d/1v8InF2F_aSa6oEFYGgNVITD0ZYGbpFMJ/view?usp=sharing
 https://drive.google.com/file/d/1iIWTAWu1uxZHixKxcyrodwEeqEDefHoa/view?usp=sharing
@@ -116,6 +128,9 @@ https://drive.google.com/file/d/1iIWTAWu1uxZHixKxcyrodwEeqEDefHoa/view?usp=shari
 > In this lesson, you will learn how you can build your own Python system and implement it in Space Teams.
 ### Tutorial Video:
 https://www.youtube.com/watch?v=ymeQkxKzFd8&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=7
+
+Video errata: (TBD)
+
 ### Code Examples
 https://drive.google.com/file/d/1v8InF2F_aSa6oEFYGgNVITD0ZYGbpFMJ/view?usp=sharing
 https://drive.google.com/file/d/1WFuSxa3ovtSxfUvJ3p7b_1zlpNp1-Yu4/view?usp=sharing
@@ -134,6 +149,9 @@ Coming Soon
 > The event control architecture within Space Teams is explained.  At the highest level, this involves an Event Manager for sim-wide event notification and actions. A Mission Manager controls the evolution of a simulation through data/state monitoring, decision making, and sending commands to all the entities.  At the lowest level each entity has its own behaviors and responses to commands and the environment. 
 ### Tutorial Video:
 https://www.youtube.com/watch?v=aMUDOElaqtU&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=8
+
+Video errata: (TBD)
+
 ### Related Documentation
 1. [STU Lunar SAR API Docs](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-API-Docs)
 
@@ -141,6 +159,9 @@ https://www.youtube.com/watch?v=aMUDOElaqtU&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQI
 > This lesson focuses on programming the Mission Manager, which for this competition is key for putting your search and rescue strategy into action.  It covers how to access entity data/telemetry and how to send commands to control all entities within your simulation.  
 ### Tutorial Video:
 https://www.youtube.com/watch?v=zrobcd-xjGk&list=PLV9n3IHgy_dTQ1Lumj-QYev9qfvlQIndE&index=12
+
+Video errata: (TBD)
+
 ### Code Examples
 https://drive.google.com/file/d/1dsCL7LxJbz2eLHUGvZDYsL79F27ub13o/view?usp=sharing
 
