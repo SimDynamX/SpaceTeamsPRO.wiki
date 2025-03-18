@@ -1,7 +1,7 @@
 | [Simulation Development Workflow](Home#simulation-development-workflow) → Importing 3D Models |
 |------------------------------------|
 
-### Up to date for Platform 0.29.0
+### Up to date for Platform 0.30.0
 
 Written by Connor Jakubik
 
