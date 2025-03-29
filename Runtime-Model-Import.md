@@ -45,6 +45,10 @@ Space Teams provides a 3D Model and Texture import functionality to allow users 
 ![image](https://github.com/user-attachments/assets/b2b8a87c-df65-45ed-b15c-e68172048ca7)
 
 2. The recommended export settings are: 
+> WARNING: As of v0.30.0, the rotation of imported meshes seems to act like this:
+> - `+Y Up` true: Mesh is rotated 90 degrees around X axis compared to expected pose based on Blender view.
+> - `+Y Up` false: Mesh is rotated 180 degrees around X axis compared to expected pose based on Blender view. From this, you can use the `RotateX` parameter to add an additional rotation to the mesh to compensate.
+> Further testing, fixes, and documentation will be done soon.
 
 ![image](https://github.com/user-attachments/assets/ab74087c-e265-498c-92a9-60100fed966d)
 
