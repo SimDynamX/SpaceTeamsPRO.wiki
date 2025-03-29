@@ -93,6 +93,7 @@ Note that almost always, the videos will be less up-to-date than the written doc
 01.  ❌ `2025/00/00` [Robotic Planet Surface Operations](Use-Case-Surface-Ops)
 
 # Verification & Validation
+Documentation and links to publications which explain the accuracy of our modeling and our methods for verification/validation.
 01. ❌ `2025/00/00` [RigidBodyPropagator](V&V-RigidBodyPropagator)
 01. ❌ `2025/00/00` [High Fidelity Gravity Anomaly](V&V-Gravity-Anomaly)
 01. ✅ `2025/01/21` [GMRAD Planet Rendering](V&V-GMRAD-Planet-Render)
