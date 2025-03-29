@@ -10,7 +10,8 @@ Written by Connor Jakubik.
 # Vehicle Flight Dynamics Design and Analysis Use Case
 > Documentation WIP
 
-- Modeling a vehicle's flight dynamics is quick and easy in Space Teams due to its variety of integrated propagators, modular inclusion of 
+Modeling a vehicle's flight dynamics is quick and easy in Space Teams due to its variety of integrated propagators, modular inclusion of environmental effects, realistic sensor modeling, and visualization tools.
+
 - Flight Dynamics specific use cases:
   - Navigation systems modeling
     - High fidelity IMU models
@@ -20,4 +21,4 @@ Written by Connor Jakubik.
   - Orbital vehicle trajectory GN&C
     - High fidelity gravity
   - Planetary lander GN&C
-  - Aerodynamic forces
+  - Atmospheric flight, launch, and reentry
