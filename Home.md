@@ -42,10 +42,10 @@ Note that almost always, the videos will be less up-to-date than the written doc
 # The Fundamentals
 **Explanation of the building blocks of a Space Teams Platform simulation.**
 01.  ☑️ `2024/11/11` [How to Start a Sim](How-To-Start-a-Sim) ⭐
-01.  ✅ `2024/12/26` [Space Teams Platform Simulation Structure](Sim-Structure) ⭐
-01.  ✅ `2024/12/25` [The Parameter](The-Parameter) ⭐
-01.  ✅ `2025/01/02` [The Entity / Entity Common Parameters](The-Entity) ⭐
-01.  ✅ `2025/01/02` [Entity Types](Entity-Types) ⭐
+01.  ☑️ `2024/12/26` [Space Teams Platform Simulation Structure](Sim-Structure) ⭐
+01.  ☑️ `2024/12/25` [The Parameter](The-Parameter) ⭐
+01.  ☑️ `2025/01/02` [The Entity / Entity Common Parameters](The-Entity) ⭐
+01.  ☑️ `2025/01/02` [Entity Types](Entity-Types) ⭐
 01.  🚧 `2025/01/21` [The System](The-System) ⭐
 01.  ☑️ `2024/08/03` [The Sim Config](The-Sim-Config) ⭐
 01.  🚧 `2021/10/18` [The Entity Config](The-Entity-Config) ⭐
@@ -97,7 +97,7 @@ Note that almost always, the videos will be less up-to-date than the written doc
 **Documentation and links to publications which explain the accuracy of our modeling and our methods for verification/validation.**
 01. ❌ `2025/00/00` [RigidBodyPropagator](V&V-RigidBodyPropagator)
 01. ❌ `2025/00/00` [High Fidelity Gravity Anomaly](V&V-Gravity-Anomaly)
-01. ✅ `2025/01/21` [GMRAD Planet Rendering](V&V-GMRAD-Planet-Render)
+01. ☑️ `2025/01/21` [GMRAD Planet Rendering](V&V-GMRAD-Planet-Render)
 
 # Publications / Theses
 **Various papers that describe or use Space Teams presented at technical conferences by ASTRO Lab & SimDynamX employees.** Ordered most to least recent. Up to date as of `2025/02/01`.
