@@ -174,6 +174,7 @@ Run these commands in Terminal:
 
 ## b) (WHEN NOT USING VISUAL STUDIO)
 1. Run CMake configuration
+
    Run this in the command line in the `/Compute_Server/` directory:
    ```
    cmake . -B build --preset <preset-name-here> 
