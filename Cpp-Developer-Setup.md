@@ -173,6 +173,8 @@ Run these commands in Terminal:
     * More details for command line args in [the How To Start a Sim wiki page](How-To-Start-a-Sim#3-starting-the-compute_server-by-itself).
 
 ## b) (WHEN NOT USING VISUAL STUDIO)
+> NOTE: non-Visual-Studio user release compiling is not as regularly tested as the Visual Studio approach. Please make an Issue if you encounter problems with the setup and build with this alternative approach.
+
 1. Run CMake configuration
 
    Run this in the command line in the `/Compute_Server/` directory:
@@ -231,12 +233,25 @@ Run these commands in Terminal:
         ```
         cmake --build --target clean --preset <build-preset-name-here>
         ```
-    01. To be extra sure that the files are actually wiped, delete all files in `Compute_Server/build` and `Compute_Server/out` manually.
+    01. To be extra sure that the files are actually wiped, delete all files (except for `compute_serverDependencies` and `sc_CommonAPI.lib`) in `Compute_Server/build` and `Compute_Server/out` manually.
 
 # After completing setup
 General process for adding or modifying C++ behavior in a Space Teams simulation:
 
 > WORK IN PROGRESS
+
+1. Modify C++ code in a System in the `/packages` dir.
+
+    > NOTE: We are working on support for C++ Systems whose source code is kept in the user assets dir.
+
+2. If any Systems were added or removed, `Project`->`Configure SC_Server` to refresh the CMake.
+3. `Build`->`Build All`
+4. If desired, a sim can be started from the debugger by modifying a Debug Configuration (right-click `run_Server.exe` -> `Open Debug and Launch Settings`) to specify the sim, and clicking the green play button.
+    * System C++ code can be debugged normally, with breakpoints, value inspection, profiling, etc.
+5. It should be possible to debug any Compute_Server run_Server.exe instance that was started from the `SpaceCRAFT` unreal client as well:
+    * Start a sim in SpaceCRAFT. Optionally, alt-tab back to the VS window when the UI for picking a role is showing.
+        * While the role picking UI is showing, the Compute_Server is started but still in `SimState: Lobby`. This means no `init` or `update` functions have been called on C++ Systems, and Python Systems are still stuck inside `st.connect_to_sim()`. This can be useful to allow attaching the debugger before the `init()` function runs.
+    * `Debug`->`Attach to Process`-> Find run_Server.exe and attach.
 
 ## Further Documentation
 * https://github.com/SimDynamX/SpaceTeamsPro/wiki/Python-Developer-Setup#after-completing-setup
