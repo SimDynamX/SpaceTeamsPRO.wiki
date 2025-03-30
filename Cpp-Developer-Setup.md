@@ -1,7 +1,7 @@
 | [Simulation Development Workflow](Home#simulation-development-workflow) → C++ Developer Setup |
 |------------------------------------|
 
-### Up to date for Platform 0.18.0
+### Up to date for Platform 0.31.0
 
 Written by Connor Jakubik
 
@@ -51,7 +51,7 @@ The header lettering / numbering is not in a logical sequence in this page in pa
 ---
 # B) Download the following highly recommended software, unless you have a good reason not to
 01. **For editing Space Teams Compute _System_ code, use one or more of these:**
-    * Visual Studio
+    * Visual Studio 2022
       * More install instructions later in this doc.
       * This is only fully featured on Windows. It's not worth getting on MacOS.
       * Make sure to use Visual Studio's "Open a local folder" feature so the higher-level features can work their magic.
@@ -70,29 +70,23 @@ The header lettering / numbering is not in a logical sequence in this page in pa
     * You can get by with just powershell, but you're really missing out on a LOT without having colored text. The text output you see will be garbled by ANSI escape sequences.
     * Once you have this installed, you can open it by right click -> `Open in Terminal` in File Explorer, or typing `wt` in the start menu or the address bar of a File Explorer window.
 
-> TODO validate behavior of VS 2022 linking with libraries built using toolchain available to VS 2019.
-
 ---
 # D) Setup Checklist
 
 At this point in the dev setup, we start to get into a specific tried-and-true setup process. The actual binary compatibility details of how C++ libraries should be compiled really only depend on CMake support and use of the proper compile options; you might be able to stray from this process and still have a working development environment.
 
 # D1) Set up OS libraries
-## a) (ONLY REQUIRED FOR LINUX) Set up WSL Ubuntu:
-### NOTE: These instructions are for WSL1 on Windows. WSL2 or running with native Linux are slightly different.
-01. Open ubuntu (can do this by typing “bash” into the Microsoft File Explorer address line at your repository directory)
-01. First-time Ubuntu setup if you haven't opened it before:
-   * Make a short, easy username and password. You will be prompted for it when you do 'sudo' commands. Since this is contained within Windows, there is no security risk from setting your Ubuntu password to the same as your computer's password, or just something short and memorable like the last 4 digits of your student ID.
+## a) (ONLY REQUIRED FOR LINUX) Set up Linux (instructions tested on Ubuntu on WSL)
 01. Run these commands (while connected to the internet):
-   ```
-   sudo apt-get update 
-   sudo apt-get upgrade
-   sudo apt install gcc g++ gdb make cmake build-essential libssl-dev git freeglut3-dev xterm libncurses5-dev libncursesw5-dev autoconf libtool libtool-bin libtbb-dev pkg-config ninja-build
-   ```
+    ```bash
+    sudo apt-get update 
+    sudo apt-get upgrade
+    sudo apt install build-essential curl zip unzip tar git pkg-config autoconf automake autoconf-archive ninja-build gcc-13 g++-13 cmake gdb
+    ```
 01. Optional but recommended additional libraries:
-   ```
-   sudo apt install zip openssh-server
-   ```
+    ```bash
+    sudo apt install openssh-server
+    ```
 01. For graphical applications to work through WSL:
     01. Install [xming](https://sourceforge.net/projects/xming/) or MobaXterm or x410 ($10, but best) or some other X-server
     01. (Explicit commands below) In ~/.bashrc, add `export DISPLAY=:0`
@@ -112,28 +106,33 @@ At this point in the dev setup, we start to get into a specific tried-and-true s
 ## b) (ONLY REQUIRED FOR MacOS) Set up MacOS:
 Run these commands in Terminal:
 01. Installs Homebrew (https://brew.sh/)
-    ```
+    ```bash
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     ```
 01. Installs MacOS command line development tools
-    ```
+    ```bash
     xcode-select --install
     ```
 01. Installs dependency libraries
-    ```
+    ```bash
     brew install gcc gdb make cmake git pkg-config tbb git-lfs
+    ```
+01. Link Homebrew's gcc/g++ to Apple's gcc/g++
+    > WARNING: This can affect the build configuration of other programming projects on your computer! Skip this step for now if you do C/C++ programming elsewhere on your computer.
+    ```bash
+    ln -s /opt/homebrew/bin/gcc-14 usr/bin/gcc
+    ln -s /opt/homebrew/bin/g++-14 usr/bin/g++
     ```
 
 ## c) (ONLY REQUIRED FOR WINDOWS) Set up Windows:
-01. Install **Visual Studio 2022** or **Visual Studio 2019 16.8+**
+01. Install **Visual Studio 2022**
     * <https://visualstudio.microsoft.com/downloads/>
     * Either Community, or Enterprise/Professional (if you already have a license for those).
-    * For the time being, we use VS 2019 internally, so there may be slight differences in button names, etc.
     * **You need to add the following Workloads (added during initial install or through Visual Studio Installer->Modify):**
       01. `Desktop development with C++`
       01. (If you're going to use WSL) `Linux development with C++`
       01. (The "Optional" components that are included with each by default are probably sufficient)
-      01. **Individual components** to add:
+      01. **Individual components** to add (if they are not already checked):
           01. `Test Adapter for Google Test` (if not already checked)
           01. Highest version of `Windows (your Windows version) SDK` workload.
           01. `C++ CMake tools for Windows`
@@ -143,44 +142,97 @@ Run these commands in Terminal:
 # D5) Compute_Server Setup
 ## a) (WHEN USING VISUAL STUDIO IN WINDOWS (not VS Code))
 1. Using the `Open a Local Folder` option in Visual Studio, open the `Compute_Server` directory.
-2. When it finishes opening, you should check the toolbar for a dropdown menu that says "No Configuration", or something like "x64-Debug" or "WSL-GCC-Debug". It is possible that this does not show immediately. 
-    * If that dropdown menu is not there, find and open the `CMakeLists.txt` and `CMakeSettings.json` files in the Compute_Server directory (in the Solution Explorer tab). You may need to wait a while (~30 seconds+), because Visual Studio has to load all its plugins before it processes the CMake files.
+2. When it finishes opening, you should check the toolbar for a Configuration dropdown menu that says `default` or `linux-gcc`, to the right of the Target System dropdown that says `Local Machine`. It is possible that this does not show immediately. 
+    * If that dropdown menu is not there, you may need to wait a while (~30 seconds+), because Visual Studio has to load all its plugins before it processes the CMake files.
     * You may need to check if you have the right Visual Studio workloads installed (info above) if CMake stuff does not start happening (text output & dropdown).
+    * Another possible troubleshooting step is needing to right click the `CMakeLists.txt` in the Solution Explorer and select `Set as Startup Item`.
     * Some CMake text output should show on the bottom `Output` tab as Visual Studio interprets the Compute_Server CMake configuration files.
         * The `Output` tab's `Show output from` should be set to `Show output from: CMake` if that's one of the options.
-3. Set the option in this toolbar dropdown menu to `x64-ReleaseWithDebug`. If that is not an option, wait a bit.
-    * You can use WSL in Visual Studio by using the `WSL-GCC-_____` build configurations; this uses your installed WSL as a sort of remote debugging target, and it works quite well! If you have CMake errors when generating cache in this mode, you can try again after deleting your `Compute_Server/out` folder. 
+3. Ensure the option in this toolbar dropdown menu is set to `default`. On first load, this defaults to `linux-gcc` for some reason. If that is not an option, wait a bit.
+    * If trying to compile for WSL (Linux) using Visual Studio (not VS Code) as the editor: You can use WSL in Visual Studio by selecting `WSL...` instead of `Local Machine` for Target System then selecting the `linux-gcc` Configuration option; this uses your installed WSL as a sort of remote debugging target, and it works quite well! If you have CMake errors when generating cache in this mode, you can try again after deleting your `Compute_Server/out` folder. The first time you use WSL, it will take a long time for VS to copy source files.
 4. Wait until the Output tab at the bottom shows `CMake generation finished`. 
-    * This will take a long time the first time you do CMake cache generation for `Debug` or `Release`/`ReleaseWithDebug` because vcpkg is installing the dependency libraries (system-wide). Vcpkg info: [vcpkg wiki doc](vcpkg).
+    * This will take a long time the first time you do CMake cache generation for a particular Configuration (`default`, etc) because vcpkg is installing the dependency libraries (system-wide). Vcpkg info: [vcpkg wiki doc](vcpkg).
     * CMake error troubleshooting:
+        * Suitable version of CMake not found:
+            * Close VS, force-delete contents of `Compute_Server/externals/vcpkg`, do `git submodule update --init` in SC_Platform directory, then try again.
         * Some random error in building of some vcpkg library:
             * Try generating CMake Cache again one more time. If issue persists, Delete CMake Cache then Generate.
 5. Click `Build`->`Build All` (Ctrl-Shift-B) to attempt to compile.
-    * If `Build` doesn't have that option, you need to do `Project`->`Configure SC_Server` (or `Configure Cache` or `Generate Cache`) then try again.
-6. ~~Click the dropdown at the green play button (`Select Startup Item`), and select something with `run_Server`. Now click this button, and the SpaceCRAFT Compute_Server should start. It probably immediately stops, as you didn't set any command line arguments. This is to be expected.~~
-7. If trying to compile for Linux using Visual Studio (not VS Code) as the editor, follow the instructions above but select `WSL-GCC-Debug` as the build configuration to use.
-8. ~~In order to run unit tests, in the `Test Explorer` window, open `Options`(gear icon)->`Test Adapter for Google Test` and set `Working directory` to `$(SolutionDir)`.~~
-    * Also, you probably need to run `Project`->`Configure SC_Server` again after any compile in order for newly added tests to show up in the Test Explorer`.
-9. Compute_Server Python API
-    * After compiling successfully in `ReleaseWithDebug`, the Compute_Server Python API is built. 
-    * You can now go to `Compute_Server/tools` and do `.\win_sc_python_setup.bat`, or the equivalent for your OS / CPU, to do the setup script setup for sc_python.
-    * After doing this setup (which needs to happen after any time the python vcpkg library gets rebuilt from scratch), you can use Python systems in SpaceCRAFT sims, and use Python scripts that import the `SC_Compute_Server` python library.
+    * If `Build` doesn't have that option, you need to do `Project`->`Configure SC_Server` then try again.
+6. Do these steps to test-run the Compute_Server executable through the VS debugger.
+    * In Solution Explorer, right click `run_Server.exe`.
+    ![Screenshot 2025-03-29 214644](https://github.com/user-attachments/assets/2c13d709-853b-4e1f-9219-87d66b36cf3f)
+    * Click `Add Debug Configuration`. `Default` mode is probably fine.
+    ![Screenshot 2025-03-29 214658](https://github.com/user-attachments/assets/1f529dfe-2389-41e6-8538-8d65f34a7819)
+    * Now you can select `run_Server.exe` from the Startup Item selection.
+    ![image](https://github.com/user-attachments/assets/63d6e36a-5b08-4758-9f16-10bda7b10df3)
+    ![image](https://github.com/user-attachments/assets/69a2aaa9-7b9b-4883-bbf1-412d4903a8c9)
+    * It runs the `empty` sim, as you didn't set any command line arguments. This is to be expected.
+    * Add `"args": ["-i"]` to the end of this debug configuration to start Compute_Server in interactive mode instead.
+    ![Screenshot 2025-03-29 214712](https://github.com/user-attachments/assets/1ae5f867-4f58-4261-b431-fd9a78d5f0ee)
+    * More details for command line args in [the How To Start a Sim wiki page](How-To-Start-a-Sim#3-starting-the-compute_server-by-itself).
 
 ## b) (WHEN NOT USING VISUAL STUDIO)
 1. Run CMake configuration
-   Run this in the command line in the `/Compute_Server/build/` directory:
+   Run this in the command line in the `/Compute_Server/` directory:
    ```
-   cmake ..
+   cmake . -B build --preset <preset-name-here> 
    ```
    (Building with CMake from the command line is also valid for Windows (with CMake for Windows installed), but I recommend using Visual Studio instead.)
+    01. Windows x64: 
+        ```
+        cmake . --preset x64-ReleaseWithDebug
+        ```
+    01. Linux x64: 
+        ```
+        cmake . --preset linux-gcc
+        ```
+    01. MacOS x64: 
+        ```
+        cmake . --preset macos-x64-gcc
+        ```
+    01. MacOS arm: 
+        ```
+        cmake . --preset macos-arm-gcc
+        ```
+
 
 2. CMake Troubleshooting
-    - Make sure your CMake version is as recent as it can be (3.16 should be sufficient). Old CMake versions are usually the issue for failures in the CMake Makefile generation process.
+    - Make sure your CMake version is as recent as it can be (3.24 should be sufficient). Old CMake versions are usually the issue for failures in the CMake Makefile generation process.
     - If on Ubuntu WSL, you might need to upgrade your OS with `sudo do-release-upgrade` to get access to the latest libraries through apt.
     - Check on the [FAQ](https://github.com/SimDynamX/SC_Platform/issues?q=+label%3AFAQ+).
 3. `cd ..` to get back to `/Compute_Server/`
-4. `./makeSim` to try to compile all Systems
-5. `./run_Server` to try to run the server (after displaying title text, will error as it requires a mode to be set)
+4. Run this in the command line in the `/Compute_Server/` directory:
+   ```
+   cmake --build --preset <build-preset-name-here>
+   ```
+    01. Windows x64: 
+        ```
+        cmake --build --preset default
+        ```
+    01. Linux x64: 
+        ```
+        cmake --build --preset linux-gcc
+        ```
+    01. MacOS x64: 
+        ```
+        cmake --build --preset macos-x64-gcc
+        ```
+    01. MacOS arm: 
+        ```
+        cmake --build --preset macos-arm-gcc
+        ```
+5. `./run_Server.exe` or `./run_Server` to try to run the server (will by default run Empty sim).
+6. CMake / Compile Troubleshooting:
+    01. Regenerate CMake cache from scratch: 
+        ```
+        cmake . --fresh --preset <preset-name-here>
+        ```
+    01. Wipe built files:
+        ```
+        cmake --build --target clean --preset <build-preset-name-here>
+        ```
+    01. To be extra sure that the files are actually wiped, delete all files in `Compute_Server/build` and `Compute_Server/out` manually.
 
 # After completing setup
 General process for adding or modifying C++ behavior in a Space Teams simulation:
