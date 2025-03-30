@@ -179,31 +179,29 @@ Run these commands in Terminal:
    ```
    cmake . -B build --preset <preset-name-here> 
    ```
-   (Building with CMake from the command line is also valid for Windows (with CMake for Windows installed), but I recommend using Visual Studio instead.)
+   (Building with CMake from the command line is valid for Windows (with CMake for Windows installed), but I recommend using Visual Studio instead.)
     01. Windows x64: 
         ```
-        cmake . --preset x64-ReleaseWithDebug
+        cmake . -B build --preset x64-ReleaseWithDebug
         ```
     01. Linux x64: 
         ```
-        cmake . --preset linux-gcc
+        cmake . -B build --preset linux-gcc
         ```
     01. MacOS x64: 
         ```
-        cmake . --preset macos-x64-gcc
+        cmake . -B build --preset macos-x64-gcc
         ```
     01. MacOS arm: 
         ```
-        cmake . --preset macos-arm-gcc
+        cmake . -B build --preset macos-arm-gcc
         ```
-
 
 2. CMake Troubleshooting
     - Make sure your CMake version is as recent as it can be (3.24 should be sufficient). Old CMake versions are usually the issue for failures in the CMake Makefile generation process.
     - If on Ubuntu WSL, you might need to upgrade your OS with `sudo do-release-upgrade` to get access to the latest libraries through apt.
     - Check on the [FAQ](https://github.com/SimDynamX/SC_Platform/issues?q=+label%3AFAQ+).
-3. `cd ..` to get back to `/Compute_Server/`
-4. Run this in the command line in the `/Compute_Server/` directory:
+3. Run this in the command line in the `/Compute_Server/` directory:
    ```
    cmake --build --preset <build-preset-name-here>
    ```
@@ -223,8 +221,8 @@ Run these commands in Terminal:
         ```
         cmake --build --preset macos-arm-gcc
         ```
-5. `./run_Server.exe` or `./run_Server` to try to run the server (will by default run Empty sim).
-6. CMake / Compile Troubleshooting:
+4. `./run_Server.exe` or `./run_Server` to try to run the server (will by default run Empty sim).
+5. CMake / Compile Troubleshooting:
     01. Regenerate CMake cache from scratch: 
         ```
         cmake . --fresh --preset <preset-name-here>
