@@ -182,7 +182,7 @@ Run these commands in Terminal:
    cmake . -B build --preset <preset-name-here> 
    ```
    (Building with CMake from the command line is valid for Windows (with CMake for Windows installed), but I recommend using Visual Studio instead.)
-    01. Windows x64: 
+    01. Windows x64 (requires VS Developer Command Prompt): 
         ```
         cmake . -B build --preset x64-ReleaseWithDebug
         ```
