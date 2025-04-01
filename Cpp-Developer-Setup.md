@@ -182,10 +182,11 @@ Run these commands in Terminal:
    cmake . -B build --preset <preset-name-here> 
    ```
    (Building with CMake from the command line is valid for Windows (with CMake for Windows installed), but I recommend using Visual Studio instead.)
-    01. Windows x64 (requires VS Developer Command Prompt): 
+    01. Windows x64: 
         ```
         cmake . -B build --preset x64-ReleaseWithDebug
         ```
+        01. Requires VS Developer Command Prompt to use this preset, as it uses the Ninja makefile generator and other tools. It may be possible to have these tools accessible from PATH or made available to CMake in another way.
     01. Linux x64: 
         ```
         cmake . -B build --preset linux-gcc
