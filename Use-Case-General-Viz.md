@@ -28,3 +28,4 @@ Written by Connor Jakubik.
   - Set up entity with physics propagation or to follow telemetry, and watch what happens
   - Create STEM activities with experiential space exploration
     - Activities and lessons that take advantage of the immersive and interactive multiuser environment
+  - Try out core Space Teams demos
