@@ -65,7 +65,7 @@ Note that almost always, the videos will be less up-to-date than the written doc
 01.  ✅ `2025/03/28` [Python API Docs](Python-API-Docs)
 
 ### C++
-01.  ✅ `2025/03/29` [C++ Developer Setup](Cpp-Developer-Setup) [C++ Developer Setup](Cpp-Developer-Setup)
+01.  ✅ `2025/03/29` [C++ Developer Setup](Cpp-Developer-Setup)
 01.  ❌ `2024/00/00` [C++ API Docs](Cpp-API-Docs)
 
 ### Dataset APIs
@@ -89,6 +89,7 @@ Note that almost always, the videos will be less up-to-date than the written doc
 01.  ❌ `2025/00/00` [Autonomous Robotics Simulation](Use-Case-Autonomous-Robotics)
 01.  ❌ `2025/00/00` [Resource Flow & Multiphysics](Use-Case-Multiphysics)
 01.  ❌ `2025/00/00` [Multi-Sim-Run, Monte Carlo, Machine Learning](Use-Case-Multi-Sim-Run)
+
 ### Specific Domains
 01.  ❌ `2025/00/00` [Lunar Lander Integrated Simulation](Use-Case-Lunar-Lander)
 01.  ❌ `2025/00/00` [Robotic Planet Surface Operations](Use-Case-Surface-Ops)
