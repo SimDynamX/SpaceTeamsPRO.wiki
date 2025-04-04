@@ -140,3 +140,8 @@ Some of the functionality in this page is developed open-source in the [stp-plan
 ## 3D location of various fixed points
 01. Apollo 17 Descent Module
 > WIP
+02. South Rim at Big Bend National Park
+> Real photo taken on January 18, 2025:
+> ![GMRAD_Validation_BigBend_RealTrimmed](https://github.com/user-attachments/assets/1ddbdccd-95be-40f1-a916-b2deeb47a433)
+> GMRAD Big Bend dataset at the same date and time:
+> ![GMRAD_Validation_BigBend_STP](https://github.com/user-attachments/assets/58099f54-5ba8-4bce-b812-c0902cc132fa)
