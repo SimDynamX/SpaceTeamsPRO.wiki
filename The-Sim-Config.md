@@ -515,7 +515,7 @@ The "behavior" of a simulation will always be handled by Systems, but the Sim Co
 * The `"Frequency"` field is for specifying a target update rate (in Hz) for the System to attempt to hit. This is how often the update() function will be called in your System. Warnings will appear if your System spends too long in the update() to fit within the allotted period.
 * The `"FreqType"` field specifies how the System update scheduler reacts to changes in timescale.
   * Types:
-    * `"Sim"` - The System update frequency will be multiplied by the absolute value of sim timescale. The update frequency only changes if absolute value of sim timescale is greater than 1 (as of v0.25.0).
+    * `"Sim"` (default) - The System update frequency will be multiplied by the absolute value of sim timescale. The update frequency only changes if absolute value of sim timescale is greater than 1 (as of v0.25.0).
     * `"IRL"` - The System update frequency will remain the same relative to real-world time despite sim timescale changes.
     * `"NoSleep"` - (Not yet implemented) Skips thread-sleep and immediately starts next update when previous update finishes.
 * The `"Active"` field specifies if the System init and update functions run. 
