@@ -39,7 +39,7 @@ Note that almost always, the videos will be less up-to-date than the written doc
 # Installing Space Teams
 01.  ☑️ `2024/03/24` [System Requirements](System-Requirements)
 01.  ☑️ `2024/01/30` [Installation & Setup](Installation-Setup) ⭐
-01.  ☑️ `2024/01/30` [Starting your First Sim](Starting-your-First-Sim) ⭐
+01.  ☑️ `2025/04/15` [Starting your First Sim](Starting-your-First-Sim) ⭐
 
 # The Fundamentals
 **Explanation of the building blocks of a Space Teams Platform simulation.**
