@@ -144,7 +144,7 @@ Run these commands in Terminal:
     * Another possible troubleshooting step is needing to right click the `CMakeLists.txt` in the Solution Explorer and select `Set as Startup Item`.
     * Some CMake text output should show on the bottom `Output` tab as Visual Studio interprets the Compute_Server CMake configuration files.
         * The `Output` tab's `Show output from` should be set to `Show output from: CMake` if that's one of the options.
-3. Ensure the option in this toolbar dropdown menu is set to `default`. On first load, this defaults to `linux-gcc` for some reason. If that is not an option, wait a bit.
+3. Ensure the option in this toolbar dropdown menu is set to `default`. On first load (before `v0.33.0`), this defaults to `linux-gcc` for some reason. If that is not an option, wait a bit.
     * If trying to compile for WSL (Linux) using Visual Studio (not VS Code) as the editor: You can use WSL in Visual Studio by selecting `WSL...` instead of `Local Machine` for Target System then selecting the `linux-gcc` Configuration option; this uses your installed WSL as a sort of remote debugging target, and it works quite well! If you have CMake errors when generating cache in this mode, you can try again after deleting your `Compute_Server/out` folder. The first time you use WSL, it will take a long time for VS to copy source files.
 4. Wait until the Output tab at the bottom shows `CMake generation finished`. 
     * This will take a long time the first time you do CMake cache generation for a particular Configuration (`default`, etc) because vcpkg is installing the dependency libraries (system-wide). Vcpkg info: [vcpkg wiki doc](vcpkg).
