@@ -57,7 +57,7 @@ Optional arguments include:
 Optional arguments include:
 - `-noCatchSystemExceptions`: Instead of wrapping C++ System `load()`, `init()`, `update()`, etc functions in try/catch blocks that will route exceptions to the logger, this option will leave the exceptions unhandled. If your debugger is attached to the `run_Server` process, you will be able to break-and-debug on the unhandled exceptions.
 - `-det`: Run your sim using Deterministic fast-as-possible scheduling. This means your sim, which would normally run on several async threads, will run with a deterministic order and timing of events on a single thread, as fast as possible while still hitting all of the update functions. Typically, no code changes are required. Python Systems (and other clients like the SpaceCRAFT UE client) are still on separate processes and may have nondeterministic effects on the sim; we don't yet have some sort of lock-step synchronization functionality.
-- `-fpexcept`: Turn on Floating Point Exceptions. At the cost of some performance, all floating point calculations will be checked for bad behavior such as divide-by-zero and any operations involving NaN numbers. These exceptions show up like normal C++ exceptions.
+- `-fpexcept`: (`v0.33.0`+) Turn on Floating Point Exceptions. At the cost of some performance, all floating point calculations will be checked for bad behavior such as divide-by-zero and any operations involving NaN numbers. These exceptions show up like normal C++ exceptions.
 
 > Work in progress.
 
