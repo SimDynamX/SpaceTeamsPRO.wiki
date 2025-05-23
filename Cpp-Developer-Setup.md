@@ -130,12 +130,8 @@ Run these commands in Terminal:
     * Either Community, or Enterprise/Professional (if you already have a license for those).
     * **You need to add the following Workloads (added during initial install or through Visual Studio Installer->Modify):**
       01. `Desktop development with C++`
-      01. (If you're going to use WSL) `Linux development with C++`
-      01. (The "Optional" components that are included with each by default are probably sufficient)
-      01. **Individual components** to add (if they are not already checked):
-          01. `Test Adapter for Google Test` (if not already checked)
-          01. Highest version of `Windows (your Windows version) SDK` workload.
-          01. `C++ CMake tools for Windows`
+      01. Then also install the 14.38 compiler (matches with the one we use internally):
+      ![image](https://github.com/user-attachments/assets/45d04244-fad2-4ddb-b9bc-1f23409970be)
 
 > TODO validate that Windows SDK versions can differ between linked libraries.
 
