@@ -1,7 +1,7 @@
 | [Simulation Development Workflow](Home#simulation-development-workflow) → C++ Developer Setup |
 |------------------------------------|
 
-### Up to date for Platform 0.31.1
+### Up to date for Platform 0.33.0
 
 Written by Connor Jakubik
 
