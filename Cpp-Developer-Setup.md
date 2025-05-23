@@ -18,6 +18,7 @@ The header lettering / numbering is not in a logical sequence in this page in pa
 
 ---
 # Changelog
+- `2025/05/22` [Using MSVC 14.38 is now required.](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Cpp-Developer-Setup#c-only-required-for-windows-set-up-windows)
 - `2023/09/18` Initial copy from internal developer documentation.
 
 ---
