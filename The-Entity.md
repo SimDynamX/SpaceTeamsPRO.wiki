@@ -144,6 +144,15 @@ The `PropagationType` of an entity controls how the entity 3D graphics represent
   - Expressed In: Resident Frame, N * s
 
 ## Graphics
+- `Graphics`/`Visible` (`bool`)
+  - Whether the entity graphics model should be visible.
+  - Default: `true`
+  - Mostly unimplemented as of v0.34.0
+- `Graphics`/`Highlight` (`bool`)
+  - Whether to add a highlight onto this entity.
+  - Implementation depends per entity type.
+  - Default: `false`
+  - Mostly unimplemented as of v0.34.0
 - `Graphics`/`IsLightSource` (`bool`)
   - Only should be true for the main light source entity in the sim. Usually this is the Sun.
   - Default: `false`
