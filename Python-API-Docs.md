@@ -1,7 +1,7 @@
 | [Simulation Development Workflow](Home#simulation-development-workflow) → Python API Docs |
 |------------------------------------|
 
-### Up to date for Platform 0.30.0
+### Up to date for Platform 0.35.0
 
 Written by Connor Jakubik
 
@@ -26,3 +26,4 @@ We took most of the functionality that is available to sim developers in C++ and
 
 
 # Link to Python API Documentation: https://simdynamx.github.io/SC_PythonAPI_documentation/spaceteams/SC_Compute_Server.html
+> Sorry to those who clicked this earlier. I had an outdated link. Now the link is up to date.
