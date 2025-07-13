@@ -25,4 +25,4 @@ We took most of the functionality that is available to sim developers in C++ and
 | duration | sc_duration | datetime.timedelta |
 
 
-# Link to Python API Documentation: https://simdynamx.github.io/GH-pages-test/spaceteams/SC_Compute_Server.html
+# Link to Python API Documentation: https://simdynamx.github.io/SC_PythonAPI_documentation/spaceteams/SC_Compute_Server.html
