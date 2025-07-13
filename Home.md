@@ -14,8 +14,8 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
+01. `2025/07/13` [Python API Docs](Python-API-Docs)
 01. `2025/03/29` [C++ Developer Setup](Cpp-Developer-Setup)
-01. `2025/03/28` [Python API Docs](Python-API-Docs)
 01. `2025/03/28` [Vehicle Flight Dynamics Design and Analysis](Use-Case-Flight-Dynamics)
 01. `2025/03/28` [Sensor Simulation](Use-Case-Sensor-Sim)
 01. `2025/03/28` [Mission Operations Situational Awareness Digital Twin](Use-Case-Ops-Digital-Twin)
@@ -64,7 +64,7 @@ Note that almost always, the videos will be less up-to-date than the written doc
 ### Python
 01.  ☑️ `2024/11/11` [Python Developer Setup](Python-Developer-Setup)
 01.  ☑️ `2024/06/18` [Make a New Python System](Make-New-Python-System)
-01.  ✅ `2025/03/28` [Python API Docs](Python-API-Docs)
+01.  ✅ `2025/07/13` [Python API Docs](Python-API-Docs)
 
 ### C++
 01.  ✅ `2025/03/29` [C++ Developer Setup](Cpp-Developer-Setup)
