@@ -1,7 +1,7 @@
 | [Simulation Development Workflow](Home#simulation-development-workflow) → Python API Docs |
 |------------------------------------|
 
-### Up to date for Platform 0.35.0
+### Up to date for Platform 0.35.1
 
 Written by Connor Jakubik
 
