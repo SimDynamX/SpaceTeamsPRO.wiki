@@ -54,7 +54,7 @@ Note that almost always, the videos will be less up-to-date than the written doc
 # Simulation Development Workflow
 ### 0. **FAQ:** Issues marked [question](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=label%3Aquestion+) and [FAQ](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=+label%3AFAQ+)
 ### General
-01.  ✅ `2025/02/17` [Logging & Error Handling](Logging-Error-Handling) ⭐
+01.  ☑️ `2025/02/17` [Logging & Error Handling](Logging-Error-Handling) ⭐
 01.  ❌ `2023/00/00` [Making Sim Configs](Making-Sim-Configs) ⭐
 01.  🚧 `2024/03/27` [Sim Config Editor](Sim-Config-Editor) ⭐
 01.  🚧 `2025/01/21` [Importing 3D Models](Runtime-Model-Import)
@@ -66,7 +66,7 @@ Note that almost always, the videos will be less up-to-date than the written doc
 01.  ✅ `2025/07/13` [Python API Docs](Python-API-Docs)
 
 ### C++
-01.  ✅ `2025/03/29` [C++ Developer Setup](Cpp-Developer-Setup)
+01.  ☑️ `2025/03/29` [C++ Developer Setup](Cpp-Developer-Setup)
 01.  ❌ `2024/00/00` [C++ API Docs](Cpp-API-Docs)
 
 ### Dataset APIs
