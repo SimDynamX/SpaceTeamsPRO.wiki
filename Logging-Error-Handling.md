@@ -78,7 +78,7 @@ logger.Info("My message"); // Same usage from here
 Python:
 ```python
 # In a System:
-st.logger_Info("My message")
+st.logger_info("My message")
 st.logger_fatal("Something bad happened, more details should be provided for debugging")
 # This routes to only the PySys log file for this system.
 ```
