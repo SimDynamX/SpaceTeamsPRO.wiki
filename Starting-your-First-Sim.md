@@ -1,7 +1,7 @@
 | [Installing Space Teams](Home#installing-space-teams) → Starting your First Sim |
 |------------------------------------|
 
-### Up to date for Platform 0.31.1
+### Up to date for Platform 0.35.1
 
 Written by Connor Jakubik
 
