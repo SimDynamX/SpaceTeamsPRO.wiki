@@ -33,9 +33,9 @@ After some loading time, you should see the Earth from above, exactly how it sho
 - The camera controls are visible by default in the top right. 
   - Click the button with the Sun icon to set proper Earth daytime exposure.
   - You can also use the scrollbar or number input.
+  - Clicking the Camera button will toggle between "perfect" and "physical" camera settings
 - If you leave the local area of a planet / moon, your pawn motion will be unconstrained from that planet. 
   - This means you can rotate any direction (including rolling).
-  - (Only applies for Platform 0.17.0 and lower): ~~When you can rotate any direction, you still have a "rotation origin" that is used as your "straight ahead" direction, and pitching the camera near 90 degrees up or down from that will result in hitting the top and bottom rotation limits. Press `v` to reset your rotation origin.~~
   - Your velocity is now tied to solar system barycenter instead of the planet; the planet may leave you behind, especially at high timescale.
 - Time control is done with `,`, `.`, and `/`.
   - These are used for what their shift-keys would do. The `,` has a `<` on it, so it slows timescale down. The `.` has a `>` on it, so it speeds timescale up.
@@ -55,7 +55,11 @@ You may need to log in once in flat-screen mode once before starting in VR mode.
 Post screenshots in the [Discussions section](https://github.com/SimDynamX/SpaceTeamsPro/discussions/categories/screenshots-videos) of this repository!
 
 - If you have a gamepad connected to your computer, try using that to move around
-  - (controls instructions WIP)
+  - Left stick for forward/back/left/right
+  - Right stick for view
+  - Dpad up/down to change speed
+  - Left trigger to go down, right trigger to go up
+  - Left/Right bumper buttons for roll left/right (when not constrained to planet)
 - Find your home town
 - Look at one of our Earth sites with high fidelity data:
   - Grand Canyon
@@ -66,7 +70,7 @@ Post screenshots in the [Discussions section](https://github.com/SimDynamX/Space
 - Look at the Earth city lights at nighttime 
   - The EV button with the crescent moon icon sets proper Earth nighttime exposure
 - Watch the sun set over the mountains
-- Look away from bright objects and see the stars and milky way (low EV and 40-degree FOV help)
+- Look away from bright objects and see the stars and milky way (may need to manually increase exposure)
 - Find the moon in the sky, go to it
 - Look at one of our Moon sites with high fidelity data:
   - South Pole
