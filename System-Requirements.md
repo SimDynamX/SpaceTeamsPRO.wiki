@@ -61,6 +61,16 @@ Arbitrarily chose 2021 time-of-release for listed hardware to match a majority o
 | Network | 50Mbps, <300ms latency to other users |
 | Storage | PCI-E Gen3 x4 SSD |
 
+## Recommended Spec (VR, Meta Quest 2, 36fps)
+|     Component    |    Requirement      |
+|------------------|------------------|
+| CPU | Ryzen 7 5700G, i5-11600K, or equivalent (6+ cores) |
+| RAM | 16 GB (32 is better) |
+| GPU | RTX 4070, or equivalent |
+| GPU VRAM | 8GB+ |
+| Network | 50Mbps, <300ms latency to other users |
+| Storage | PCI-E Gen3 x4 SSD |
+
 ## Performance Scaling
 |     Component    |    Details      |
 |------------------|------------------|
