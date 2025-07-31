@@ -15,21 +15,10 @@ Written by Connor Jakubik
 |------------------|:------------------:|
 | Operating System | Windows 10 or 11 |
 | CPU Architecture | x86-64 |
-| GPU / Driver | DirectX 12 (DX11 mode possible) |
+| GPU / Driver | DirectX 12 |
 | Internet Access | Authentication / login required on each application start. |
 
 We hope to support Linux and MacOS for the full STPro application at some point, but that is not currently in active development.
-
-## Compatibility _(Compute_Server / Python API Only)_
-
-> NOTE: We are not yet releasing STPro (even just the Compute_Server portion) for platforms besides Windows. We have Linux and MacOS working internally; please post an Issue if you would like to request a release on a different OS or CPU architecture (without the graphics / interaction client; only Compute_Server / Python API).
-
-|     Component    |       Requirement       |
-|------------------|:------------------:|
-| Operating System | Windows 10 or 11, Linux (WIP), MacOS (WIP) |
-| CPU Architecture | x86-64, ARM64 (WIP) |
-| GPU / Driver | Unnecessary |
-| Internet Access | Unnecessary |
 
 ## Approximate Storage Needs (as of v0.20.3)
 
@@ -80,3 +69,18 @@ Arbitrarily chose 2021 time-of-release for listed hardware to match a majority o
 | RAM | Can comfortably use 32GB of RAM; 64GB may be necessary for edge cases. |
 | Network | Typically don't need above 50 Mbps, besides for update downloading. Latency to other users impacts multiuser experience but shouldn't directly affect simulation performance. |
 | Storage | Storage read speed matters for avoiding hitches while moving around a planet. Random I/O matters for compile and general use performance. |
+
+---
+---
+---
+
+## Compatibility _(Compute_Server / Python API Only)_
+
+> NOTE: We are not yet releasing STPro (even just the Compute_Server portion) for platforms besides Windows. We have Linux and MacOS working internally; please post an Issue if you would like to request a release on a different OS or CPU architecture (without the graphics / interaction client; only Compute_Server / Python API).
+
+|     Component    |       Requirement       |
+|------------------|:------------------:|
+| Operating System | Windows 10 or 11, Linux (WIP), MacOS (WIP) |
+| CPU Architecture | x86-64, ARM64 (WIP) |
+| GPU / Driver | Unnecessary |
+| Internet Access | Unnecessary |
