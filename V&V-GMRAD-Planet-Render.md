@@ -1,7 +1,7 @@
 | [Verification & Validation](Home#verification--validation) → GMRAD Planet Rendering |
 |------------------------------------|
 
-### Up to date for Platform 0.28.0.
+### Up to date for Platform 0.36.2.
 
 Written by Connor Jakubik.
 
@@ -70,11 +70,25 @@ Some of the functionality in this page is developed open-source in the [stp-plan
 01. Hardcoded scale factor per dataset.
 01. Per-band, 8-bit integer mapped with `1 = lowest saturation` `255 = highest saturation` used at runtime for each grid point albedo value.
 01. **Bilinear** interpolation for sampling at higher resolution than grid-aligned data.
-01. _On rugged or highly cratered terrain like the lunar surface, albedo datasets are usually compromised by the persistence of shadows in the images. This creates greatly disruptive fake extra shadows in the terrain visuals. Shadow removal techniques are being devised to clean up the data. Ideally, we would be rendering albedo from data that is uncorrupted by shadows (like surface material composition & roughness data)._
-01. _Very difficult to find color-space standards information required to perform photometry calculations to determine physically-based albedo per-band._
-    - There are many color transformations that happen from real light -> lens -> sensor -> raw imagery -> published dataset -> GMRAD blending -> unreal texture -> unreal material -> unreal lighting -> unreal tonemapping / HDR -> user monitor settings -> eyeballs
-01. _At the moment we have an arbitrary scale factor and possible missed conversion to/from sRGB that affects the value. It looks ok for our Earth textures but Mars visible RGB seems less red/orange than it should be._
-01. Vis Mono Albedo is blended with all 3 R,G,B channels using the common Overlay algorithm.
+01. When available, photometrically normalized datasets are used for surface color.
+    - These datasets contain normalized I/F (radiance factor), a physical value representing the fraction of reflected light that reaches a sensor directly "above" a surface (along its normal vector), with a specified light incidence angle (typically 30 or 60 degrees).
+    - Example: Sato, H., Robinson, M.S., Hapke, B., Denevi, B.W., Boyd, A.K. (2014) Resolved Hapke parameter maps of the Moon. Journal of Geophysical Research Planets 119, 1775–1805. doi:10.1002/2013JE004580.
+    - _Otherwise, on rugged or highly cratered terrain like the lunar surface, albedo/color datasets are usually compromised by the persistence of shadows in the images. This creates greatly disruptive fake extra shadows in the terrain visuals._
+01. Currently (v0.37.0) using default Unreal Engine BRDFs (Bidirectional Reflectance Distribution Function), but interested in using a custom BRDF/BSDF such as Hapke parameters for planet surface rendering.
+01. Moon
+    - Using photometrically normalized color data for +-70 deg latitude, and color-matched 643nm monochromatic photometrically normalized data for the poles.
+    - Local datasets vary.
+01. Earth
+    - Blue Marble Next Generation global datasets used with arbitrary scale factors to match real imagery.
+      - Subjectively, not noticeably impacted by shadows.
+    - Local datasets vary.
+01. Mars
+    - Mars Viking Color Mosaic is near real color.
+      - Visible shadows, especially in canyons and some crater walls.
+    - (v0.37.0) in testing stages of using Tianwen-1 Global Color Mosiac.
+      - Visible shadows, especially in canyons and some crater walls.
+    - Local datasets vary.
+01. Vis Mono Albedo is optionally blended with all 3 R,G,B channels using the common Overlay algorithm.
 
 ## Surface Emissivity
 01. Original values bilinear resampled into Gnomonic.
@@ -84,7 +98,7 @@ Some of the functionality in this page is developed open-source in the [stp-plan
 01. Per-band, 8-bit integer mapped with `1 = lowest brightness` `255 = highest brightness` used at runtime for each grid point emissive value.
 01. **Bilinear** interpolation for sampling at higher resolution than grid-aligned data.
 01. _Very difficult to find color-space standards information required to perform photometry calculations to determine physically-based emissivity value. At the moment it's just eyeballed._
-01. Definitely possible to do blackbody radiation simulation in a DataBand with accurate physical photometric properties. We haven't done it yet.
+01. Possible to do blackbody radiation simulation in a DataBand with accurate physical photometric properties. We haven't done it yet.
 
 ## Ocean / Lakes / Rivers
 01. Earth water surfaces are rendered with lower roughness and higher specularity, along with some normalization
@@ -95,14 +109,22 @@ Some of the functionality in this page is developed open-source in the [stp-plan
 # Methods - Other Rendering Tech
 ## Atmosphere / Clouds
 01. Physical values drive UE SkyAtmosphere Rayleigh and Mie scattering simulation.
-01. General atmosphere properties
-    - Scale Height
+    - We have rederived the underlying physics and we provide an engineering-value interface to planet atmosphere properties
+    - We have resolved a few artifact-causing issues that result from using realistic values for planets besides Earth.
 01. Rayleigh scattering properties
-    - Molar density of particles at atmosphere min altitude
-01. Mie scattering properties
-    - Molar density of particles at atmosphere min altitude
+    - Atmosphere Scale Height for Rayleigh-interacting particles
+    - Molecular density of particles at atmosphere "sea level"
+    - Scattering strength specified via "extinction" value per each R,G,B color
+      - _For planets besides Earth, work still in progress to correct color variation_
+01. Mie scattering/ properties
+    - Atmosphere Scale Height for Mie-interacting particles
+    - Molecular density of particles at atmosphere "sea level"
+    - Scattering strength specified via "extinction" value per each R,G,B color
+      - _For planets besides Earth, work still in progress to correct color variation_
+    - Absorption strength specified via "extinction" value per each R,G,B color
+      - _For planets besides Earth, work still in progress to correct color variation_
 01. Other
-    - Tent distribution (Earth ozone layer?)
+    - Tent distribution (Specialized solution for the Earth ozone layer)
 01. _Air Glow is not modeled yet._
 01. _Auroras are not modeled yet._
 01. _Flat clouds Blue Marble dataset has lots of artifacts (seams, etc)._
@@ -133,7 +155,22 @@ Some of the functionality in this page is developed open-source in the [stp-plan
 01. Stellar background lighting (very dark)
     - _Disabled currently due to possible incompatibility with realtime-captured skylight._
 01. Atmospheric scattering transmission tints Sun bloom
-    - _Broken or improperly configured as of v0.28.0 / UE 5.4._
+    - ~~_Broken or improperly configured as of v0.28.0 / UE 5.4._~~ (fixed in v0.37.0)
+
+# Photometry summary
+There are many information transformations that happen from real light -> lens -> sensor -> quantization into raw imagery -> processing -> published dataset -> reprocessing for real-time use -> runtime data resampling/blending -> load into GPU buffers/textures -> rasterization -> shader code -> direct and indirect lighting -> postprocess effects -> tonemapping / HDR -> user monitor settings -> user's room lighting -> user eyeballs. I will attempt to describe and address all of these.
+
+> WIP
+
+01. Real light -> Lens
+  - Aberrations:
+    - Lens distortion
+    - Bloom
+    - Sensor Saturation
+    - Sensor noise (when not significantly above noise floor)
+
+
+
 
 ---
 # Verification - Geometry and Coordinates
