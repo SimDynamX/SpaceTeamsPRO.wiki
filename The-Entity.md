@@ -40,10 +40,10 @@ The below lists of Common parameters are not the only parameters that can be use
 # Entity Common Parameters
 
 ## Basic 
-- `#Required`/`Name` (string)
+- `#Required`/`Name` (`string`)
   - Sets the `name` on the Entity.
   - Functions: `getName()`
-- `#Required`/`Type` (string)
+- `#Required`/`Type` (`string`)
   - Sets the `type` on the Entity.
   - Functions: `getType()`
   - See [Entity Types documentation](Entity-Types) for more info.
@@ -53,7 +53,7 @@ The below lists of Common parameters are not the only parameters that can be use
 
 ## Dynamics & Propagators
 The `Propagator` of an entity controls how the entity 3D graphics representation moves with respect to its parameters.
-- `Dynamics`/`Propagator` (string)
+- `Dynamics`/`Propagator` (`string`)
   - Sets what Propagator the Entity uses.
   - Functions: `getPropagator()`, `setPropagator()`
   - Default: `No_Body`.
