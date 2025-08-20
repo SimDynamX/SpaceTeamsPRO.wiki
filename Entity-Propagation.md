@@ -12,7 +12,7 @@ Written by Connor Jakubik.
 
 # Entity Propagation
 
-Space Teams PRO supports taking physics state inputs from many parts of the simulation and other sources such as live telemetry. To combine all these data streams, we have devised a system where each Entity can have a different source for its state data.
+Space Teams PRO supports taking physics state inputs from many parts of the simulation and other sources such as live telemetry. To combine all these data streams, we have devised a system where each Entity can have a different source for its state data and incorporate physical effects without coupling the model code to the propagator code.
 
 # Field Effects
 
