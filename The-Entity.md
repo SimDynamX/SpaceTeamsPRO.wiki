@@ -61,11 +61,11 @@ The `Propagator` of an entity controls how the entity 3D graphics representation
     - For more details, see the [Entity Propagation documentation](Entity-Propagation#propagator-choice)
     - `No_Body`
     - `ST_Rigid_Body`
-    - `SPICE`:
-    - `Unreal_Chaos`:
-    - `Unreal_Pawn`:
-    - `Custom`:
-    - `Static`:
+    - `SPICE`
+    - `Unreal_Chaos`
+    - `Unreal_Pawn`
+    - `Custom`
+    - `Static`
 
 ### Necessary for all Propagators besides `No_Body`
 - `Dynamics`/`ResidentFrame` (`EntityRef`)
