@@ -10,11 +10,17 @@ Written by Connor Jakubik.
 
 ---
 
+# Entity Propagation
+
 Space Teams PRO supports taking physics state inputs from many parts of the simulation and other sources such as live telemetry. To combine all these data streams, we have devised a system where each Entity can have a different source for its state data.
+
+# Field Effects
 
 Gravity models and other "environmental" effects such as electromagnetic forces are handled by "Field Effects". For each Field Name, a set of either scalar or vector-returning Field Effects are loaded. When code anywhere in the simulation samples a Field Effect, the location of the sampling and field name are passed in as arguments. The Field Effects code samples every Field Effect with the corresponding Field Name and adds the results. The Field Effects libraries that are used in a simulation are loaded by all applications that are in that simulation, to make this functionality available and equivalent no matter what program the user code is running in.
 
 The "Gravity" field name holds a set of Vector Field Effects, and in typical simulations these are spherical gravity models for all major bodies as well as non-homogenous gravity models for objects that are close enough to need them. When sampling this Field Effect, the apparent acceleration due to gravity of a body at the sampling position is returned. All vector values in this process also include the frame they are expressed in, to use the arbitrary frame transformation system.
+
+# PhysEffects
 
 Any code in the simulation can also add, update, or remove "PhysEffects", which are commands or overrides that are consumed by a Propagator. PhysEffects have one of these types:
 - Force
@@ -35,6 +41,8 @@ Any code in the simulation can also add, update, or remove "PhysEffects", which 
 - AngAccelerationOverride
 
 All PhysEffects can use a start-time variable to schedule or delay their impact. Override PhysEffects substitute their value in the next update and are deleted after use. Delta PhysEffects add their value to the propagated state at the end of an update and are deleted after use. Impulses can have a Start and End time which are used to apply the impulse over a non-zero time, possibly over multiple update cycles. Force, Torque, Acceleration, and AngAcceleration are not consumed after their first use, and optionally have start and end times.
+
+# Propagator Choice
 
 Each Entity is assigned a Propagator, which is responsible for handling Field Effects and PhysEffects as applicable. This Propagator exists in one program in the simulation and serves as the source of truth for the entity’s state. The propagator choices are:
 - `No_Body`:
