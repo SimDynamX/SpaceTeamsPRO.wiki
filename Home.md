@@ -72,7 +72,7 @@ Note that almost always, the videos will be less up-to-date than the written doc
 
 # Physics and Propagation
 **Explanations of the methods and implementations of our physics and propagation (dynamics integration) systems.**
-01.  ❌ `2025/00/00` [Propagation Types](Propagation-Types)
+01.  ❌ `2025/00/00` [Entity Propagation](Entity-Propagation)
 01.  ☑️ `2024/03/18` [Timekeeping](Timekeeping)
 01.  ☑️ `2023/10/19` [ReferenceFrames](ReferenceFrames) ⭐
 
