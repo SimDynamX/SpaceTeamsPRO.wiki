@@ -58,33 +58,14 @@ The `Propagator` of an entity controls how the entity 3D graphics representation
   - Functions: `getPropagator()`, `setPropagator()`
   - Default: `No_Body`.
   - **Propagator Choices**:
-    - `No_Body`:
-      - This Entity does not have a "body" in the world; location and frames are meaningless to it. Trying to set a location, for example, on an entity with this propagation type is invalid.
-      - 3D Clients like UE don't react to any changes in propagation-relevant parameters.
-      - No automatic attempt to propagate this Entity.
-      - No reaction to PhysEffects.
-    - `ST_Rigid_Body`: 
-      - 3D Clients like UE react to changes in Location, Velocity, Acceleration, Rotation, Angular Velocity, and Angular Acceleration.
-      - Automatically applies `Propagator` system, which propagates linear/angular Velocity and Location based on PhysEffects and the Gravity FieldEffect.
-      - Handles PhysEffects.
+    - For more details, see the [Entity Propagation documentation](Entity-Propagation#propagator-choice)
+    - `No_Body`
+    - `ST_Rigid_Body`
     - `SPICE`:
-      - Automatically applies `Spicy` system, which uses NAIF SPICE to drive entity state from ephemerides.
-      - Does not take into account PhysEffects or FieldEffects.
-    - `Unreal_Chaos`: (PARTIALLY IMPLEMENTED)
-      - Automatically sets up Unreal's Chaos physics engine for this entity, which propagates based on PhysEffects and the Gravity FieldEffect.
-      - The program that "possesses" (takes responsibility for controlling) this Entity feeds its physics state back into parameters.
-      - Handles all PhysEffects.
-    - `Unreal_Pawn`: (PARTIALLY IMPLEMENTED)
-      - Retrieves entity state from Unreal client pawn, which is controlled by a user.
-      - The program that "possesses" (takes responsibility for controlling) this Entity feeds its physics state back into parameters.
-      - Does not take into account PhysEffects or FieldEffects.
+    - `Unreal_Chaos`:
+    - `Unreal_Pawn`:
     - `Custom`:
-      - Responsibility for updating Location/Velocity/other state parameters is left to a System that the user applies to this Entity.
-      - User code should handle PhysEffects and Gravity FieldEffect if the propagator is physics-driven.
-    - `Static`: (PARTIALLY IMPLEMENTED as of v0.37.0)
-      - Directly reads Location and Rotation parameters and ignores velocity of the entity, assuming it is static with respect to its Resident Frame.
-      - Responsibility for updating Location/Rotation parameters is left to a System that the user applies to this Entity.
-      - Does not take into account PhysEffects or FieldEffects.
+    - `Static`:
 
 ### Necessary for all Propagators besides `No_Body`
 - `Dynamics`/`ResidentFrame` (`EntityRef`)
