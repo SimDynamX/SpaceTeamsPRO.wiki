@@ -99,3 +99,7 @@ Each Entity is assigned a Propagator, which is responsible for handling Field Ef
 There are two methods to directly affect an Entity’s motion: state setting functions and PhysEffects. State-setting functions like setLocVelAcc(), setRotation(), setAngVelocity(), and setAngAcceleration() are meant to be used by code that IS the propagator for the entity. For example, if an entity’s Propagator is set to Custom, other code could drive the entity’s state from telemetry by using these functions. PhysEffects can only be used if the entity has a Propagator that handles them. This approach is good for user code that, for example, adds the impulses of thruster firings to an Entity.
 
 Using FieldEffects and PhysEffects, many varied parts of a simulation can affect the dynamics of an Entity without typical distributed-systems issues with synchronization and timing.
+
+## Changing Propagator Mid-Sim
+Not yet a stable feature.
+> WIP
