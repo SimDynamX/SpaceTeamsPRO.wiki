@@ -42,6 +42,29 @@ Any code in the simulation can also add, update, or remove "PhysEffects", which 
 
 All PhysEffects can use a start-time variable to schedule or delay their impact. Override PhysEffects substitute their value in the next update and are deleted after use. Delta PhysEffects add their value to the propagated state at the end of an update and are deleted after use. Impulses can have a Start and End time which are used to apply the impulse over a non-zero time, possibly over multiple update cycles. Force, Torque, Acceleration, and AngAcceleration are not consumed after their first use, and optionally have start and end times.
 
+### In Code
+Adding or updating a PhysEffect
+
+C++
+```c++
+auto effect = PhysEffect(PhysEffectType::Torque, body_fixed_frame);
+effect.setVector({1,0,0});
+en->setPhysEffect("MyTorqueEffect", effect);
+```
+
+Python
+> WIP
+
+Removing a PhysEffect
+
+C++
+```c++
+en->removePhysEffect("MyTorqueEffect");
+```
+
+Python
+> WIP
+
 # Propagator Choice
 
 Each Entity is assigned a Propagator, which is responsible for handling Field Effects and PhysEffects as applicable. This Propagator exists in one program in the simulation and serves as the source of truth for the entity’s state. The propagator choices are:
