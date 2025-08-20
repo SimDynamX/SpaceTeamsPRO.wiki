@@ -14,6 +14,7 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
+01. `2025/08/20` [Entity Propagation](Entity-Propagation)
 01. `2025/08/19` [The Entity / Entity Common Parameters](The-Entity)
 01. `2025/07/19` [Starting your First Sim](Starting-your-First-Sim)
 01. `2025/07/13` [Python API Docs](Python-API-Docs)
@@ -72,7 +73,7 @@ Note that almost always, the videos will be less up-to-date than the written doc
 
 # Physics and Propagation
 **Explanations of the methods and implementations of our physics and propagation (dynamics integration) systems.**
-01.  ❌ `2025/00/00` [Entity Propagation](Entity-Propagation)
+01.  ✅ `2025/08/20` [Entity Propagation](Entity-Propagation) ⭐
 01.  ☑️ `2024/03/18` [Timekeeping](Timekeeping)
 01.  ☑️ `2023/10/19` [ReferenceFrames](ReferenceFrames) ⭐
 
