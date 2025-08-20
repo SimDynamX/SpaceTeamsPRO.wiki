@@ -81,7 +81,6 @@ The `Propagator` of an entity controls how the entity 3D graphics representation
     - `Custom`:
       - Responsibility for updating Location/Velocity/other state parameters is left to a System that the user applies to this Entity.
       - User code should handle PhysEffects and Gravity FieldEffect if the propagator is physics-driven.
-      - This is the default if no propagator choice is made and (deprecated) PropagationType is not NoPropagation.
     - `Static`: (PARTIALLY IMPLEMENTED as of v0.37.0)
       - Directly reads Location and Rotation parameters and ignores velocity of the entity, assuming it is static with respect to its Resident Frame.
       - Responsibility for updating Location/Rotation parameters is left to a System that the user applies to this Entity.
