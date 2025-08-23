@@ -55,7 +55,7 @@ An example is provided below. The Space Teams material setup for this mesh is al
 ![image](https://github.com/user-attachments/assets/ab74087c-e265-498c-92a9-60100fed966d)
 
 3. It's recommended to limit the export to visible objects (second checkbox under `Include`). This ensures no unwanted invisible objects accidentally get exported.
-4. Under `Data > Material` ensure that the `Materials` dropdown is set to `Export`---not doing this will result in your model not having the right material slots, and consequently being rendered as a blank material.
+4. Under `Data > Material` ensure that the `Materials` dropdown is set to `Export`&mdash;not doing this will result in your model not having the right material slots, and consequently being rendered as a blank material.
 
 ---
 
