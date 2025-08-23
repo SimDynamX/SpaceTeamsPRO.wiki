@@ -72,12 +72,12 @@ In the Entity with `"Type": "Object_Loaded"`, the `#Object_Loaded` param map hol
 * `RotateX`: a `bool`, which if present and `true`, rotates the mesh by 180 degrees on the entity X axis.
 
 ### Materials
-* If the GLTF file has any mesh sections with materials assigned to them that do not match with our Core Library of materials, the `Materials` param map in the `#Object_Loaded` map is checked for a user-configured material.
+* If the GLTF has any mesh sections with materials assigned to them that do not match with our Core Library of materials, the `Materials` param map in the `#Object_Loaded` map is checked for a user-configured material.
 * The name of the material, which would match with the material assignment on a mesh section, is the param map name inside `Materials`.
-* Inside each Material map, there are several channels of material information
-  * Each channel can contain either a `double`, `doubleV3`, or `string` value, or sometimes can be omitted.
-  * If a `double` value exists, it is used as a 0 to 1 fraction of black to white, which is used in all three Red, Green, Blue bands of whatever channel the value is for.
-  * If a `doubleV3` value exists, its x,y,z values are passed directly to Red, Green, Blue as a 0 to 1 fraction of black to "white".
+* Inside each Material map, there are several possible inputs for material information. These inputs are described in further detail below.
+  * Each input can contain either a `double`, `doubleV3`, or `string` value, or sometimes can be omitted.
+  * If a `double` value exists, it is used as a 0 to 1 fraction of black to white; this value is applied equally to every channel of the input.
+  * If a `doubleV3` value exists, its _x_, _y_, and _z_ values are passed directly to the Red, Green, and Blue channels as 0 to 1 fractions. The Alpha channel, if it exists, is assumed to be 1 (fully opaque).
   * If a `string` value exists, the string is used as a filepath to load an image as a Texture for the material.
     * Valid file types: `jpg`, `png`, some others. 
       * > NEEDS VALIDATION
@@ -119,16 +119,28 @@ In the Entity with `"Type": "Object_Loaded"`, the `#Object_Loaded` param map hol
 Example:
 ```json
         "#Object_Loaded": {
-          "Scale3D": [ "doubleV3", 100.0, 100.0, 100.0 ],
-          "Mesh_Path": "SharedData/SCAssets/LoadableMeshes/Gateway/Gateway_IHAB.gltf",
-          "Materials": {
-            "International_Habitation_Module": {
-              "Albedo": "Core/SharedData/SCAssets/LoadableMeshes/Gateway/International_Habitation_Module_albedo.jpg",
-              "Metallic": "Core/SharedData/SCAssets/LoadableMeshes/Gateway/International_Habitation_Module_metallic.jpg",
-              "Roughness": 0.5,
-              "Normal": "Core/SharedData/SCAssets/LoadableMeshes/Gateway/International_Habitation_Module_normal.png",
-              "Emissive": ["doubleV3", 0.0, 0.0, 0.0]
-            }
+      "Scale3D": [ "doubleV3", 100.0, 100.0, 100.0 ],
+      "Mesh_Path": "SharedData/SCAssets/LoadableMeshes/GatewayNew/Models/iHAB.glb",
+      "Materials": {
+        "iHab_main": {
+          "Albedo": {
+            "Source": "Core/SharedData/SCAssets/LoadableMeshes/GatewayNew/Textures/iHAB_main_BaseColor.png-iHAB_main_Alpha.png",
+            "Channels": "RGBA",
+            "UV_Scale": [ "doubleV2", 1.0, 1.0 ]
+          },
+          "Metallic": {
+            "Source": "Core/SharedData/SCAssets/LoadableMeshes/GatewayNew/Textures/iHAB_main_Metallic.png-iHAB_main_Roughness.png",
+            "Channels": "B"
+          },
+          "Roughness": {
+            "Source": "Core/SharedData/SCAssets/LoadableMeshes/GatewayNew/Textures/iHAB_main_Metallic.png-iHAB_main_Roughness.png",
+            "Channels": "G"
+          },
+          "Normal": {
+            "Source": "Core/SharedData/SCAssets/LoadableMeshes/GatewayNew/Textures/iHAB_main_Normal.png",
+            "Channels": "RGB"
           }
         },
+      }
+    },
 ```
