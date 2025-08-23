@@ -39,7 +39,7 @@ Space Teams provides a 3D Model and Texture import functionality to allow users 
 This is discussed in greater detail in the `Materials` section. In general, material slots can have any name that is also a valid Space Teams PRO parameter name. Note that Space Teams PRO is more restrictive about parameter names than Blender&mdash;the only valid special characters for parameters are the hash and the underscore. If the material slot has the same name as one of the "Core" tiling materials listed above, that material slot will be assigned the corresponding tiling material on import. Any custom materials must _not_ share their names with any materials on that list. 
 
 An example is provided below. The Space Teams material setup for this mesh is also shown in the `Materials` section.
-<img width="1387" height="546" alt="image" src="https://github.com/user-attachments/assets/9b192f12-05d6-45b8-a298-0c4132d38184" />
+![image](https://github.com/user-attachments/assets/9b192f12-05d6-45b8-a298-0c4132d38184)
 
 ## Blender Export Settings
 1. When you are ready to export your model, go to `File > Export` and select `glTF 2.0 (.glb/.gltf)`. If you only want certain objects to be exported, select them before doing this.
