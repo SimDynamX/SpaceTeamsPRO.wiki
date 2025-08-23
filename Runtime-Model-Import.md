@@ -1,9 +1,9 @@
 | [Simulation Development Workflow](Home#simulation-development-workflow) → Importing 3D Models |
 |------------------------------------|
 
-### Up to date for Platform 0.30.0
+### Up to date for Platform 0.37.0
 
-Written by Connor Jakubik
+Written by Connor Jakubik and Alex Sein
 
 > Prerequisites:
 > - https://github.com/SimDynamX/SpaceTeamsPro/wiki/Entity-Types
@@ -34,10 +34,12 @@ Space Teams provides a 3D Model and Texture import functionality to allow users 
 | M_Metal_Green			   |
 | M_Metal_Red			   |
 | M_Glass				   |
-> WIP
 
 ## Blender Material Slot Setup
-> WIP
+This is discussed in greater detail in the `Materials` section. In general, material slots can have any name that is also a valid Space Teams PRO parameter name. Note that Space Teams PRO is more restrictive about parameter names than Blender&mdash;the only valid special characters for parameters are the hash and the underscore. If the material slot has the same name as one of the "Core" tiling materials listed above, that material slot will be assigned the corresponding tiling material on import. Any custom materials must _not_ share their names with any materials on that list. 
+
+An example is provided below. The Space Teams material setup for this mesh is also shown in the `Materials` section.
+<img width="1387" height="546" alt="image" src="https://github.com/user-attachments/assets/9b192f12-05d6-45b8-a298-0c4132d38184" />
 
 ## Blender Export Settings
 1. When you are ready to export your model, go to `File > Export` and select `glTF 2.0 (.glb/.gltf)`. If you only want certain objects to be exported, select them before doing this.
@@ -74,49 +76,57 @@ In the Entity with `"Type": "Object_Loaded"`, the `#Object_Loaded` param map hol
 ### Materials
 * If the GLTF has any mesh sections with materials assigned to them that do not match with our Core Library of materials, the `Materials` param map in the `#Object_Loaded` map is checked for a user-configured material.
 * The name of the material, which would match with the material assignment on a mesh section, is the param map name inside `Materials`.
-* Inside each Material map, there are several possible inputs for material information. These inputs are described in further detail below.
-  * Each input can contain either a `double`, `doubleV3`, or `string` value, or sometimes can be omitted.
-  * If a `double` value exists, it is used as a 0 to 1 fraction of black to white; this value is applied equally to every channel of the input.
-  * If a `doubleV3` value exists, its _x_, _y_, and _z_ values are passed directly to the Red, Green, and Blue channels as 0 to 1 fractions. The Alpha channel, if it exists, is assumed to be 1 (fully opaque).
-  * If a `string` value exists, the string is used as a filepath to load an image as a Texture for the material.
-    * Valid file types: `jpg`, `png`, some others. 
-      * > NEEDS VALIDATION
-    * Must be 8 bits per channel. The 8-bit 0-255 scale maps to 0 to 1 for the channel value.
-      * > NEEDS VALIDATION
-    * Best performance if image resolution is a power-of-2 size square.
-    * Filepath rules:
-      * Core assets: `Core/`...path to the file in ST install directory.
-        * Example: `Core/SharedData/SCAssets/LoadableMeshes/Gateway/International_Habitation_Module_metallic.jpg`
-      * Local assets: `Local/`...path to the file inside Local Assets folder
-        * Example: `Local/Repos/MySpaceshipStuff/Soyuz1.png`
-  * If the value does not exist, or an error occurs, the default value is used.
-* List of material channels:
+* Inside each Material map, there are several possible inputs for material information. These inputs are described in further detail below; note that not all inputs are required in order to create a valid material.
+  * Each input's `Source` parameter can contain either a `double`, `doubleV3`, or `string` value.
+    * If a `double` value exists, it is used as a 0 to 1 fraction of black to white; this value is applied equally to every channel of the input.
+    * If a `doubleV3` value exists, its _x_, _y_, and _z_ values are passed directly to the Red, Green, and Blue channels as 0 to 1 fractions. The Alpha channel, if it exists, is assumed to be 1 (fully opaque).
+    * If a `string` value exists, the string is used as a filepath to load an image as a Texture for the material.
+      * Valid file types: `jpg`, `png`, some others. 
+        * > NEEDS VALIDATION
+      * Must be 8 bits per channel. The 8-bit 0-255 scale maps to 0 to 1 for the channel value.
+        * > NEEDS VALIDATION
+      * Best performance if image resolution is a power-of-2 size square.
+      * Filepath rules:
+        * Core assets: `Core/`...path to the file in ST install directory.
+          * Example: `Core/SharedData/SCAssets/LoadableMeshes/Gateway/International_Habitation_Module_metallic.jpg`
+        * Local assets: `Local/`...path to the file inside Local Assets folder
+          * Example: `Local/Repos/MySpaceshipStuff/Soyuz1.png`
+  * Each input's `Channels` parameter describes which of the `Source`'s channels (Red, Green, Blue, Alpha, or RGBA) will actually be used for this input. For example, some textures package single-channel metallic and roughness maps into the same texture. The metallic map might be the Blue channel, while the roughness map might be the Green channel. In that case, the same texture file would be used as the source for both the `Metallic` and `Roughness` inputs, but with different channels specified for each.
+    * Valid "channels" for the `Channels` parameter are:
+      * `RGB`: default if the `Channels` parameter is missing. Uses Red, Green, and Blue channels and defaults Alpha to 1, if applicable.
+      * `R`, `G`, `B`, or `A` individually: uses that channel in the same way as a `double` for the `Source` parameter would (see above).
+      * `RGBA`: explicitly uses all channels, including the Alpha (transparency) channel.
+  * Each input's `UV_Scale` parameter describes how much to scale the tiling of the material. The higher the number, the more detailed the texture will appear. However, patterns in the texture will begin to repeat and will become noticeable at higher and higher `UV_Scale`s. 
+    * `UV_Scale` is a 2D vector, or `doubleV2`. The first (_x_) value is the U-direction scale, and the second (_y_) is the V-direction scale. On a texture image, these represent the horizontal and vertical directions, respectively. 
+    * Most textures do not require any additional UV scaling.
+    * Universal Digital Image Tiles (UDIMs) are not guaranteed to work at the moment, but will be supported in the future.
+    * This parameter is only applicable to texture-based (`string`) `Source`s, and has no effect on `double` or `doubleV3` `Source`s.
+* List of material inputs:
   * `Albedo`
-    * Base Color of the object.
+    * Base color of the material
     * Required (will log an error if missing)
     * Default: Magenta (`1.0, 0.0, 1.0`)
   * `Metallic`
-    * How metal-like the object is.
+    * How metal-like the material is
       * `0.0` represents a non-metal (plastic, rock, sand, etc.)
       * `1.0` represents a metal (copper, aluminum, etc.)
-      * Values between `0.0` and `1.0` are not recommended, as they rarely represent physical materials. For "metallic paint" materials, a "clear coat" implementation is necessary; however, this is currently unsupported.
+      * Values between `0.0` and `1.0` are not recommended, as they rarely represent physical materials. For "metallic paint" materials, either a "clear coat" or a layered material implementation is necessary; however, neither is currently supported.
     * Default: `0.0`
   * `Roughness`
-    * How rough the surface is at a small scale. 0 is mirror-like. 1 is completely diffuse.
+    * How rough the surface is at a small scale. 0 is mirror-like. 1 is completely diffuse. Most materials fall somewhere between these extremes.
     * Default: `0.5`
   * `Normal`
-    * Surface-relative vector defining per-pixel surface normal vector, to be used for shading.
-      * No deviation from the geometry normal vector: `0.0, 0.0, 1.0`, or blue
-      * Any red/green (x/y) components: surface is angled away from the geometry normal at that pixel.
-    * Space Teams PRO uses the "DirectX" convention for normal maps (the other option is "OpenGL," which will result in a flipped y-direction for all normals).
+    * Surface-relative vector defining per-pixel surface normal vector, to be used for shading
+      * No deviation from the geometry normal vector: `0.0, 0.0, 1.0`, or blue. This is in what's known as "Tangent Space"
+    * Space Teams PRO uses the "DirectX" convention for normal maps (the other option is "OpenGL," which will result in a flipped y-direction for all normals)
     * Default: Use geometry normal vector (`0.0, 0.0, 1.0`)
   * `Emissive`
-    * Emitted light from the surface in red, green, and blue channels
+    * Emitted light from the surface in Red, Green, and Blue channels
     * 1 is 1 nit, possible to go far above 1.
-    * NOTE: The light from emissive surfaces doesn't light the scene as effectively as the "real" light sources in the scene (sunlight, point and spotlights that are added in the sim, etc).
+    * NOTE: The light from emissive surfaces doesn't light the scene as effectively as the "real" light sources in the scene (sunlight, point and spotlights that are added in the sim, etc.)
     * Default: Zero light emitted (`0.0, 0.0, 0.0`)
 
-Example:
+An example using the Gateway iHAB module is shown below. This mesh had two materials on it, and the whole model had four materials. For clarity, only one material is shown&mdash;the others were set up in a similar way, only with different paths to the appropriate texture files. 
 ```json
         "#Object_Loaded": {
       "Scale3D": [ "doubleV3", 100.0, 100.0, 100.0 ],
