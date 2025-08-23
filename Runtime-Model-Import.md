@@ -98,7 +98,7 @@ In the Entity with `"Type": "Object_Loaded"`, the `#Object_Loaded` param map hol
       * `RGBA`: explicitly uses all channels, including the Alpha (transparency) channel.
   * Each input's `UV_Scale` parameter describes how much to scale the tiling of the material. The higher the number, the more detailed the texture will appear. However, patterns in the texture will begin to repeat and will become noticeable at higher and higher `UV_Scale`s. 
     * `UV_Scale` is a 2D vector, or `doubleV2`. The first (_x_) value is the U-direction scale, and the second (_y_) is the V-direction scale. On a texture image, these represent the horizontal and vertical directions, respectively. 
-    * Most textures do not require any additional UV scaling.
+    * Most textures do not require any additional UV scaling. Use this parameter only if you know your texture is seamless, and thus can be tiled. 
     * Universal Digital Image Tiles (UDIMs) are not guaranteed to work at the moment, but will be supported in the future.
     * This parameter is only applicable to texture-based (`string`) `Source`s, and has no effect on `double` or `doubleV3` `Source`s.
 * List of material inputs:
