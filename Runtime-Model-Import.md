@@ -128,29 +128,29 @@ In the Entity with `"Type": "Object_Loaded"`, the `#Object_Loaded` param map hol
 
 An example using the Gateway iHAB module is shown below. This mesh had two materials on it, and the whole model had four materials. For clarity, only one material is shown&mdash;the others were set up in a similar way, only with different paths to the appropriate texture files. 
 ```json
-        "#Object_Loaded": {
-      "Scale3D": [ "doubleV3", 100.0, 100.0, 100.0 ],
-      "Mesh_Path": "SharedData/SCAssets/LoadableMeshes/GatewayNew/Models/iHAB.glb",
-      "Materials": {
-        "iHab_main": {
-          "Albedo": {
-            "Source": "Core/SharedData/SCAssets/LoadableMeshes/GatewayNew/Textures/iHAB_main_BaseColor.png-iHAB_main_Alpha.png",
-            "Channels": "RGBA",
-            "UV_Scale": [ "doubleV2", 1.0, 1.0 ]
-          },
-          "Metallic": {
-            "Source": "Core/SharedData/SCAssets/LoadableMeshes/GatewayNew/Textures/iHAB_main_Metallic.png-iHAB_main_Roughness.png",
-            "Channels": "B"
-          },
-          "Roughness": {
-            "Source": "Core/SharedData/SCAssets/LoadableMeshes/GatewayNew/Textures/iHAB_main_Metallic.png-iHAB_main_Roughness.png",
-            "Channels": "G"
-          },
-          "Normal": {
-            "Source": "Core/SharedData/SCAssets/LoadableMeshes/GatewayNew/Textures/iHAB_main_Normal.png",
-            "Channels": "RGB"
-          }
-        },
+"#Object_Loaded": {
+  "Scale3D": [ "doubleV3", 100.0, 100.0, 100.0 ],
+  "Mesh_Path": "SharedData/SCAssets/LoadableMeshes/GatewayNew/Models/iHAB.glb",
+  "Materials": {
+    "iHab_main": {
+      "Albedo": {
+        "Source": "Core/SharedData/SCAssets/LoadableMeshes/GatewayNew/Textures/iHAB_main_BaseColor.png-iHAB_main_Alpha.png",
+        "Channels": "RGBA",
+        "UV_Scale": [ "doubleV2", 1.0, 1.0 ]
+      },
+      "Metallic": {
+        "Source": "Core/SharedData/SCAssets/LoadableMeshes/GatewayNew/Textures/iHAB_main_Metallic.png-iHAB_main_Roughness.png",
+        "Channels": "B"
+      },
+      "Roughness": {
+        "Source": "Core/SharedData/SCAssets/LoadableMeshes/GatewayNew/Textures/iHAB_main_Metallic.png-iHAB_main_Roughness.png",
+        "Channels": "G"
+      },
+      "Normal": {
+        "Source": "Core/SharedData/SCAssets/LoadableMeshes/GatewayNew/Textures/iHAB_main_Normal.png",
+        "Channels": "RGB"
       }
     },
+  }
+},
 ```
