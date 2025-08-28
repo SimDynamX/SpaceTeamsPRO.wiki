@@ -2,6 +2,8 @@ _Created for TAMU ASTRO Lab; specific to their use case._
 
 Written by Connor Jakubik
 
+Moved Here: https://github.com/tamu-edu-students/aero-astro-Lab-IT/wiki
+
 # Procedure for first sign in on ASTRO Lab computers (once per-account per-computer):
 
 1. Do `Pin To Quick Access` on `This PC` -> `C:\Users\Public\SpaceCRAFT_Local_Files`.
