@@ -165,6 +165,7 @@ Run these commands in Terminal:
     ![image](https://github.com/user-attachments/assets/63d6e36a-5b08-4758-9f16-10bda7b10df3)
     ![image](https://github.com/user-attachments/assets/69a2aaa9-7b9b-4883-bbf1-412d4903a8c9)
     * It runs the `empty` sim, as you didn't set any command line arguments. This is to be expected.
+    * Terminate the sim by pressing the red square button.
     * Add `"args": ["-i"]` to the end of this debug configuration to start Compute_Server in interactive mode instead.
     ![Screenshot 2025-03-29 214712](https://github.com/user-attachments/assets/1ae5f867-4f58-4261-b431-fd9a78d5f0ee)
     * More details for command line args in [the How To Start a Sim wiki page](How-To-Start-a-Sim#3-starting-the-compute_server-by-itself).
