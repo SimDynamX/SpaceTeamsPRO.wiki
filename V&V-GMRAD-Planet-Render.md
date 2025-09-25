@@ -18,8 +18,19 @@ Some of the functionality in this page is developed open-source in the [stp-plan
 # Methods - Coordinate Transformations
 
 01. Data in original state are georeferenced rasters
+
     - Earth and some other global rasters are georeferenced by hand.
 01. Reprojection into Gnomonic projection
+    - Using 6-sided Gnomonic projection:
+      - Each "side" covers an equal area, and is centered on a multiple of 90 degree rotations from the zero-rotation x+ axis pointing vector
+      - Gnomonic sides on a globe
+
+        <img width="897" height="682" alt="gnomonic_globe" src="https://github.com/user-attachments/assets/06bfa43e-2382-45a4-ac5f-a095cedcd1cb" />
+
+      - Gnomonic sides on a simple cylindrical projection, where the middle of the figure is 0, 0 Latitude/Longitude
+
+        <img width="828" height="373" alt="gnomonic_cyl" src="https://github.com/user-attachments/assets/cbf896d9-dd3b-412d-b988-9b4985575dc4" />
+
     - Self-made frame definition `.proj` files define the Gnomonic transformation for each individual celestial body.
       - _Frame definition files were created by trial-and-error to make a valid definition, and they vary in structure from dataset to dataset._
       - The manual trial-and-error involved to make these is a major bottleneck on the work to expanding GMRAD coverage to more planets.
