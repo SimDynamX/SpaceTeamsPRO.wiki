@@ -52,6 +52,9 @@ Note that almost always, the videos will be less up-to-date than the written doc
 
 # Simulation Development Workflow
 ### 0. **FAQ:** Issues marked [question](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=label%3Aquestion+) and [FAQ](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=+label%3AFAQ+)
+### Setup
+01.  🚧 `2025/10/06` [Local Asset Git Repos](Asset-Git-Repos) ⭐
+
 ### General
 01.  ☑️ `2025/02/17` [Logging & Error Handling](Logging-Error-Handling) ⭐
 01.  ❌ `2023/00/00` [Making Sim Configs](Making-Sim-Configs) ⭐
