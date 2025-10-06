@@ -73,5 +73,8 @@ You can access it with `spaceteams::path_utils::GetLocalAssetsDir()`/`st.path_ut
 
 ### Note: The other folders in /STPro have these purposes:
 - Config: Configuration files for user-specific settings
-- Output: Default folder for sim output files, accessible with `spaceteams::path_utils::GetLocalOutputDir()`/`st.path_utils.GetLocalOutputDir()`
-- Versions: ST-version-specific install cache directory, which holds a separate Python venv, accessible with `spaceteams::path_utils::GetVersionInstallCacheDir()`/`st.path_utils.GetVersionInstallCacheDir()`
+  - `GetLocalConfigDir()`
+- Output: Default folder for sim output files
+  - `GetLocalOutputDir()`
+- Versions: ST-version-specific install cache directory, which holds a separate Python venv and other files
+  - `GetVersionInstallCacheDir()`
