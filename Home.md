@@ -56,7 +56,7 @@ Note that almost always, the videos will be less up-to-date than the written doc
 01.  ☑️ `2025/02/17` [Logging & Error Handling](Logging-Error-Handling) ⭐
 01.  ❌ `2023/00/00` [Making Sim Configs](Making-Sim-Configs) ⭐
 01.  🚧 `2024/03/27` [Sim Config Editor](Sim-Config-Editor) ⭐
-01.  🚧 `2025/01/21` [Importing 3D Models](Runtime-Model-Import)
+01.  ✅ `2025/08/01` [Importing 3D Models](Runtime-Model-Import)
 01.  ❌ `2025/01/03` [Catalog of Core Assets](Asset-Catalog)
 
 ### Python
