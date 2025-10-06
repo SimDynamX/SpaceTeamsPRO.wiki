@@ -66,7 +66,21 @@ After cloning using the method above, you can also add the repository to your Gi
 # Using assets from Local Asset Git Repos
 
 ## Referencing files here from EntityConfig, SimConfig, etc files
-Path references starting with `Local` refer to the /Assets folder. 
+Path references starting with `Local` refer to the `/Assets` folder.
+
+For example, here is how to reference a Python System that is in a user-assets repo from a SimConfig.
+
+```json
+"Systems": [
+      {
+        "Nametag": "MyPythonSystem1",
+        "Source": "Local/Repos/my-special-repo/my_python_sys.py",
+        "Type": "Python",
+        "Active": true,
+        "Inst_Parameters": {
+        }
+      },
+```
 
 ## Referencing files here from code
 You can access it with `spaceteams::path_utils::GetLocalAssetsDir()`/`st.path_utils.GetLocalAssetsDir()` (c++/python).
