@@ -18,6 +18,8 @@ While these files can be managed manually, it is recommended to use git reposito
 ## Git Credential Setup
 In order to access private repositories, or to push changes to repositories that you have write access to, you must have credentials set up. These credentials are created and saved after authenticating with GitHub, GitLab, or another git server provider.
 
+> Note: GitHub Desktop handles credentials separately from the Git command-line program.
+
 To trigger a re-authentication, you need to run a command specific to your Git host.
 - For GitHub
   - Ensure GitHub CLI is installed 
