@@ -14,11 +14,11 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
+01. `2025/10/06` [Local Asset Git Repos](Asset-Git-Repos)
 01. `2025/08/20` [Entity Propagation](Entity-Propagation)
 01. `2025/08/19` [The Entity / Entity Common Parameters](The-Entity)
 01. `2025/07/19` [Starting your First Sim](Starting-your-First-Sim)
 01. `2025/07/13` [Python API Docs](Python-API-Docs)
-01. `2025/03/29` [C++ Developer Setup](Cpp-Developer-Setup)
 
 ***
 
@@ -53,7 +53,7 @@ Note that almost always, the videos will be less up-to-date than the written doc
 # Simulation Development Workflow
 ### 0. **FAQ:** Issues marked [question](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=label%3Aquestion+) and [FAQ](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=+label%3AFAQ+)
 ### Setup
-01.  🚧 `2025/10/06` [Local Asset Git Repos](Asset-Git-Repos) ⭐
+01.  ✅ `2025/10/06` [Local Asset Git Repos](Asset-Git-Repos) ⭐
 
 ### General
 01.  ☑️ `2025/02/17` [Logging & Error Handling](Logging-Error-Handling) ⭐
