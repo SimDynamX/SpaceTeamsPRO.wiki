@@ -47,8 +47,26 @@ To trigger a re-authentication, you need to run a command specific to your Git h
 4. `Clone`
     01. If the repo does not show in the list, try repeating the Git Credential Setup, close and reopen Space Teams, and try again.
 
+## Pushing and Pulling Changes
+In a simplified git interface, we show the branch that the repository is checked out to, and a status of the repository. Hover over the status icons to see a more detailed status. If `Pull` is displayed, the remote (where you cloned from) has commits (changes) on it that you don't yet have on your computer. If you click `Pull`, the tool attempts to download and apply those changes. If `Push` is displayed, you have changed files or commits that do not exist on the remote. If you click `Push`, the tool gathers all of your changed files in that repo, makes a commit with those changes, and uploads that commit to the remote.
+
+<img width="1408" height="222" alt="image" src="https://github.com/user-attachments/assets/df7d202d-c54f-429a-b043-85f0ce8a8caa" />
+
+If you encounter an error or require more advanced git operations such as checking out branches, merge conflict resolution, etc, please instead use a git GUI such as those built into various IDEs or GitHub Desktop, or use the git command line.
+
+## Using GitHub Desktop for extended functionality
+After cloning using the method above, you can also add the repository to your GitHub Desktop program to take advantage of the GUI.
+01. `File`->`Add local repository...`
+01. Navigate to `C:\Users\<yourself>\AppData\Local\SimDynamX\STPro\Assets\Repos`
+01. Select the folder of the repo you are adding
+01. `Add repository`, then if prompted `Initialize Git LFS`
+
+---
+
+# Using assets from Local Asset Git Repos
+
 ## Referencing files here from EntityConfig, SimConfig, etc files
-Path references starting with `Local` refer to the /Assets folder.
+Path references starting with `Local` refer to the /Assets folder. 
 
 ## Referencing files here from code
 You can access it with `spaceteams::path_utils::GetLocalAssetsDir()`/`st.path_utils.GetLocalAssetsDir()` (c++/python).
