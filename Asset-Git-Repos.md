@@ -17,7 +17,7 @@ While these files can be managed manually, it is recommended to use git reposito
 ## Cloning a repo
 1. Click the `Git Repos & Projects` button on the main menu
 
-<img width="1415" height="472" alt="image" src="https://github.com/user-attachments/assets/ceee2a39-797b-4ada-a95c-382da45382ff" />
+<img width="1415" height="672" alt="image" src="https://github.com/user-attachments/assets/ceee2a39-797b-4ada-a95c-382da45382ff" />
 
 2. Click `Clone a Repo`
 3. As shown in the popup, copy the HTTPS .git URL to clone, and paste it into the `HTTPS Clone URL` field.
