@@ -71,8 +71,7 @@ Path references starting with `Local` refer to the /Assets folder.
 ## Referencing files here from code
 You can access it with `spaceteams::path_utils::GetLocalAssetsDir()`/`st.path_utils.GetLocalAssetsDir()` (c++/python).
 
-> Note:
-> The other folders in /STPro have these purposes:
-> - Config: Configuration files for user-specific settings
-> - Output: Default folder for sim output files, accessible with `spaceteams::path_utils::GetLocalOutputDir()`/`st.path_utils.GetLocalOutputDir()`
-> - Versions: ST-version-specific install cache directory, which holds a separate Python venv, accessible with `spaceteams::path_utils::GetVersionInstallCacheDir()`/`st.path_utils.GetVersionInstallCacheDir()`
+### Note: The other folders in /STPro have these purposes:
+- Config: Configuration files for user-specific settings
+- Output: Default folder for sim output files, accessible with `spaceteams::path_utils::GetLocalOutputDir()`/`st.path_utils.GetLocalOutputDir()`
+- Versions: ST-version-specific install cache directory, which holds a separate Python venv, accessible with `spaceteams::path_utils::GetVersionInstallCacheDir()`/`st.path_utils.GetVersionInstallCacheDir()`
