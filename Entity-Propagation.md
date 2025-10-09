@@ -1,7 +1,7 @@
 | [Physics and Propagation](Home#physics-and-propagation) → Entity Propagation |
 |------------------------------------|
 
-### Up to date for Platform 0.38.1
+### Up to date for Platform 0.39.3
 
 Written by Connor Jakubik.
 
@@ -73,30 +73,37 @@ Each Entity is assigned a Propagator, which is responsible for handling Field Ef
   - 3D Clients like UE don't react to any changes in propagation-relevant parameters.
   - No automatic attempt to propagate this Entity.
   - No reaction to PhysEffects.
+  - Entity not blocked by collisions.
 - `ST_Rigid_Body`: 
   - 3D Clients like UE react to changes in Location, Velocity, Acceleration, Rotation, Angular Velocity, and Angular Acceleration.
   - Automatically applies `Propagator` system, which propagates linear/angular Velocity and Location based on PhysEffects and the Gravity FieldEffect.
   - Handles PhysEffects.
+  - Entity not blocked by collisions.
 - `SPICE`:
   - Automatically applies `Spicy` system, which uses NAIF SPICE to drive entity state from ephemerides.
   - Does not take into account PhysEffects or FieldEffects.
+  - Entity not blocked by collisions.
 - `Unreal_Chaos`: (PARTIALLY IMPLEMENTED)
   - Automatically sets up Unreal's Chaos physics engine for this entity, which propagates based on PhysEffects and the Gravity FieldEffect.
   - The program that "possesses" (takes responsibility for controlling) this Entity feeds its physics state back into parameters.
   - Handles all PhysEffects.
+  - Entity collides with objects in the sim.
 - `Unreal_Pawn`: (PARTIALLY IMPLEMENTED)
   - Retrieves entity state from Unreal client pawn, which is controlled by a user.
   - The program that "possesses" (takes responsibility for controlling) this Entity feeds its physics state back into parameters.
   - Does not take into account PhysEffects or FieldEffects.
+  - Entity may collide with objects in the sim based on custom programming.
 - `Custom`:
   - Responsibility for updating Location/Velocity/other state parameters is left to a System that the user applies to this Entity.
   - User code should handle PhysEffects and Gravity FieldEffect if the propagator is physics-driven.
+  - Entity not blocked by collisions.
 - `Static`: (PARTIALLY IMPLEMENTED as of v0.37.0)
   - Directly reads Location and Rotation parameters and ignores velocity of the entity, assuming it is static with respect to its Resident Frame.
   - Responsibility for updating Location/Rotation parameters is left to a System that the user applies to this Entity.
   - Does not take into account PhysEffects or FieldEffects.
+  - Entity not blocked by collisions.
 
-There are two methods to directly affect an Entity’s motion: state setting functions and PhysEffects. State-setting functions like setLocVelAcc(), setRotation(), setAngVelocity(), and setAngAcceleration() are meant to be used by code that IS the propagator for the entity. For example, if an entity’s Propagator is set to Custom, other code could drive the entity’s state from telemetry by using these functions. PhysEffects can only be used if the entity has a Propagator that handles them. This approach is good for user code that, for example, adds the impulses of thruster firings to an Entity.
+There are two methods to directly affect an Entity’s motion: state setting functions and PhysEffects. State-setting functions like `setLocVelAcc()`, `setRotation()`, `setAngVelocity()`, and `setAngAcceleration()` are meant to be used by code that IS the propagator for the entity. For example, if an entity’s Propagator is set to `Custom`, other code could drive the entity’s state from telemetry by using these functions. PhysEffects can only be used if the entity has a Propagator that handles them. This approach is good for user code that, for example, adds the impulses of thruster firings to an Entity.
 
 Using FieldEffects and PhysEffects, many varied parts of a simulation can affect the dynamics of an Entity without typical distributed-systems issues with synchronization and timing.
 
