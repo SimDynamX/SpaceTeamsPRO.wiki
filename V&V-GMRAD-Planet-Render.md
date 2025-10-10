@@ -25,11 +25,11 @@ Some of the functionality in this page is developed open-source in the [stp-plan
       - Each "side" covers an equal area, and is centered on a multiple of 90 degree rotations from the zero-rotation x+ axis pointing vector
       - Gnomonic sides on a globe
         
-        <img width="676" height="676" alt="gnomonic_grids" src="https://github.com/user-attachments/assets/ba6a98b6-3954-4db2-bdbc-d6ea1ef14611" />
+        <img width="400" height="400" alt="gnomonic_grids" src="https://github.com/user-attachments/assets/ba6a98b6-3954-4db2-bdbc-d6ea1ef14611" />
 
       - Gnomonic sides on a simple cylindrical projection, where the middle of the figure is 0, 0 Latitude/Longitude
 
-        <img width="1198" height="650" alt="cubemap_gnomonic_on_cylindrical_45x15_boldlabels" src="https://github.com/user-attachments/assets/23323486-7e74-4bea-a317-c063f785b425" />
+        <img width="737" height="400" alt="cubemap_gnomonic_on_cylindrical_45x15_boldlabels" src="https://github.com/user-attachments/assets/23323486-7e74-4bea-a317-c063f785b425" />
 
     - Self-made frame definition `.proj` files define the Gnomonic transformation for each individual celestial body.
       - _Frame definition files were created by trial-and-error to make a valid definition, and they vary in structure from dataset to dataset._
