@@ -1,7 +1,7 @@
 | [Verification & Validation](Home#verification--validation) → GMRAD Planet Rendering |
 |------------------------------------|
 
-### Up to date for Platform 0.36.2.
+### Up to date for Platform 0.39.3.
 
 Written by Connor Jakubik.
 
