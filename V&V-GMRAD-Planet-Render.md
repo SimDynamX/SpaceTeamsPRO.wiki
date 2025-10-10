@@ -25,7 +25,7 @@ Some of the functionality in this page is developed open-source in the [stp-plan
       - Each "side" covers an equal area, and is centered on a multiple of 90 degree rotations from the zero-rotation x+ axis pointing vector
       - Gnomonic sides on a globe
         
-        <img width="400" height="400" alt="gnomonic_grids" src="https://github.com/user-attachments/assets/ba6a98b6-3954-4db2-bdbc-d6ea1ef14611" />
+        <img width="676" height="676" alt="gnomonic_grids" src="https://github.com/user-attachments/assets/ba6a98b6-3954-4db2-bdbc-d6ea1ef14611" />
 
       - Gnomonic sides on a simple cylindrical projection, where the middle of the figure is 0, 0 Latitude/Longitude
 
