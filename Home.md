@@ -14,11 +14,11 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
+01. `2025/10/10` [GMRAD Planet Rendering](V&V-GMRAD-Planet-Render)
 01. `2025/10/06` [Local Asset Git Repos](Asset-Git-Repos)
 01. `2025/08/20` [Entity Propagation](Entity-Propagation)
 01. `2025/08/19` [The Entity / Entity Common Parameters](The-Entity)
 01. `2025/07/19` [Starting your First Sim](Starting-your-First-Sim)
-01. `2025/07/13` [Python API Docs](Python-API-Docs)
 
 ***
 
@@ -101,7 +101,7 @@ Note that almost always, the videos will be less up-to-date than the written doc
 **Documentation and links to publications which explain the accuracy of our modeling and our methods for verification/validation.**
 01. ❌ `2025/00/00` [Rigid-Body Propagation](V&V-Rigid-Body-Propagation)
 01. ❌ `2025/00/00` [High Fidelity Gravity Anomaly](V&V-Gravity-Anomaly)
-01. ☑️ `2025/01/21` [GMRAD Planet Rendering](V&V-GMRAD-Planet-Render)
+01. ✅ `2025/10/10` [GMRAD Planet Rendering](V&V-GMRAD-Planet-Render)
 
 # Publications / Theses
 **Various papers that describe or use Space Teams presented at technical conferences by ASTRO Lab & SimDynamX employees.** Ordered most to least recent. Up to date as of `2025/02/01`.
