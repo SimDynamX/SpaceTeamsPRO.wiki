@@ -27,7 +27,7 @@ Some of the functionality in this page is developed open-source in the [stp-plan
         
         <img width="676" height="676" alt="gnomonic_grids" src="https://github.com/user-attachments/assets/ba6a98b6-3954-4db2-bdbc-d6ea1ef14611" />
 
-      - Gnomonic sides on a simple cylindrical projection, where the middle of the figure is 0, 0 Latitude/Longitude
+      - Gnomonic sides on a simple cylindrical projection
 
         <img width="737" height="400" alt="cubemap_gnomonic_on_cylindrical_45x15_boldlabels" src="https://github.com/user-attachments/assets/23323486-7e74-4bea-a317-c063f785b425" />
 
