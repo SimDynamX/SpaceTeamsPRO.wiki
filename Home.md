@@ -14,11 +14,11 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
+01. `2025/10/14` [System Requirements](System-Requirements)
 01. `2025/10/10` [GMRAD Planet Rendering](V&V-GMRAD-Planet-Render)
 01. `2025/10/06` [Local Asset Git Repos](Asset-Git-Repos)
 01. `2025/08/20` [Entity Propagation](Entity-Propagation)
 01. `2025/08/19` [The Entity / Entity Common Parameters](The-Entity)
-01. `2025/07/19` [Starting your First Sim](Starting-your-First-Sim)
 
 ***
 
@@ -35,7 +35,7 @@ Note that almost always, the videos will be less up-to-date than the written doc
 ### [Link to Video Tutorials](https://youtube.com/playlist?list=PLV9n3IHgy_dSeCxDTIylxtgIZdH4Ybdsu&si=RT1WyOikx9cuVDvj)
 
 # Installing Space Teams
-01.  ☑️ `2024/03/24` [System Requirements](System-Requirements)
+01.  ✅ `2025/10/14` [System Requirements](System-Requirements)
 01.  ☑️ `2024/01/30` [Installation & Setup](Installation-Setup) ⭐
 01.  ✅ `2025/07/19` [Starting your First Sim](Starting-your-First-Sim) ⭐
 
