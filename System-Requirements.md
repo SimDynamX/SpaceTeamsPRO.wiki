@@ -1,7 +1,7 @@
 | [Installing Space Teams](Home#installing-space-teams) → System Requirements |
 |------------------------------------|
 
-### Up to date for Platform 0.27.4
+### Up to date for Platform 0.39.3
 
 Written by Connor Jakubik
 
@@ -20,17 +20,17 @@ Written by Connor Jakubik
 
 We hope to support Linux and MacOS for the full STPro application at some point, but that is not currently in active development.
 
-## Approximate Storage Needs (as of v0.20.3)
+## Approximate Storage Needs (as of v0.39.3)
 
 |     Component    |       Size       |
 |------------------|:------------------:|
-| Space Teams Pro Downloaded .zip | 16.3 GB |
-| STPro Core Assets | 20.2 GB |
-| Planet Data | 33.6 GB |
-| Compiler/Development Tools for Systems | ~4 GB |
+| Space Teams Pro Downloaded .zip | 32 GB |
+| STPro Core Assets | 13 GB |
+| Planet Data | 55 GB |
+| Compiler/Development Tools for Systems | ~5 GB |
 | Typical User-Generated Content | ~0.2 GB |
 | Misc Generated Temp Files | ~5 GB |
-| **Total** | 80 GB |
+| **Total** | 111 GB |
 
 ---
 
@@ -58,7 +58,7 @@ Arbitrarily chose 2021 time-of-release for listed hardware to match a majority o
 | RAM | 16 GB (32 is better) |
 | GPU | RTX 3070, or equivalent |
 | GPU VRAM | 8GB+ |
-| Network | 50Mbps, <300ms latency to other users |
+| Network | 50Mbps, <200ms latency to other users |
 | Storage | PCI-E Gen3 x4 SSD |
 
 ## Recommended Spec (VR, Meta Quest 2, 36fps in 72fps mode)
@@ -68,14 +68,14 @@ Arbitrarily chose 2021 time-of-release for listed hardware to match a majority o
 | RAM | 16 GB (32 is better) |
 | GPU | RTX 4070, or equivalent |
 | GPU VRAM | 8GB+ |
-| Network | 50Mbps, <300ms latency to other users |
+| Network | 50Mbps, <200ms latency to other users |
 | Storage | PCI-E Gen3 x4 SSD |
 
 ## Performance Scaling
 |     Component    |    Details      |
 |------------------|------------------|
 | CPU | Maximizing multithreaded performance is most important. Relevant for avoiding hitches while moving around a planet, decreasing load and compile times, etc. |
-| GPU | Will most likely be GPU-limited in terms of raw FPS. Especially in VR. Higher VRAM up to ~16GB will aid in avoiding out-of-memory crashes. |
+| GPU | Will most likely be GPU-limited in terms of raw FPS. Especially in VR. Higher VRAM up to ~16GB will aid in avoiding hitches, slowdowns, and crashes (GPU timeout) due to shuffling data between storage and VRAM. |
 | RAM | Can comfortably use 32GB of RAM; 64GB may be necessary for edge cases. |
 | Network | Typically don't need above 50 Mbps, besides for update downloading. Latency to other users impacts multiuser experience but shouldn't directly affect simulation performance. |
 | Storage | Storage read speed matters for avoiding hitches while moving around a planet. Random I/O matters for compile and general use performance. |
