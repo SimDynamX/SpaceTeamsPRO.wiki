@@ -37,14 +37,14 @@ Note that almost always, the videos will be less up-to-date than the written doc
 # Installing Space Teams
 01.  ✅ `2025/10/14` [System Requirements](System-Requirements)
 01.  ☑️ `2024/01/30` [Installation & Setup](Installation-Setup) ⭐
-01.  ✅ `2025/07/19` [Starting your First Sim](Starting-your-First-Sim) ⭐
+01.  ☑️ `2025/07/19` [Starting your First Sim](Starting-your-First-Sim) ⭐
 
 # The Fundamentals
 **Explanation of the building blocks of a Space Teams Platform simulation.**
 01.  ☑️ `2024/11/11` [How to Start a Sim](How-To-Start-a-Sim) ⭐
 01.  ☑️ `2024/12/26` [Space Teams Platform Simulation Structure](Sim-Structure) ⭐
 01.  ☑️ `2024/12/25` [The Parameter](The-Parameter) ⭐
-01.  ✅ `2025/08/19` [The Entity / Entity Common Parameters](The-Entity) ⭐
+01.  ☑️ `2025/08/19` [The Entity / Entity Common Parameters](The-Entity) ⭐
 01.  ☑️ `2025/01/02` [Entity Types](Entity-Types) ⭐
 01.  🚧 `2025/01/21` [The System](The-System) ⭐
 01.  ☑️ `2024/08/03` [The Sim Config](The-Sim-Config) ⭐
@@ -59,13 +59,13 @@ Note that almost always, the videos will be less up-to-date than the written doc
 01.  ☑️ `2025/02/17` [Logging & Error Handling](Logging-Error-Handling) ⭐
 01.  ❌ `2023/00/00` [Making Sim Configs](Making-Sim-Configs) ⭐
 01.  🚧 `2024/03/27` [Sim Config Editor](Sim-Config-Editor) ⭐
-01.  ✅ `2025/08/01` [Importing 3D Models](Runtime-Model-Import)
+01.  ☑️ `2025/08/01` [Importing 3D Models](Runtime-Model-Import)
 01.  ❌ `2025/01/03` [Catalog of Core Assets](Asset-Catalog)
 
 ### Python
 01.  ☑️ `2024/11/11` [Python Developer Setup](Python-Developer-Setup)
 01.  ☑️ `2024/06/18` [Make a New Python System](Make-New-Python-System)
-01.  ✅ `2025/07/13` [Python API Docs](Python-API-Docs)
+01.  ☑️ `2025/07/13` [Python API Docs](Python-API-Docs)
 
 ### C++
 01.  ☑️ `2025/03/29` [C++ Developer Setup](Cpp-Developer-Setup)
