@@ -51,7 +51,7 @@ Some examples:
   - Free-body diagram rendering of vehicles in various flight scenarios
 
 ## Demo Experiences
-Run one of the included Demos to do a realistic task such as docking a spacecraft.
+Run the included Demos to experience realistic spaceflight scenarios.
 
 > - Space Teams PRO provides real-scale, photometrically accurate rendering for anywhere in the solar system.
 > - General Viz specific use cases:
