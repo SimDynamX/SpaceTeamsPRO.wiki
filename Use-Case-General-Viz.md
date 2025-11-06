@@ -12,31 +12,46 @@ Written by Connor Jakubik.
 
 Space Teams PRO provides real-scale, photometrically accurate rendering for anywhere in the solar system.
 
-# Immersive Solar System Exploration
+## Immersive Solar System Exploration
 In the Solar System Explorer demo, the user can interactively explore the full solar system in flat-screen or VR.
 - Observe terrain, lighting, and atmosphere conditions
 - Use Gadgets to do analysis work and pick out coordinates
   - Planet surface altitude color-shade contour and slope visualization gadget
 - Use camera tools to plan photography in advance on Earth or wherever you are
 
-# Custom 3D Model Import & Material Configuration
+## Custom 3D Model Import & Material Configuration
 - Import 3D Models and adjust material properties
 - Create Visualization and marketing imagery, using our realistic camera settings interface
   - Concept Images
   - Mission Animations
 - Experience interior and exterior spaces in VR in microgravity or walking, with realistic surroundings
 
-# Generic Rendering of Holographic Elements
+## Generic Rendering of Holographic Elements
+Set up points, lines, splines, solids, and other 3D visualization techniques. Useful for things such as prox ops keep-out zones, conjunction analysis, visualizing trajectories and paths, etc.
 
-# Scene Setup
+## Scene Setup
+Interactively choose surface or orbital locations, add entities, tweak placement and attachment, and place controllable "pawns".
 
-# Physics-based Orbital Propagation
+## Physics-based Orbital Propagation
+Set up entities to use orbital propagation with N-body gravitation.
 
-# Telemetry
+## Telemetry
+Set up entities to read their state from telemetry from a number of sources:
+- NAIF SPICE Ephemerides
+- CSV of state values
+- (Other data standards WIP)
 
-# Scientific Visualization
+## Scientific Visualization
+Create visualizations of scientific phenomena, using our sim setup tools to set initial conditions and entity properties, and using our analysis tools to display numbers or access 2D/3D visualizations.
 
-# Demo Experiences
+Some examples:
+- Trajectory visualization in multiple reference frames
+- Practical experiments to illustrate foundational concepts
+  - Orbital mechanics with multiple bodies
+  - Free-body diagram rendering of vehicles in various flight scenarios
+
+## Demo Experiences
+Run one of the included Demos to do a realistic task such as docking a spacecraft.
 
 > - Space Teams PRO provides real-scale, photometrically accurate rendering for anywhere in the solar system.
 > - General Viz specific use cases:
