@@ -10,6 +10,34 @@ Written by Connor Jakubik.
 # General Visualization Use Case
 > Documentation WIP
 
+Space Teams PRO provides real-scale, photometrically accurate rendering for anywhere in the solar system.
+
+# Immersive Solar System Exploration
+In the Solar System Explorer demo, the user can interactively explore the full solar system in flat-screen or VR.
+- Observe terrain, lighting, and atmosphere conditions
+- Use Gadgets to do analysis work and pick out coordinates
+  - Planet surface altitude color-shade contour and slope visualization gadget
+- Use camera tools to plan photography in advance on Earth or wherever you are
+
+# Custom 3D Model Import & Material Configuration
+- Import 3D Models and adjust material properties
+- Create Visualization and marketing imagery, using our realistic camera settings interface
+  - Concept Images
+  - Mission Animations
+- Experience interior and exterior spaces in VR in microgravity or walking, with realistic surroundings
+
+# Generic Rendering of Holographic Elements
+
+# Scene Setup
+
+# Physics-based Orbital Propagation
+
+# Telemetry
+
+# Scientific Visualization
+
+# Demo Experiences
+
 - Space Teams PRO provides real-scale, photometrically accurate rendering for anywhere in the solar system.
 - General Viz specific use cases:
   - Solar System Explorer: use flat screen or VR to go anywhere in the solar system at any time
