@@ -16,4 +16,3 @@ Written by Connor Jakubik.
   - LIDAR
   - RADAR
   - Magnetometer
-  - Gravimeter
