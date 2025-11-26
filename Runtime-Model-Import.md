@@ -154,3 +154,39 @@ An example using the Gateway iHAB module is shown below. This mesh had two mater
   }
 },
 ```
+
+# Schema 3.0 Material Configuration
+
+As of Space Teams PRO version 0.40.2, there is a new material configuration schema (3.0) that addresses key issues in the previous version (2.0). The previous section covers schema 2.0, while this section shows the changes to that schema and describes their impact on the model import workflow. For a direct comparison, the Gateway iHAB example is replicated below in schema 3.0:
+
+```json
+"#Object_Loaded": {
+  "Scale3D": [ "doubleV3", 100.0, 100.0, 100.0 ],
+  "Mesh_Path": "SharedData/SCAssets/LoadableMeshes/GatewayNew/Models/iHAB.glb",
+  "Materials": {
+    "PutAnyValidParameterKeyHere": {
+      "Name": "iHab_main",
+      "Albedo": {
+        "Source": "Core/SharedData/SCAssets/LoadableMeshes/GatewayNew/Textures/iHAB_main_BaseColor.png-iHAB_main_Alpha.png",
+        "Channels": "RGBA",
+        "UV_Scale": [ "doubleV2", 1.0, 1.0 ],
+        "UV_Offset": [ "doubleV2", 0.0, 0.0 ]
+      },
+      "Metallic": {
+        "Source": "Core/SharedData/SCAssets/LoadableMeshes/GatewayNew/Textures/iHAB_main_Metallic.png-iHAB_main_Roughness.png",
+        "Channels": "B"
+      },
+      "Roughness": {
+        "Source": "Core/SharedData/SCAssets/LoadableMeshes/GatewayNew/Textures/iHAB_main_Metallic.png-iHAB_main_Roughness.png",
+        "Channels": "G"
+      },
+      "Normal": {
+        "Source": "Core/SharedData/SCAssets/LoadableMeshes/GatewayNew/Textures/iHAB_main_Normal.png",
+        "Channels": "RGB"
+      }
+    },
+  }
+},
+```
+
+The most critical change is that material _parameter_ names no longer have to match the material _slot_ names on the 3D model. Instead, the slot names are linked through the `Name` parameter. This means that it is no longer required to have material names that match the STP parameter naming scheme (where special characters other than `_` and `#` are not allowed).
