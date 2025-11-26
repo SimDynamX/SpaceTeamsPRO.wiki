@@ -190,3 +190,5 @@ As of Space Teams PRO version 0.40.2, there is a new material configuration sche
 ```
 
 The most critical change is that material _parameter_ names no longer have to match the material _slot_ names on the 3D model. Instead, the slot names are linked through the `Name` parameter. This means that it is no longer required to have material names that match the STP parameter naming scheme (where special characters other than `_` and `#` are not allowed).
+
+The `UV_Offset` parameter is another new addition, and will allow for the translation of textures relative to the 3D model's UV coordinates. However, this is not implemented as of 0.40.2.
