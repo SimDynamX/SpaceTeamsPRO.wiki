@@ -1,7 +1,7 @@
 | [Physics and Propagation](Home#physics-and-propagation) → Entity Propagation |
 |------------------------------------|
 
-### Up to date for Platform 0.39.3
+### Up to date for Platform 0.41.1
 
 Written by Connor Jakubik.
 
@@ -22,7 +22,9 @@ The "Gravity" field name holds a set of Vector Field Effects, and in typical sim
 
 # PhysEffects
 
-Any code in the simulation can also add, update, or remove "PhysEffects", which are commands or overrides that are consumed by a Propagator. PhysEffects have one of these types:
+"PhysEffect"s are objects that represent a physical effect on an Entity, such as an additional force or torque. PhysEffects are forces or state overrides that are consumed by a Propagator to factor in physics that aren't already known by the Propagator. Any code in the simulation can add, update, or remove PhysEffects per-Entity. An example would be a spacecraft that is already orbiting with gravity, using the `ST_Rigid_Body` propagator, being accelerated by thruster firings that are modeled using PhysEffects.
+
+PhysEffects have one of these types:
 - Force
 - Torque
 - Impulse
@@ -40,10 +42,10 @@ Any code in the simulation can also add, update, or remove "PhysEffects", which 
 - AngVelocityOverride
 - AngAccelerationOverride
 
-All PhysEffects can use a start-time variable to schedule or delay their impact. Override PhysEffects substitute their value in the next update and are deleted after use. Delta PhysEffects add their value to the propagated state at the end of an update and are deleted after use. Impulses can have a Start and End time which are used to apply the impulse over a non-zero time, possibly over multiple update cycles. Force, Torque, Acceleration, and AngAcceleration are not consumed after their first use, and optionally have start and end times.
+All PhysEffects can use a start-time variable to schedule or delay their impact. `Override_` PhysEffects substitute their value in the next update and are deleted after use. `Delta_` PhysEffects add their value to the propagated state at the end of an update and are deleted after use. `Impulse`s can have a Start and End time which are used to apply the impulse over a non-zero time, possibly over multiple update cycles. `Force`, `Torque`, `Acceleration`, and `AngAcceleration` are not consumed after their first use, and optionally have start and end times.
 
 ### In Code
-Adding or updating a PhysEffect
+Adding or updating a PhysEffect:
 
 C++
 ```c++
@@ -55,7 +57,7 @@ en->setPhysEffect("MyTorqueEffect", effect);
 Python
 > WIP
 
-Removing a PhysEffect
+Removing a PhysEffect:
 
 C++
 ```c++
