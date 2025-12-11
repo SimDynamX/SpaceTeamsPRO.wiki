@@ -10,6 +10,6 @@ Written by Connor Jakubik
 # Making Sim Configs
 
 - Duplicate `SC_Demos/empty.json` and add things from there.
-- Can use `Create New Sim` interface in SpaceCRAFT application to begin from a starting point and use a UI for initial sim editing.
+- Can use `New Sim Wizard` interface in SpaceCRAFT application to begin from a starting point and use a UI for initial sim editing.
 
 > Work in progress.
