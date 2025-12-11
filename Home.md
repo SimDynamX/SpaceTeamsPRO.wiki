@@ -44,7 +44,7 @@ At this time, most of the video tutorials are too out of date to be the first do
 # The Fundamentals
 **Explanation of the building blocks of a Space Teams Platform simulation.**
 01.  ☑️ `2024/11/11` [How to Start a Sim](How-To-Start-a-Sim) ⭐
-01.  ☑️ `2024/12/26` [Space Teams Platform Simulation Structure](Sim-Structure) ⭐
+01.  ✅ `2025/12/11` [Space Teams Platform Simulation Structure](Sim-Structure) ⭐
 01.  ☑️ `2024/12/25` [The Parameter](The-Parameter) ⭐
 01.  ☑️ `2025/08/19` [The Entity / Entity Common Parameters](The-Entity) ⭐
 01.  ✅ `2025/11/20` [Entity Types](Entity-Types) ⭐
