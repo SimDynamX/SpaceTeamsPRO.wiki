@@ -14,11 +14,11 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
+01. `2025/12/11` [Simulation Design](Sim-Design)
 01. `2025/12/08` [Entity Propagation](Entity-Propagation)
 01. `2025/11/20` [Entity Types](Entity-Types)
 01. `2025/10/14` [System Requirements](System-Requirements)
 01. `2025/10/10` [GMRAD Planet Rendering](V&V-GMRAD-Planet-Render)
-01. `2025/10/06` [Local Asset Git Repos](Asset-Git-Repos)
 
 ***
 
