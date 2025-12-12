@@ -6,14 +6,31 @@
 Written by Connor Jakubik
 
 ---
+# Space Teams PRO Simulation Design
+This page provides design discussion about how a user can most effectively make use of the Space Teams features to model a variety of scenarios that may be difficult to develop as a from-scratch simulation. There are many design decisions we have taken in the core development of Space Teams that may introduce unfamiliar concepts for the simulation developer.
+
+---
+
+# Time control and sim evolution through time
+- Interfacing with start process in C++ Systems and Python Systems
+- C++ Init and update functions and their time guarantees
+  - Taskflow
+- How to use context sim-time
+- Python time considerations
+- Purposes of Async vs Deterministic scheduler
+- Custom sim time control (Runtime_ForTime)
+> WIP
+
+---
 
 # Representing objects
-## Entity and Parameter Data Structures
+
+## Entity and Parameter Data Structure Organization:
 Space Teams entities are used to represent objects in the simulation. A key design question to consider when creating a simulation is how to model a complex object with lots of data and sub-components. Design opportunities to address this include using multiple entities, complex nested parameter data structures, and a few other concepts. Here are some criteria that will help you decide:
 
 01. Is the object a piece of software or a microcontroller/computer that does not need modeling as a "real" component?
     01. If yes, consider using only a System Instance to model this object.
-    01. If the object requires realistic subsystem modeling, i.e. power supply turning off means a microcontroller no longer is running, using an Entity (with a System Instance as well for the "behavior") will better enable multiple simulation components to contribute to the live properties of the object. A separate System or Resource Flow Solver/Integrator will likely have responsibility for setting the power-on state of the microcontroller, and Systems cannot reach into other Systems' Instance Parameters or local variables in the code, so the commonly accessed live properties should reside in an Entity's parameters.
+    01. If the object requires realistic subsystem modeling, i.e. power supply turning off means a microcontroller no longer is running, using an Entity (with one or more System Instances as well for the "behavior") will better enable multiple simulation components to contribute to the live properties of the object. A separate System or Resource Flow Solver/Integrator will likely have responsibility for setting the power-on state of the microcontroller, and Systems cannot reach into other Systems' Instance Parameters or local variables in the code, so the commonly accessed live properties should reside in an Entity's parameters.
 01. Does the object have a physical significance - does it have a body frame?
     01. If no, then a single `Data`-type Entity with `No_Body` Propagator may be sufficient. The entity will have no meaningful Location/Rotation, and can be used purely as a data-holder.
     01. If yes, you should use a `Static`, `Custom`, or other Propagator, and that Entity will have a meaningful body frame.
@@ -121,5 +138,25 @@ As part of the `SimGlobals` library in Space Teams, we have the `SampleEphemeris
 ---
 
 # Representing Rigid Body Dynamics
+- How entities correspond to rigid bodies
+- Sim-time extrapolation dynamics vs raw state values in parameters
+- Selecting a Propagator
+- Using Space Teams `Frame`s
 > WIP
 
+---
+
+# Representing Consumables and Energy Flow
+- Choosing whether to model something with simple code in a System vs using Advanced Resource Flow
+- Advanced Resource Flow details
+  - Heat Transfer
+  - Fluid Flow
+> WIP
+
+--- 
+
+# Integrating STP with other simulations
+- STP receiving input from an external source
+  - Async vs lock-step
+  - Extrapolation
+- Controlling other programs from STP
