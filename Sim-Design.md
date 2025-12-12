@@ -10,9 +10,9 @@ Written by Connor Jakubik
 # Representing objects
 Space Teams entities are used to represent objects in the simulation. A key design question to consider when creating a simulation is how to model a complex object with lots of data and sub-components. Design opportunities to address this include using multiple entities, complex nested parameter data structures, and a few other concepts. Here are some criteria that will help you decide:
 
-01. Is the object a piece of software or a microcontroller/computer that does not need failure modeling?
+01. Is the object a piece of software or a microcontroller/computer that does not need modeling as a "real" component?
     01. If yes, consider using only a System Instance to model this object.
-    01. If the object requires failure modeling, i.e. power supply turning off means a microcontroller no longer is running, using an Entity (with a System Instance as well for the "behavior") will better enable multiple simulation components to contribute to the live properties of the object. A separate System or Resource Flow Solver/Integrator will likely have responsibility for setting the power-on state of the microcontroller, and Systems cannot reach into other Systems' Instance Parameters or local variables in the code, so the commonly accessed live properties should reside in an Entity's parameters.
+    01. If the object requires realistic subsystem modeling, i.e. power supply turning off means a microcontroller no longer is running, using an Entity (with a System Instance as well for the "behavior") will better enable multiple simulation components to contribute to the live properties of the object. A separate System or Resource Flow Solver/Integrator will likely have responsibility for setting the power-on state of the microcontroller, and Systems cannot reach into other Systems' Instance Parameters or local variables in the code, so the commonly accessed live properties should reside in an Entity's parameters.
 01. Does the object have a physical significance - does it have a body frame?
     01. If no, then a single `Data`-type Entity with `No_Body` Propagator may be sufficient. The entity will have no meaningful Location/Rotation, and can be used purely as a data-holder.
     01. If yes, you should use a `Static`, `Custom`, or other Propagator, and that Entity will have a meaningful body frame.
@@ -30,29 +30,27 @@ Space Teams entities are used to represent objects in the simulation. A key desi
         01. NOTE: Various Propagators in Space Teams may or may not have support for center of mass offset from body frame. As of v0.41.1, `ST_Rigid_Body` does not yet support center of mass offset.
     01. Of course, the actual way this works is the graphics model, mass properties, and other data are changed to put their coordinate origin at the chosen body frame.
 01. In the absence of a design datum frame, we have some guidelines for how to choose frame axes relative to a vehicle in Space Teams:
-    01. What can be used as +X/forward axis:
-        - Vehicle datum axis.
-        - Negated main thrust vector, rounded off to line up with the vehicle's structure.
-        - Nominal velocity vector, rounded off to line up with the vehicle's structure.
-        - Pointing axis for a device like a camera, laser, antenna, etc.
-        - Pointing from the center of an object to its "front side". For example, a soft drink bottle would have its logo on its forward axis.
-
-    01. "Up" can be:
-        - Up from the pilot's perspective, if they face towards +X.
-        - Nominal lift vector, rounded off to line up with the vehicle's structure.
-        - Perpendicular to the ground for nominal horizontal flight.
-        - Perpendicular to the ground for nominal ground travel.
-        - If none of the other "Up" criteria apply, "Up" can be one of the things from the forward axis criteria (as long as it's perpendicular to the chosen forward axis).
-
-```
+    ```
        +z (up)
         |
         |_____ +y (left)
        /
       /
      +x (forward)
-```
-01. For sub-parts of a connected set of Entities, the 
+    ```
+    01. What can be used as +X/forward axis:
+        - Vehicle datum axis.
+        - Negated main thrust vector, rounded off to line up with the vehicle's structure.
+        - Nominal velocity vector, rounded off to line up with the vehicle's structure.
+        - Pointing axis for a device like a camera, laser, antenna, etc.
+        - Pointing from the center of an object to its "front side". For example, a soft drink bottle would have its logo on its forward axis.
+    01. "Up" can be:
+        - Up from the pilot's perspective, if they face towards +X.
+        - Nominal lift vector, rounded off to line up with the vehicle's structure.
+        - Perpendicular to the ground for nominal horizontal flight.
+        - Perpendicular to the ground for nominal ground travel.
+        - If none of the other "Up" criteria apply, "Up" can be one of the things from the forward axis criteria (as long as it's perpendicular to the chosen forward axis).
+01. For sub-parts of a connected set of Entities, the way to set a "Parent Frame" is to set the `"Dynamics"`/`"ResidentFrame"` `EntityRef` parameter to the Entity name of the parent. This is done automatically when using `Assembly`-type Entities.
 
 # Representing Rigid Body Dynamics
 > WIP
