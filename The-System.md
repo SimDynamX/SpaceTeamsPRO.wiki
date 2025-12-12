@@ -70,7 +70,7 @@ Take a look at how we make `packages/TestingTools/ParamWrangler.py`.
 
 # Order of Ops Guarantees
 
-**During a simulation, this is a timeline of events relevant to Systems in the Compute_Server:**
+**During a simulation, this is a timeline of events relevant to C++ Systems in the Compute_Server:**
 - `SimState::Loading`
 - C++ Systems are constructed by loading from DLLs.
 - Python System processes are started but will hang on `st.connect_to_sim()` until `SimState::Runtime` happens.
