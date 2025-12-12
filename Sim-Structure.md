@@ -23,7 +23,7 @@ _From: https://redis.io/nosql/key-value-databases/_
 
 _Parameters_ can hold values of all variable types, including numbers, arrays, nested _ParamMaps_, references to _Entities_, and more. Each _Entity_ has parameters that describe its properties such as mass, location, and graphics representation. Space Teams programs constantly read and affect these parameters to compute and show the simulation.
 
-Space Teams _Systems_ are pieces of code that hold all of the **behavior** of the simulation. _Systems_ are applied to _Entities_, and during simulation execution they affect the _Parameters_ of the entities to evolve the simulation over time. _Systems_ typically have zero or very few dependencies on other _Systems_, meaning they can be specialized to a certain environmental effect (e.g. gravity), physical process (e.g. heat transfer), analysis computation (e.g. logging telemetry), or autonomous logic (e.g. path-planning) which can be applied on any _Entity_.
+Space Teams [_Systems_](The-System) are pieces of code that hold all of the **behavior** of the simulation. _Systems_ are applied to _Entities_, and during simulation execution they affect the _Parameters_ of the entities to evolve the simulation over time. _Systems_ typically have zero or very few dependencies on other _Systems_, meaning they can be specialized to a certain environmental effect (e.g. gravity), physical process (e.g. heat transfer), analysis computation (e.g. logging telemetry), or autonomous logic (e.g. path-planning) which can be applied on any _Entity_.
 
 # Simulation Software Components
 
