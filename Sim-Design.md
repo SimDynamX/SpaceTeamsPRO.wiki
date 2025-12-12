@@ -53,24 +53,56 @@ Space Teams entities are used to represent objects in the simulation. A key desi
 01. For sub-parts of a connected set of Entities, the way to set a "Parent Frame" is to set the `"Dynamics"`/`"ResidentFrame"` `EntityRef` parameter to the Entity name of the parent. This is done automatically when using `Assembly`-type Entities.
 
 # Representing Environmental Effects
-Space Teams has a feature called a `FieldEffect` which is user-modifiable code that represents a contribution to a continuous field. Gravity is the most obvious example; gravity is modeled in Space Teams through a set of FieldEffects that each contribute a model of the gradient of the gravity potential of one celestial body. When a FieldEffect is being sampled, the inputs are a field name and a `FramedLocVelAcc` structure.
+There are a few options for how to model environmental effects in Space Teams. The most basic approach is to directly program environmental models such as gravity, radiation, or atmosphere where they are being used to simulate a vehicle or component, but that does not allow for efficient reuse of those models in other sims. A System can be used to make the environmental model modular, but there are design issues with this. If the environmental effect is used as part of a Propagator such as `ST_Rigid_Body`, there is no good way to reach into another System from inside the Propagator as required to do things such as RK4 integration with recalculated accelerations per sub-step.
 
+Space Teams has a feature called a `FieldEffect` which is user-modifiable code that represents a contribution to a continuous field. Gravity is the most obvious example; gravity is modeled in Space Teams through a set of FieldEffects that each contribute a model of the gradient of the gravity potential of one celestial body. When a FieldEffect is being sampled, the inputs are a field name and a `FramedLocVelAcc` state vector structure, and the output is either a scalar, a `FramedVector`, or a `FramedMatrix3x3`. The physical significance of each named "Field" is the responsibility of the simulation developer, but we have some well-known field names that we are standardizing around.
 
+### Well-known FieldEffects:
 
-### Phenomena we have thought of to model with FieldEffects:
+- `Gravity`
+  - `Vector`-type
+  - Acceleration of a free flyer at the given state wrt assumed-inertial frame.
+  - Units: $\frac{\mathrm{m}}{\mathrm{s}^2}$
+  - Example contributor FieldEffects:
+    - Earth Spherical Gravity
+    - Earth Spherical Harmonic Gravity Anomaly
+- `Gravity_Gradient`
+  - `Matrix3x3`-type
+  - Gravity gradient tensor (WIP)
+  - Units: (WIP)
+- `Relative_Wind`
+  - `Vector`-type
+  - Free stream velocity of atmosphere flow relative to the input state vector.
+  - Units: $\frac{\mathrm{m}}{\mathrm{s}}$
+- `Free_Stream_Pressure`
+  - `Scalar`-type
+  - Free stream pressure of atmosphere.
+  - Units: $\mathrm{Pa}$
+  - Example contributor FieldEffects:
+    - Earth NRLMSISE-00
+    - Mars-GRAM
+- `Stagnation_Pressure`
+  - `Scalar`-type
+  - Stagnation pressure of atmosphere flow relative to the input state vector.
+  - Units: $\mathrm{Pa}$
+- `Free_Stream_Temperature`
+  - `Scalar`-type
+  - Free stream temperature of atmosphere.
+  - Units: $\mathrm{K}$
 
-- Gravity
-- Gravity Gradient (torque based on inertia matrix and attitude)
-- Magnetic Field
-- Induced Current (depends on velocity)
-- Relative Wind (Free Stream Velocity)
-- Free Stream Pressure
-- Free Stream Temperature
+### Other phenomena that might be modeled by FieldEffects
+- `Gravitational_Potential`
+  - `Scalar`-type
+  - Units: (WIP)
+- `Magnetic_Field`
+- `Induced_Current` (depends on velocity)
+- `Illumination`
+- `Sun_Illumination`
+- `Ionizing_Radiation_Rate`
 - Other stream/gas conditions
 - Gas Composition
   - Ionization, Isotopes, anisotropy of magnetic fields, etc
   - Suspended particulates
-- Sun Illumination
 - Ionizing radiation rate
 
 
