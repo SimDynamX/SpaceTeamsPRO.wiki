@@ -57,7 +57,7 @@ Space Teams has a feature called a `FieldEffect` which is user-modifiable code t
 
 
 
-### Phenomena we intend to model with FieldEffects:
+### Phenomena we have thought of to model with FieldEffects:
 
 - Gravity
 - Gravity Gradient (torque based on inertia matrix and attitude)
@@ -68,7 +68,7 @@ Space Teams has a feature called a `FieldEffect` which is user-modifiable code t
 - Free Stream Temperature
 - Other stream/gas conditions
 - Gas Composition
-  - Ionization, Isotopes, anisotropy of magnetic fields and stuff
+  - Ionization, Isotopes, anisotropy of magnetic fields, etc
   - Suspended particulates
 - Sun Illumination
 - Ionizing radiation rate
