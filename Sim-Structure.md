@@ -11,9 +11,9 @@ Written by Connor Jakubik
 
 Space Teams PRO (STPRO, STP, or ST) is a product that SimDynamX LLC and Texas A&M University develop and publish as a set of software and online services. The software is an aerospace-focused simulation environment and the tools for a user to create, run, and analyze their own simulations. The online services are mainly backend functionality supporting multiuser simulations and online collaboration / file sharing. This page will focus on the simulation software that gets installed and ran by users.
 
-The Space Teams Platform source code is a large, complex project, but the portions of the software that the user is meant to interact with are built to follow intuitive design patterns. Space Teams simulations use an architecture somewhat similar to the [Entity-Component-System (ECS) pattern](https://en.wikipedia.org/wiki/Entity_component_system). Space Teams _Entities_ are unique objects representing something that exists in the simulation. Space Teams _Parameters_ are similar to ECS components. 
+The Space Teams Platform source code is a large, complex project, but the portions of the software that the user is meant to interact with are built to follow intuitive design patterns. Space Teams simulations use an architecture somewhat similar to the [Entity-Component-System (ECS) pattern](https://en.wikipedia.org/wiki/Entity_component_system). Space Teams [_Entities_](The-Entity) are unique objects representing something that exists in the simulation. Space Teams _Parameters_ are similar to ECS components. 
 
-_Parameters_ hold all the **state** of the simulation, in key-value _ParamMap_ data structures. Here is an example of key-value data:
+[_Parameters_](The-Parameter) hold all the **state** of the simulation, in key-value _ParamMap_ data structures. Here is an example of key-value data:
 
 ![image](https://github.com/user-attachments/assets/06a86b4d-d400-44c2-8c7e-2e9b545db0eb)
 
