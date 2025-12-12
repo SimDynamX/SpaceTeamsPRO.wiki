@@ -52,5 +52,28 @@ Space Teams entities are used to represent objects in the simulation. A key desi
         - If none of the other "Up" criteria apply, "Up" can be one of the things from the forward axis criteria (as long as it's perpendicular to the chosen forward axis).
 01. For sub-parts of a connected set of Entities, the way to set a "Parent Frame" is to set the `"Dynamics"`/`"ResidentFrame"` `EntityRef` parameter to the Entity name of the parent. This is done automatically when using `Assembly`-type Entities.
 
+# Representing Environmental Effects
+Space Teams has a feature called a `FieldEffect` which is user-modifiable code that represents a contribution to a continuous field. Gravity is the most obvious example; gravity is modeled in Space Teams through a set of FieldEffects that each contribute a model of the gradient of the gravity potential of one celestial body. When a FieldEffect is being sampled, the inputs are a field name and a `FramedLocVelAcc` structure.
+
+
+
+### Phenomena we intend to model with FieldEffects:
+
+- Gravity
+- Gravity Gradient (torque based on inertia matrix and attitude)
+- Magnetic Field
+- Induced Current (depends on velocity)
+- Relative Wind (Free Stream Velocity)
+- Free Stream Pressure
+- Free Stream Temperature
+- Other stream/gas conditions
+- Gas Composition
+  - Ionization, Isotopes, anisotropy of magnetic fields and stuff
+  - Suspended particulates
+- Sun Illumination
+- Ionizing radiation rate
+
+
 # Representing Rigid Body Dynamics
 > WIP
+
