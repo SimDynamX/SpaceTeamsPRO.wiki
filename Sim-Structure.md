@@ -39,9 +39,11 @@ The user can create and edit simulations, import and configure sim assets such a
 
 To write simulation behavior in C++, a user duplicates our template System subclass through a tool to establish all the boilerplate code, then writes code inside the `load()`, `init()`, `update()` and other System member functions that will be called by the Compute_Server in a thread specific to that System during the simulation. The build system for Systems is CMake, and we compile to the C++20 standard. The user is free to link external libraries that are already present in Space Teams or that they include inside their self-contained packages.
 
-For writing simulation behavior in Python instead of C++, Space Teams includes a Python API library. This library encapsulates most of the functionality of the Compute_Server. The Python scripts that use it are 100% "normal" Python, as opposed to "embedded" python scripting where you can't install pip packages. We include the installer for a particular version of Python alongside our application because we can't easily build Python API versions for more than that one version. Our install/setup scripts create a python Virtual Environment in your `AppData/Local/SimDynamX/STPro/Versions/.../py` folder, which is set up with our baseline set of python packages like `numpy`. When running a sim with Python Systems, a separate python process is started from the virtual environment per Python System instance. Those python processes load the sim then connect to the Compute_Server instance that started them to join the sim.
+For writing simulation behavior in Python instead of C++, Space Teams includes a Python API library. This library encapsulates most of the functionality of the Compute_Server. The Python scripts that use it are 100% "normal" Python, as opposed to "embedded" python scripting where you can't install pip packages. To write simulation behavior in C++, a user includes a small section at the top of a Python script which sets up the connection to the simulation and initializes global Space Teams objects. When running a sim with Python Systems, a separate python process is started per Python System instance from a STP-specific virtual environment. Those python processes load the sim then connect to the Compute_Server instance that started them to join the sim.
 
-> Details: Python System script processes are spun off from the Compute_Server process using `.\sc_python.bat` (for Windows) with special configuration options in order to connect to the running sim. The user can install more pip packages through `.\sc_python_pip.bat install ____`.
+> Details: We include the installer for a particular version of Python alongside our application because we can't easily build Python API versions for more than that one version. Our install/setup scripts create a python Virtual Environment in your `AppData/Local/SimDynamX/STPro/Versions/.../py` folder, which is set up with our baseline set of python packages like `numpy`. 
+> 
+> Python System script processes are spun off from the Compute_Server process using `.\sc_python.bat` (for Windows) with special configuration options in order to connect to the running sim. The user can install more pip packages through `.\sc_python_pip.bat install ____`.
 
 # Timekeeping
 The Space Teams Platform has special requirements for timekeeping. During a multiuser simulation, it must be possible to:
@@ -53,7 +55,7 @@ The Space Teams Platform has special requirements for timekeeping. During a mult
 01. Provide threadsafe async access to read the time and write timescale and time-jump clock modifications.
 01. Synchronize clock modifications across a network to for a multiuser sim.
 
-To fulfill these requirements, we implemented an eventual-consistency system which accumulates clock modifications over real-world "wall" time from all clients in the network, then recomputes the sim time from those modifications every time the clock is read. This means, with the assumption that all clients have a synchronized real-world "wall" time, they will have a synchronized sim-time (after clock modification messages have been received through the network). 
+To fulfill these requirements, we implemented an eventual-consistency system which accumulates clock modifications over real-world "wall" time from all clients in the network, then recomputes the sim time from those modifications every time the clock is read. This means, with the assumption that all clients have a synchronized real-world "wall" time, they will have a synchronized sim-time (after clock modification messages have been received through the network). This functionality is available through the `SimClock` functions in `SimGlobals`.
 
 # Time-based Extrapolation
 
@@ -63,7 +65,7 @@ Space Teams differs from other simulation platforms in that it has no "main loop
 
 This approach maximizes the benefits of a distributed-systems architecture by allowing programs and threads to independently contribute to the simulation, and never wait on other programs. This also represents reality well by closely matching a real-world complex scenario with independent physical processes, device microcontrollers, and control loops. Want to run a System in a realtime sim at 100,000 Hz? It's possible in Space Teams.
 
-The price of this parallelism is it requires threadsafe and asynchronously-replicated data structures to accomplish, which are much harder to develop than basic object-oriented data structures. Space Teams has a very well-matured solution to this in the GenParamMap data structure and related backend netcode.
+The price of this parallelism is it requires threadsafe and asynchronously-replicated data structures to accomplish, which are much harder to develop than basic object-oriented data structures. Space Teams has a very well-matured solution to this in the `GenParamMap` data structure and related backend netcode. All parameter changes on `Entity`s in a running simulation are network-replicated to other programs asynchronously.
 
 ## Deterministic Mode
 
