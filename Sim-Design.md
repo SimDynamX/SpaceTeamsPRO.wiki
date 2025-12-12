@@ -8,6 +8,7 @@ Written by Connor Jakubik
 ---
 
 # Representing objects
+## Entity and Parameter Data Structures
 Space Teams entities are used to represent objects in the simulation. A key design question to consider when creating a simulation is how to model a complex object with lots of data and sub-components. Design opportunities to address this include using multiple entities, complex nested parameter data structures, and a few other concepts. Here are some criteria that will help you decide:
 
 01. Is the object a piece of software or a microcontroller/computer that does not need modeling as a "real" component?
@@ -23,7 +24,7 @@ Space Teams entities are used to represent objects in the simulation. A key desi
     01. If the object has multiple copies of a sub-part, these should each be a separate entity with replicated parameters instead of an array-of-structs or struct-of-arrays approach within a single Entity's parameters.
         01. There are some exceptions to this for performance concerns.
 
-### Placement of Entity body frames relative to their physical structure:
+## Placement of Entity body frames relative to their physical structure:
 01. The entity body frame should be placed relative to a physical structure in a convenient way to incorporate further design changes.
     01. For example, for an aircraft or spacecraft structure, there is typically a datum frame that is used as the basis frame for the configuration of the structure geometry and all components. This is a good frame to use as the body frame of an Entity to enable directly copying offsets from a design document or configuration control solution.
     01. Center of mass is sometimes variable, so this should not be used as the definition of the body frame.
@@ -51,6 +52,8 @@ Space Teams entities are used to represent objects in the simulation. A key desi
         - Perpendicular to the ground for nominal ground travel.
         - If none of the other "Up" criteria apply, "Up" can be one of the things from the forward axis criteria (as long as it's perpendicular to the chosen forward axis).
 01. For sub-parts of a connected set of Entities, the way to set a "Parent Frame" is to set the `"Dynamics"`/`"ResidentFrame"` `EntityRef` parameter to the Entity name of the parent. This is done automatically when using `Assembly`-type Entities.
+
+---
 
 # Representing Environmental Effects
 There are a few options for how to model environmental effects in Space Teams. The most basic approach is to directly program environmental models such as gravity, radiation, or atmosphere where they are being used to simulate a vehicle or component, but that does not allow for efficient reuse of those models in other sims. A System can be used to make the environmental model modular, but there are design issues with this. If the environmental effect is used as part of a Propagator such as `ST_Rigid_Body`, there is no good way to reach into another System from inside the Propagator to sample the model on demand. This on-demand sampling is required to do things such as RK4 integration with recalculated accelerations per sub-step.
@@ -108,10 +111,14 @@ Gravity is the most obvious example of a FieldEffect. Gravity is modeled in Spac
   - Suspended particulates
 - Ionizing radiation rate
 
+---
+
 # Working with Ephemerides
 The recognized standard for space ephemeris computation is the NAIF SPICE toolkit. Pending the release of SPICE 2, the CSPICE library is the only viable option for using this toolkit in our software. This library is not threadsafe, so we have needed to create some structures to make ephemeris-sampling easier across all Space Teams programs.
 
 As part of the `SimGlobals` library in Space Teams, we have the `SampleEphemeris()` function. This function calls into the `EphemerisSystem`, which is a specialized object that is similar to a FieldEffect but is a singleton in each process. Our implementation of CSPICE uses a mutual exclusion lock for thread safety of access to this library, and is used as the EphemerisSystem for each process.
+
+---
 
 # Representing Rigid Body Dynamics
 > WIP
