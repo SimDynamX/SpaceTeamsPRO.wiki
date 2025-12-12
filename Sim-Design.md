@@ -11,7 +11,7 @@ This page provides design discussion about how a user can most effectively make 
 
 ---
 
-# Time control and sim evolution through time
+# 1. Time control and sim evolution through time
 - Interfacing with start process in C++ Systems and Python Systems
 - C++ Init and update functions and their time guarantees
   - Taskflow
@@ -23,7 +23,7 @@ This page provides design discussion about how a user can most effectively make 
 
 ---
 
-# Representing objects
+# 01. Representing objects
 
 ## Entity and Parameter Data Structure Organization:
 Space Teams entities are used to represent objects in the simulation. A key design question to consider when creating a simulation is how to model a complex object with lots of data and sub-components. Design opportunities to address this include using multiple entities, complex nested parameter data structures, and a few other concepts. Here are some criteria that will help you decide:
@@ -72,7 +72,7 @@ Space Teams entities are used to represent objects in the simulation. A key desi
 
 ---
 
-# Representing Environmental Effects
+# 2. Representing Environmental Effects
 There are a few options for how to model environmental effects in Space Teams. The most basic approach is to directly program environmental models such as gravity, radiation, or atmosphere where they are being used to simulate a vehicle or component, but that does not allow for efficient reuse of those models in other sims. A System can be used to make the environmental model modular, but there are design issues with this. If the environmental effect is used as part of a Propagator such as `ST_Rigid_Body`, there is no good way to reach into another System from inside the Propagator to sample the model on demand. This on-demand sampling is required to do things such as RK4 integration with recalculated accelerations per sub-step.
 
 Space Teams has a feature called a `FieldEffect` which is user-modifiable code that represents a contribution to a continuous field. FieldEffects are loaded independently by every program in the simulation. Simulation code can sample a Field from anywhere in the program on demand, and the thread-local context sim-time works as expected.
@@ -130,14 +130,14 @@ Gravity is the most obvious example of a FieldEffect. Gravity is modeled in Spac
 
 ---
 
-# Working with Ephemerides
+# 3. Working with Ephemerides
 The recognized standard for space ephemeris computation is the NAIF SPICE toolkit. Pending the release of SPICE 2, the CSPICE library is the only viable option for using this toolkit in our software. This library is not threadsafe, so we have needed to create some structures to make ephemeris-sampling easier across all Space Teams programs.
 
 As part of the `SimGlobals` library in Space Teams, we have the `SampleEphemeris()` function. This function calls into the `EphemerisSystem`, which is a specialized object that is similar to a FieldEffect but is a singleton in each process. Our implementation of CSPICE uses a mutual exclusion lock for thread safety of access to this library, and is used as the EphemerisSystem for each process.
 
 ---
 
-# Representing Rigid Body Dynamics
+# 4. Representing Rigid Body Dynamics
 - How entities correspond to rigid bodies
 - Sim-time extrapolation dynamics vs raw state values in parameters
 - Selecting a Propagator
@@ -146,7 +146,7 @@ As part of the `SimGlobals` library in Space Teams, we have the `SampleEphemeris
 
 ---
 
-# Representing Consumables and Energy Flow
+# 5. Representing Consumables and Energy Flow
 - Choosing whether to model something with simple code in a System vs using Advanced Resource Flow
 - Advanced Resource Flow details
   - Heat Transfer
@@ -155,7 +155,7 @@ As part of the `SimGlobals` library in Space Teams, we have the `SampleEphemeris
 
 --- 
 
-# Integrating STP with other simulations
+# 6. Integrating STP with other simulations
 - STP receiving input from an external source
   - Async vs lock-step
   - Extrapolation
