@@ -14,11 +14,11 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
+01. `2025/12/12` [The System](The-System)
 01. `2025/12/11` [Simulation Design](Sim-Design)
 01. `2025/12/08` [Entity Propagation](Entity-Propagation)
 01. `2025/11/20` [Entity Types](Entity-Types)
 01. `2025/10/14` [System Requirements](System-Requirements)
-01. `2025/10/10` [GMRAD Planet Rendering](V&V-GMRAD-Planet-Render)
 
 ***
 
@@ -48,7 +48,7 @@ At this time, most of the video tutorials are too out of date to be the first do
 01.  ☑️ `2024/12/25` [The Parameter](The-Parameter) ⭐
 01.  ☑️ `2025/08/19` [The Entity / Entity Common Parameters](The-Entity) ⭐
 01.  ✅ `2025/11/20` [Entity Types](Entity-Types) ⭐
-01.  🚧 `2025/01/21` [The System](The-System) ⭐
+01.  ✅ `2025/12/12` [The System](The-System) ⭐
 01.  ☑️ `2024/08/03` [The Sim Config](The-Sim-Config) ⭐
 01.  🚧 `2021/10/18` [The Entity Config](The-Entity-Config) ⭐
 01.  🚧 `2025/12/11` [Simulation Design](Sim-Design) ⭐
@@ -80,7 +80,7 @@ At this time, most of the video tutorials are too out of date to be the first do
 # Physics and Propagation
 **Explanations of the methods and implementations of our physics and propagation (dynamics integration) systems.**
 01.  ✅ `2025/12/08` [Entity Propagation](Entity-Propagation) ⭐
-01.  ☑️ `2024/03/18` [Timekeeping](Timekeeping)
+01.  🚧 `2024/03/18` [Timekeeping](Timekeeping)
 01.  ☑️ `2023/10/19` [ReferenceFrames](ReferenceFrames) ⭐
 
 # Use Cases
