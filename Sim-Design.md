@@ -5,6 +5,9 @@
 
 Written by Connor Jakubik
 
+> Prerequisites:
+> - All other pages in [Fundamentals section](Home#the-fundamentals)
+
 ---
 # Space Teams PRO Simulation Design
 This page provides design discussion about how a user can most effectively make use of the Space Teams features to model a variety of scenarios that may be difficult to develop as a from-scratch simulation. There are many design decisions we have taken in the core development of Space Teams that may introduce unfamiliar concepts for the simulation developer.
