@@ -144,25 +144,25 @@ We are using microseconds (1E-6 second) as our unit for timekeeping for time-poi
 ## Python
 
 ```python
-import SC_Compute_Server as sc
+import SC_Compute_Server as st
 
 # These are wrappers of the corresponding C++ functions above.
-sc.SimGlobals_SimClock_Freeze()
-sc.SimGlobals_SimClock_UnFreeze()
-sc.SimGlobals_SimClock_SetTimescale(timescale : float)
-sc.SimGlobals_SimClock_GetTimescale() -> float
-sc.SimGlobals_SimClock_GetTimeNow() -> sc.timestamp
+st.SimGlobals_SimClock_Freeze()
+st.SimGlobals_SimClock_UnFreeze()
+st.SimGlobals_SimClock_SetTimescale(timescale : float)
+st.SimGlobals_SimClock_GetTimescale() -> float
+st.SimGlobals_SimClock_GetTimeNow() -> st.timestamp
 # In Platform versions 0.16.0 and lower, ResetTo uses a conversion from 
 # a normal Python datetime object for the setClockTo argument, which
 # includes leapseconds and may include time zone changes! See below for more details.
-# In later Platform versions, the setClockTo argument is a sc.timestamp
-sc.SimGlobals_SimClock_ResetTo(setClockTo)
+# In later Platform versions, the setClockTo argument is a st.timestamp
+st.SimGlobals_SimClock_ResetTo(setClockTo)
 
-# sc.timestamp class
-sc.timestamp.from_datetime(datetime) -> sc.timestamp
-sc.timestamp.as_tai_string() -> string
-sc.timestamp.as_utc_string() -> string
-# You might also get a sc.timestamp from a parameter with "timestamp" type.
+# st.timestamp class
+st.timestamp.from_datetime(datetime) -> st.timestamp
+st.timestamp.as_tai_string() -> string
+st.timestamp.as_utc_string() -> string
+# You might also get a st.timestamp from a parameter with "timestamp" type.
 ```
 
 C++ Implementation of Python `SimGlobals_SimClock_ResetTo` in Platform Versions <= 0.16.0
