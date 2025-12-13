@@ -1,7 +1,7 @@
 | [The Fundamentals](Home#the-fundamentals) → The System |
 |------------------------------------|
 
-### Up to date for Platform 0.28.0.
+### Up to date for Platform 0.41.1
 
 Written by Connor Jakubik.
 
@@ -60,9 +60,9 @@ Each C++ System Instance gets its own thread, where the Compute_Server attempts 
 
 For writing simulation behavior in Python instead of C++, Space Teams includes a Python API library. This library encapsulates most of the functionality of the Compute_Server. The Python scripts that use it are 100% "normal" Python, as opposed to "embedded" python scripting where you can't install pip packages. We include a Python installer for a particular version (accessible in windows as .\sc_python.bat) alongside our application because we don't make prebuilt Python API versions for more than that one version. Python System scripts are spun off from the Compute_Server with special configuration options in order to connect to the running sim. The `st.connect_to_sim(sys.argv)` function is where the Python API starts a local copy of the simulation and connects.
 
-Python Systems have their `.py` file specified as `Source` instead of their DLL, and they do not use the `Frequency` parameter. Python systems are free to set up their own loop, use the loop of a UI library, just run through some scripts without a loop, or whatever the programmer desires. Exit the sim without stopping it by `sc.leave_sim()`, or stop the sim with `sc.stop_sim()`.
+Python Systems have their `.py` file specified as `Source` instead of their DLL, and they do not use the `Frequency` parameter. Python systems are free to set up their own loop, use the loop of a UI library, just run through some scripts without a loop, or whatever the programmer desires. Exit the sim without stopping it by `st.leave_sim()`, or stop the sim with `st.stop_sim()`.
 
-The Python API is as close as possible to the C++ API syntax. Instead of templates on param functions to identify the variable type of the param value, the first argument is `sc.VarType.something`.
+The Python API is as close as possible to the C++ API syntax. Instead of templates on param functions to identify the variable type of the param value, the first argument is `st.VarType.something`.
 
 ## Code Examples
 Take a look at how we make `packages/TestingTools/ParamWrangler.py`.
@@ -70,22 +70,32 @@ Take a look at how we make `packages/TestingTools/ParamWrangler.py`.
 
 # Order of Ops Guarantees
 
-**During a simulation, this is a timeline of events relevant to C++ Systems in the Compute_Server:**
-- `SimState::Loading`
-- C++ Systems are constructed by loading from DLLs.
-- Python System processes are started but will hang on `st.connect_to_sim()` until `SimState::Runtime` happens.
-- All Systems' `load()` functions get run.
-- `SimState::Lobby`
-- `SimState::Runtime`
-- All C++ Systems get put onto their own threads (special handling for Taskflows/TaskflowTasks).
-- **All subsequent bullet points can happen with no dependencies on order between System Instances (besides Taskflow specific stuff).**
-- All C++ Systems start `init()` in parallel at somewhat random time offset from each other.
-- `initPerEntity()` for each System.
-- `update()` then `updatePerEntity()` for each System, in a loop, with time calculations to try to maintain the given frequencies.
-- `SimState::Stopping`
-- Wait for an update/updatePerEntity loop to complete for each System.
-- `end()` for each System.
-- After all Systems `end()`, simulation program is allowed to terminate.
+**During a simulation, this is a timeline of events relevant to Systems in the Compute_Server:**
+  - SimState `Loading`
+    - Load the sim config as a starting point, independent of any other programs
+    - Python System processes are started but will hang on `st.connect_to_sim()` until `SimState::Runtime` happens.
+    - System `load()` functions are run
+  - `Lobby`
+    - Wait for other clients to finish connecting/loading, communicate and organize with other users (if applicable).
+  - `Sync`
+    - With a final user list known, enter a process where we ensure all clients are joined and warmed up before `Init`/`Running` SimState is made available.
+    - Some propagators such as SPICE start running in order to initialize the solar system environment
+    - (v0.41.2+) Python Systems `BeforeInit` delegate functions are run
+  - `Init`
+    - System `init()` then `initPerEntity()` functions are run in sequence, on a single thread
+    - (v0.41.2+) Python Systems `BeforeRuntime` delegate functions are run
+  - `Runtime`
+    - Timed updates begin. Physics starts moving.
+    - Normal UI interaction resumes
+    - Async Scheduler:
+      - System `update()` then `updatePerEntity()` are called in a loop on a unique thread per System or Taskflow, with time calculations to try to maintain the given frequencies with the OS scheduler.
+    - Deterministic Scheduler:
+      - System `update()` then `updatePerEntity()` are called in a single update thread, 
+    - Python Systems continue from `connect_to_sim()` call
+  - `Stopping`
+    - (If Async Scheduler) Wait for an update/updatePerEntity loop to complete for each System.
+    - `end()` for each System.
+    - After all Systems `end()`, Compute_Server program is allowed to terminate.
 
 If the program is terminated by other means such as a `Ctrl-C` in the terminal or through Task Manager, the program terminates immediately without finishing init/update stuff or calling the `end()` function.
 
@@ -94,6 +104,8 @@ If the program is terminated by other means such as a `Ctrl-C` in the terminal o
 # Events
 
 Space Teams has an Event feature to fill the gap of modeling individual events such as a button being pushed instead of constantly-updating effects such as gravity. An Event Listener can be added with an ID it's listening for from anywhere in the program, and Events that were dispatched from anywhere in the sim with that ID execute a lambda function "delegate" that was supplied when adding the Listener. Events are dispatched with a ParamMap "payload", which is supplied to any delegates it executes.
+
+The user must be careful when using Events to implement complex behavior, as they violate the design constraint of each C++ and Python System Instance having its own single thread. Event Listener delegate functions are ran immediately upon reception of the dispatched Event, and that code may cause multithreading issues if the data that is accessed by the delegate is also being accessed by the code that registered the delegate. In event listener delegates, using parameter data structures and features built on top of that like entity body-fixed frames are not going to cause exceptions or crashes, but they still might introduce issues like race conditions.
 
 ## Code Examples
 > Work in progress
