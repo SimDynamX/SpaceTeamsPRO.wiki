@@ -48,6 +48,8 @@ For writing simulation behavior in Python instead of C++, Space Teams includes a
 > Python System script processes are spun off from the Compute_Server process using `.\sc_python.bat` (for Windows) with special configuration options in order to connect to the running sim. The user can install more pip packages through `.\sc_python_pip.bat install ____`.
 
 # Timekeeping
+Main wiki page: [Timekeeping](Timekeeping)
+
 The Space Teams Platform has special requirements for timekeeping. During a multiuser simulation, it must be possible to:
 
 01. Change timescale to any value including zero and negative numbers.
