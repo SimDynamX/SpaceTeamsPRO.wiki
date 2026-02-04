@@ -1,7 +1,7 @@
 | [Simulation Development Workflow](Home#simulation-development-workflow) → Local Asset Git Repos |
 |------------------------------------|
 
-### Up to date for Platform 0.39.3
+### Up to date for Platform 0.44.1
 
 Written by Connor Jakubik
 
