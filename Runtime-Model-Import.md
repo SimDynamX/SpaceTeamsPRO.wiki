@@ -59,6 +59,12 @@ An example is provided below. The Space Teams material setup for this mesh is al
 
 ---
 
+# Using the interactive _Import 3D Model_ design tool
+Working as of v0.44.2.
+> NOTE: Written instructions are WIP.
+
+---
+
 # `Object_Loaded` Entity type parameters
 In the Entity with `"Type": "Object_Loaded"`, the `#Object_Loaded` param map holds the parameters that are used to import the mesh.
 
