@@ -21,6 +21,7 @@ These steps will need to be done in full for every newly downloaded Space Teams 
 01. Run the Prerequisites Installer for your OS
     01. Double Click on `SpaceCRAFT/FirstTimeSetup.bat`.
     01. If you get a "Modify Setup" screen with options to `Uninstall` or `Close`, click `Close`->`Yes`.
+    01. If this was your first time ever running our `FirstTimeSetup.bat` on this computer, run it a second time (workaround for a bug).
 01. Run the `SpaceCRAFT` application
     01. Double Click on `SpaceCRAFT/SpaceCRAFT.exe`.
 01. If you get an error mentioning `StackWalk`, it's ok to ignore (close the error popup).
