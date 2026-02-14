@@ -62,7 +62,9 @@ As of v0.44.2, the only ways to have the simulation not automatically continue f
 01. Ensure the `Code Type` is set to both `Native` and `Python (native) code`.
 01. `Attach`
 
-Now your debugger is attached to this Python System.
+Now your debugger is attached to this Python System. Here are some ways to start debugging:
+- Find your python file with `File`->`Open`->`File...`, then add a breakpoint.
+- Press the pause button, change the active `Thread` to `Main Thread`, and examine the Call Stack. Sometimes, this may be outside of your viewable code.
 
 # Extra Tips
 01. In Visual Studio, you can have a debugger attached to as many processes as you wish. This means you can have breakpoints in C++ and a number of Python Systems simultaneously.
