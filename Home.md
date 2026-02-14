@@ -69,6 +69,7 @@ At this time, most of the video tutorials are too out of date to be the first do
 01.  ☑️ `2024/11/11` [Python Developer Setup](Python-Developer-Setup)
 01.  ☑️ `2024/06/18` [Make a New Python System](Make-New-Python-System)
 01.  ✅ `2026/02/02` [Python API Docs](Python-API-Docs)
+01.  🚧 `2026/02/13` [Python System Debugging](Python-System-Debugging)
 
 ### C++
 01.  ☑️ `2025/03/29` [C++ Developer Setup](Cpp-Developer-Setup)
