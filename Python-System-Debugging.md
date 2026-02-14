@@ -59,7 +59,9 @@ As of v0.44.2, the only ways to have the simulation not automatically continue f
 01. Filter processes shown by typing `python.exe` in the top left field.
 01. There will be two processes for each Python System. You will probably need to expand the rightmost `Command Line` section of this window in order to see the name of the Python System.
 01. When you find the Python System you want to attach to, Select the version that has `Type` of `Python, x64`.
-01. Ensure the `Code Type` is set to both `Native` and `Python (native) code`.
+01. For Python code debugging, ensure the `Code Type` is set to both `Native` and `Python (native) code`.
+    > WIP this may be slightly wrong; try `Python (native) code` and `Python` instead if you see issues.
+    01. Mostly for core developers, but also if you have a reason to examine the C++ objects, instead maybe pick `Native` only.
 01. `Attach`
 
 Now your debugger is attached to this Python System. Here are some ways to start debugging:
