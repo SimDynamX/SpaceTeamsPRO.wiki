@@ -1,7 +1,7 @@
 | [Simulation Development Workflow](Home#simulation-development-workflow) → Logging & Error Handling |
 |------------------------------------|
 
-### Up to date for Platform 0.29.0
+### Up to date for Platform 0.44.2
 
 Written by Connor Jakubik
 
@@ -55,8 +55,9 @@ In the SpaceCRAFT Unreal Engine client, _Fatal_ errors are typically handled by 
 In the event of an unhandled exception, a GPU crash, or some other crash, the Unreal Crash Reporter comes up with a window that gives some information about the error that happened. There is an option to submit an error report here, but that **does not get sent to SimDynamX; it gets sent to Epic Games**. Instead, to report a bug to us, you will need to copy the error log output and include it in your report as mentioned above.
 
 ## C++ System / Compute_Server
-When an unhandled exception or other internal error occurs in a C++ System, unless the `-noCatchSystemExceptions` argument is passed directly to the `run_Server` executable, the exception is caught and printed by the Fatal log function. As of 0.28.0, operating system level crashes such as a Read Access Violation (segfault) are not handled as exceptions, and instead immediately terminate the program. Attaching a debugger program such as Visual Studio to the `run_Server.exe` process before starting a sim can help to diagnose this issue.
-> We are testing a change to allow handling these crashes as typical exceptions.
+When an unhandled exception or other internal error occurs in a C++ System, unless the `-noCatchSystemExceptions` argument is passed directly to the `run_Server` executable, the exception is caught and printed by the Fatal log function. Operating system level crashes such as a Read Access Violation (segfault) are not typically handled as exceptions, and instead immediately terminate the program. We have implemented Structured Exception Handling (SEH) in most areas of the run_Server process and Python API on Windows, which takes those crashes and turns them into exceptions.
+
+Attaching a debugger program such as Visual Studio to the `run_Server.exe` process before getting past the `Sync` state of the sim can help to diagnose a crash that happens without any logged message.
 
 ## Python System
 When an unhandled exception or other internal error happens in a Python System, the `custom_exception_handler` that is set up at the top of the Python System reroutes and prints the traceback and exception text to that Python System's log file. Additionally, the "normal" output of the Python System (`print()`) is rerouted to buffers in the main Compute_Server process (`run_Server`). In the event of a presumed crash on one of the Python Systems, this buffer is printed to the main log file. There are some edge cases where a Python System may exit immediately without logging, usually due to a complex error in async Python code created by the user.
