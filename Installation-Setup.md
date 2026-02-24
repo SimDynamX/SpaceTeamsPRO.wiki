@@ -12,7 +12,7 @@ Also available in video form: https://youtu.be/l_yKOjeK99c?si=HsZtgHIrrev3sozX
 These steps will need to be done in full for every newly downloaded Space Teams release.
 
 01. Ensure you've made an account on [spaceteamspro.com](https://www.spaceteamspro.com/).
-01. Download the `.zip` file of the latest version of SpaceTeamsPro.
+01. Download the `.zip` file of the latest version of SpaceTeamsPRO.
     01. This is available on [spaceteamspro.com](https://www.spaceteamspro.com/) after making an account.
     01. If the download fails, follow workaround steps here: https://github.com/SimDynamX/SpaceTeamsPRO/issues/171#issuecomment-3947858994
     01. Some customers working directly with SimDynamX may be given access to special versions, which will differ from the version on [spaceteamspro.com](https://www.spaceteamspro.com/).
