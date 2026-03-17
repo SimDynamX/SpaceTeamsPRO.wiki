@@ -13,7 +13,7 @@
 > TODO
 
 ### Link to PDF
-[IEEE_2024_Aerospace___Asynchronous_Multiphysics.pdf](https://github.com/SimDynamX/SpaceTeamsPro/blob/main/readmeFiles/IEEE_2024_Aerospace___Asynchronous_Multiphysics.pdf)
+> TODO
 
 ### Link to online listing
 > TODO
