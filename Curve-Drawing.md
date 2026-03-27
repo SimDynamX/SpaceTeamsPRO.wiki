@@ -53,7 +53,7 @@ Note that the specific names vary by implementation language.
 - Header File: `Visualization/CurveDrawing.h`
 - Namespace: `spaceteams::vis::curves`
     - Key Members of This Namespace
-        - `params::CurveInitParams`
+        - `params::InitParams`
         - `DrawCurve()`
         - `SetPoints()`
         - `GetPoints()`
@@ -62,7 +62,7 @@ Note that the specific names vary by implementation language.
 Inclusion of `Visualization/CurveDrawing.h` is the minimum amount of work required to use curves.
 With this,
 there are several options for curve drawing through the multiple overloads of `DrawCurve()` which use:
-1. `params::CurveInitParams` struct usage
+1. `params::InitParams` struct usage
 2. A `spaceteams::SimGlobals::AddEntityFromConfig()`-like interface
 3. Verbose positional arguments
 
@@ -96,7 +96,7 @@ SC_EntityRef earth;
 Finally, a call to `DrawCurve()`.
 This uses the preferrable first method.
 ```cpp
-params::CurveInitParams initParams;
+params::InitParams initParams;
 initParams.OriginEntity = earth;
 initParams.Points = points;
 initParams.Closed = true;
