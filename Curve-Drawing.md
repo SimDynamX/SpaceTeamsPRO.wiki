@@ -11,6 +11,17 @@ and share the location and orientation of the entity that represents their origi
 This means that you can represent an orbit defined in the Earth Centered Inertial frame
 by placing the curve entity at origin of the Earth Centered Inertial entity found in many Solar System simulations, for example.
 
+## Contents
+- [Curve Parameters](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Curve-Drawing#curve-parameters)
+- [C++](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Curve-Drawing#c)
+    - [At a Glance](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Curve-Drawing#at-a-glance)
+    - [Detailed Explanation](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Curve-Drawing#detailed-explanation)
+    - [Example](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Curve-Drawing#example)
+- [Python](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Curve-Drawing#Python)
+    - [At a Glance](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Curve-Drawing#at-a-glance-1)
+    - [Detailed Explanation](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Curve-Drawing#detailed-explanation-1)
+    - [Example](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Curve-Drawing#example-1)
+
 ## Curve Parameters
 Note that the specific names vary by implementation language.
 - AutoUpdates
@@ -19,7 +30,7 @@ Note that the specific names vary by implementation language.
     - Defaults to true.
 - Closed
     - Boolean
-    - Whether or not the curve closes in on itself.
+    - Whether or not the curve closes in on itself. When true, the first and last points are connected in a curve
     - Defaults to false.
 - Color
     - DoubleV4
@@ -102,12 +113,12 @@ Initialization with points is offered for convenience.
     - `GetPoints()`
 
 ### Detailed Explanation
-Python conveniently allows for passage of named arguments with no set order through keyword arguments.
+Python conveniently allows for passage of named arguments, with no set order, through keyword arguments.
 A call to `DrawCurve()` still returns an entity representing the curves,
 and the regular routines of getting and setting points still exist.
 
 ### Example
-Consider an orbit about the non-inertial Earth-centered, Earth-fixed frame.
+Consider an orbit about the Earth in a non-inertial Earth-centered, Earth-fixed frame.
 These code snippets,
 working off of the Python system template,
 demonstrate how to achieve this result.
@@ -117,7 +128,7 @@ and the points of some craft about it, expressed in the same non-inertial basis 
 Implementation details are intentionally left vague, again.
 ```py
 earth: st.Entity
-points: list[np.array] # in km
+points: list[np.array] = [ ] # in km
 ```
 
 Curve drawing is now simply done:
