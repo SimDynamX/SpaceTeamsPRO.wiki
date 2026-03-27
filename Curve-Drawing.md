@@ -139,7 +139,7 @@ Curve drawing is now simply done:
 ```py
 curve = st.vis.curves.DrawCurve(
     earth,
-    color = [0.0, 0.0, 255.0, 1.0],
+    color = [0.0, 0.0, 1.0, 1.0],
     closed = True,
     points = points)
 ```
