@@ -21,6 +21,7 @@ by placing the curve entity at origin of the Earth Centered Inertial entity foun
     - [At a Glance](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Curve-Drawing#at-a-glance-1)
     - [Detailed Explanation](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Curve-Drawing#detailed-explanation-1)
     - [Example](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Curve-Drawing#example-1)
+- [Result of Examples](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Curve-Drawing#result-of-examples)
 
 ## Curve Parameters
 Note that the specific names vary by implementation language.
@@ -39,6 +40,9 @@ Note that the specific names vary by implementation language.
 - OriginEntity
     - EntityRef
     - The entity that represents the curve's origin.
+- Points
+    - Array of DoubleV3
+    - The points to plot, in kilometers.
 - RequiresUpdate
     - Boolean
     - Whether or not the curve should redraw itself.
@@ -149,4 +153,4 @@ You can additionally make calls to `SetPoints()` and `GetPoints()`
 to set and get points to draw as desired.
 
 ## Result of Examples
-<img width="1922" height="1080" alt="blue_orbit" src="https://github.com/user-attachments/assets/993aa1b6-a29e-4abb-a406-04fe79798ad8" />
+![Blue orbit about the Earth](https://github.com/user-attachments/assets/993aa1b6-a29e-4abb-a406-04fe79798ad8)
