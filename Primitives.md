@@ -10,6 +10,21 @@ When created,
 they exist in the simulation as an entity and are able to be manipulated
 through the typical entity-specific means.
 
+## Contents
+- [Types](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Primitives#primitive-types)
+- [Parameters](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Primitives#primitive-parameters)
+    - [Common](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Primitives#common)
+    - [Shape-Specific](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Primitives#shape-specific)
+- [C++](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Primitives#c)
+    - [At a Glance](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Primitives#at-a-glance)
+    - [Detailed Explanation](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Primitives#detailed-explanation)
+    - [Example](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Primitives#example)
+- [Python](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Primitives#Python)
+    - [At a Glance](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Primitives#at-a-glance-1)
+    - [Detailed Explanation](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Primitives#detailed-explanation-1)
+    - [Example](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Primitives#example-1)
+- [Result of Examples](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Primitives#result-of-examples)
+
 ## Primitive Types
 1. Boxes
 2. Spheres
@@ -26,7 +41,7 @@ Note that the specific names vary by implementation language.
     - Defaults to opaque red: `(255, 0, 0, 1)`.
 - Fidelity
     - Integer
-    - The fidelity of the box.
+    - Unitless number that affects the quality of the primitive. Affects the smoothness of curved objects, for example.
     - Defaults to 32.
 
 ### Shape-Specific
@@ -116,4 +131,4 @@ sphere.setLocation(st.frames.FramedLoc([0, 0, 0], mci))
 ```
 
 ## Example Result
-![Translucent reen sphere enveloping the Moon](https://github.com/user-attachments/assets/a3742570-3fff-4a45-a0a4-b3de7895c360)
+![Translucent green sphere enveloping the Moon](https://github.com/user-attachments/assets/a3742570-3fff-4a45-a0a4-b3de7895c360)
