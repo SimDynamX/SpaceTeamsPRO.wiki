@@ -14,11 +14,11 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
+01. `2026/03/26` [Curve Drawing](Curve-Drawing)
+01. `2026/03/26` [Primitives](Primitives)
 01. `2026/02/13` [Python System Debugging](Python-System-Debugging)
 01. `2026/02/13` [Logging & Error Handling](Logging-Error-Handling)
 01. `2026/02/02` [Python API Docs](Python-API-Docs)
-01. `2025/12/12` [The System](The-System)
-01. `2025/12/11` [Simulation Design](Sim-Design)
 
 ***
 
@@ -83,6 +83,11 @@ At this time, most of the video tutorials are too out of date to be the first do
 01.  ✅ `2025/12/08` [Entity Propagation](Entity-Propagation) ⭐
 01.  🚧 `2024/03/18` [Timekeeping](Timekeeping)
 01.  ☑️ `2023/10/19` [ReferenceFrames](ReferenceFrames) ⭐
+
+# Visualization
+**Information and explanation on various visualizers present to users of Space Teams PRO's graphical client.**
+01.  ✅ `2026/03/26` [Curve Drawing](Curve-Drawing)
+01.  ✅ `2026/03/26` [Primitives](Primitives)
 
 # Use Cases
 **Explaining STP's capabilities and template projects for specific use cases.**
