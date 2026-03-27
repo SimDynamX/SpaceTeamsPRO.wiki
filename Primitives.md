@@ -77,8 +77,8 @@ Note that the specific names vary by implementation language.
 `Visualization/Primitives.h` is the easiest way to gain access to primitives alone.
 To create a primitive,
 use one of the overloads of `CreatePrimitive()` that use:
-1. A `spaceteams::SimGlobals::AddEntityFromConfig()`-like interface
-2. A primitive-specific parameters struct
+1. A primitive-specific parameters struct
+2. A `spaceteams::SimGlobals::AddEntityFromConfig()`-like interface
 
 Once created,
 the standard parameter modification operations for entities can be performed on primitives.
