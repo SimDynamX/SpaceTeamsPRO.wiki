@@ -9,6 +9,8 @@ Also available in video form: https://youtu.be/l_yKOjeK99c?si=HsZtgHIrrev3sozX
 
 ---
 
+> NOTE: We are in the testing phase of our Launchpad installer application. There are several issues that a user will probably encounter when using Launchpad at the moment. The .zip download will continue to work, and we'll make an announcement when the Launchpad installer is ready to use.
+
 These steps will need to be done in full for every newly downloaded Space Teams release.
 
 01. Ensure you've made an account on [spaceteamspro.com](https://www.spaceteamspro.com/).
