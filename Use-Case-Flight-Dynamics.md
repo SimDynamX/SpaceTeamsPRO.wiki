@@ -1,7 +1,7 @@
 | [Use Cases](Home#use-cases) → Flight Dynamics |
 |------------------------------------|
 
-### Up to date for Platform 0.30.0.
+### Up to date for Platform 0.46.2.
 
 Written by Connor Jakubik.
 
