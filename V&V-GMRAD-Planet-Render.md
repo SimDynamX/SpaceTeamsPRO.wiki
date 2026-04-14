@@ -47,7 +47,6 @@ Some of the functionality in this page is developed open-source in the [stp-plan
       - Accurate down to sub-pixel alignment.
       - > TODO details of quad subsets stuff.
       - It's very complex, so there's still the possibility that something is wrong in this code.
-    - (currently unused) Hand-added shifting ("false northing / easting" IIRC) by certain amount of meters on the geotransform.
 01. DataBand GetGrid / GetGradient
     - All integer math; pretty much impossible to mess up without seeing large discrepancies.
     - _GetGradient SampleAtPoint for outside-of-side points might not be correct for UV nonlinearity discontinuity, slightly warping gradient values on the absolute edge of a side._
