@@ -19,7 +19,6 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01. `2026/03/26` [Primitives](Primitives)
 01. `2026/02/13` [Python System Debugging](Python-System-Debugging)
 01. `2026/02/13` [Logging & Error Handling](Logging-Error-Handling)
-01. `2026/02/02` [Python API Docs](Python-API-Docs)
 
 ***
 
