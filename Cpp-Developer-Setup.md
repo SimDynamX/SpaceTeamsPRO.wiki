@@ -247,6 +247,9 @@ General process for adding or modifying C++ behavior in a Space Teams simulation
 3. `Build`->`Build All`
 4. If desired, a sim can be started from the debugger by modifying a Debug Configuration (right-click `run_Server.exe` -> `Open Debug and Launch Settings`) to specify the sim, and clicking the green play button.
     * System C++ code can be debugged normally, with breakpoints, value inspection, profiling, etc.
+    * Especially when using the `-noCatchSystemExceptions` command line argument, you may need to enable breaking on more than the default set of C++ Exceptions in the Visual Studio debugger in order to be guided to the actual stack of the exception. The settings for this are in Break When Thrown in the `Exception Settings` window.
+        <img width="703" height="407" alt="image" src="https://github.com/user-attachments/assets/bf8693a1-d17d-4574-961c-6e9cfe12e47c" />
+
 5. It should be possible to debug any Compute_Server run_Server.exe instance that was started from the `SpaceCRAFT` unreal client as well:
     * Start a sim in SpaceCRAFT. Optionally, alt-tab back to the VS window when the UI for picking a role is showing.
         * While the role picking UI is showing, the Compute_Server is started but still in `SimState: Lobby`. This means no `init` or `update` functions have been called on C++ Systems, and Python Systems are still stuck inside `st.connect_to_sim()`. This can be useful to allow attaching the debugger before the `init()` function runs.
