@@ -14,6 +14,7 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
+01. `2026/05/25` [C++ Developer Setup](Cpp-Developer-Setup)
 01. `2026/03/26` [Curve Drawing](Curve-Drawing)
 01. `2026/03/26` [Primitives](Primitives)
 01. `2026/02/13` [Python System Debugging](Python-System-Debugging)
@@ -72,7 +73,7 @@ At this time, most of the video tutorials are too out of date to be the first do
 01.  ✅ `2026/02/13` [Python System Debugging](Python-System-Debugging)
 
 ### C++
-01.  ☑️ `2025/03/29` [C++ Developer Setup](Cpp-Developer-Setup)
+01.  ✅ `2026/05/25` [C++ Developer Setup](Cpp-Developer-Setup)
 01.  ❌ `2024/00/00` [C++ API Docs](Cpp-API-Docs)
 
 ### Dataset APIs
