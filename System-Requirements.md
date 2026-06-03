@@ -86,7 +86,8 @@ Arbitrarily chose 2021 time-of-release for listed hardware to match a majority o
 
 ## Compatibility _(Compute_Server / Python API Only)_
 
-> NOTE: We are not yet releasing STPro (even just the Compute_Server portion) for platforms besides Windows. We have Linux and MacOS working internally; please post an Issue if you would like to request a release on a different OS or CPU architecture (without the graphics / interaction client; only Compute_Server / Python API).
+> [!NOTE]
+> We are not yet releasing STPro (even just the Compute_Server portion) for platforms besides Windows. We have Linux and MacOS working internally; please post an Issue if you would like to request a release on a different OS or CPU architecture (without the graphics / interaction client; only Compute_Server / Python API).
 
 |     Component    |       Requirement       |
 |------------------|:------------------:|
