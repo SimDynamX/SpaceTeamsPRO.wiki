@@ -5,7 +5,7 @@
 
 Written by Connor Jakubik
 
-Also available in video form: https://youtu.be/l_yKOjeK99c?si=HsZtgHIrrev3sozX
+Also available in video form (OUTDATED): https://youtu.be/l_yKOjeK99c?si=HsZtgHIrrev3sozX
 
 ---
 
