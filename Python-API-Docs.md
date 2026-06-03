@@ -24,5 +24,7 @@ We took most of the functionality that is available to sim developers in C++ and
 | timestamp | sc_tai_time | st.timestamp (has `.as_datetime()` function) |
 | duration | sc_duration | datetime.timedelta |
 
-# NOTE: The Python API docs currently do not include functions from the submodules such as `file_io`, `SimGlobals`, etc. We are working on a fix to our documentation generator. https://github.com/SimDynamX/SpaceTeamsPRO/issues/103
+
+> [!Warning]
+> # NOTE: The Python API docs currently do not include functions from the submodules such as `file_io`, `SimGlobals`, etc. We are working on a fix to our documentation generator. https://github.com/SimDynamX/SpaceTeamsPRO/issues/103
 # Link to Python API Documentation: https://simdynamx.github.io/SC_PythonAPI_documentation/spaceteams/SC_Compute_Server.html
