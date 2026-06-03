@@ -14,11 +14,11 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
+01. `2026/06/03` [Installation & Setup](Installation-Setup)
 01. `2026/05/25` [C++ Developer Setup](Cpp-Developer-Setup)
 01. `2026/03/26` [Curve Drawing](Curve-Drawing)
 01. `2026/03/26` [Primitives](Primitives)
 01. `2026/02/13` [Python System Debugging](Python-System-Debugging)
-01. `2026/02/13` [Logging & Error Handling](Logging-Error-Handling)
 
 ***
 
@@ -37,18 +37,18 @@ At this time, most of the video tutorials are too out of date to be the first do
 ### ~~[Link to Video Tutorials](https://youtube.com/playlist?list=PLV9n3IHgy_dSeCxDTIylxtgIZdH4Ybdsu&si=RT1WyOikx9cuVDvj)~~
 
 # Installing Space Teams
-01.  ✅ `2025/10/14` [System Requirements](System-Requirements)
-01.  ☑️ `2024/01/30` [Installation & Setup](Installation-Setup) ⭐
+01.  ☑️ `2025/10/14` [System Requirements](System-Requirements)
+01.  ✅ `2026/06/03` [Installation & Setup](Installation-Setup) ⭐
 01.  ☑️ `2025/07/19` [Starting your First Sim](Starting-your-First-Sim) ⭐
 
 # The Fundamentals
 **Explanation of the building blocks of a Space Teams Platform simulation.**
 01.  ☑️ `2024/11/11` [How to Start a Sim](How-To-Start-a-Sim) ⭐
-01.  ✅ `2025/12/11` [Space Teams Platform Simulation Structure](Sim-Structure) ⭐
+01.  ☑️ `2025/12/11` [Space Teams Platform Simulation Structure](Sim-Structure) ⭐
 01.  ☑️ `2024/12/25` [The Parameter](The-Parameter) ⭐
 01.  ☑️ `2025/08/19` [The Entity / Entity Common Parameters](The-Entity) ⭐
-01.  ✅ `2025/11/20` [Entity Types](Entity-Types) ⭐
-01.  ✅ `2025/12/12` [The System](The-System) ⭐
+01.  ☑️ `2025/11/20` [Entity Types](Entity-Types) ⭐
+01.  ☑️ `2025/12/12` [The System](The-System) ⭐
 01.  ☑️ `2024/08/03` [The Sim Config](The-Sim-Config) ⭐
 01.  🚧 `2021/10/18` [The Entity Config](The-Entity-Config) ⭐
 01.  🚧 `2025/12/11` [Simulation Design](Sim-Design)
@@ -56,10 +56,10 @@ At this time, most of the video tutorials are too out of date to be the first do
 # Simulation Development Workflow
 ### 0. **FAQ:** Issues marked [question](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=label%3Aquestion+) and [FAQ](https://github.com/SimDynamX/SpaceTeamsPro/issues?q=+label%3AFAQ+)
 ### Setup
-01.  ✅ `2025/10/06` [Local Asset Git Repos](Asset-Git-Repos) ⭐
+01.  ☑️ `2025/10/06` [Local Asset Git Repos](Asset-Git-Repos) ⭐
 
 ### General
-01.  ✅ `2026/02/13` [Logging & Error Handling](Logging-Error-Handling) ⭐
+01.  ☑️ `2026/02/13` [Logging & Error Handling](Logging-Error-Handling) ⭐
 01.  ❌ `2023/00/00` [Making Sim Configs](Making-Sim-Configs) ⭐
 01.  🚧 `2024/03/27` [Sim Config Editor](Sim-Config-Editor) ⭐
 01.  ☑️ `2025/08/01` [Importing 3D Models](Runtime-Model-Import)
@@ -68,8 +68,8 @@ At this time, most of the video tutorials are too out of date to be the first do
 ### Python
 01.  ☑️ `2024/11/11` [Python Developer Setup](Python-Developer-Setup)
 01.  ☑️ `2024/06/18` [Make a New Python System](Make-New-Python-System)
-01.  ✅ `2026/02/02` [Python API Docs](Python-API-Docs)
-01.  ✅ `2026/02/13` [Python System Debugging](Python-System-Debugging)
+01.  ☑️ `2026/02/02` [Python API Docs](Python-API-Docs)
+01.  ☑️ `2026/02/13` [Python System Debugging](Python-System-Debugging)
 
 ### C++
 01.  ✅ `2026/05/25` [C++ Developer Setup](Cpp-Developer-Setup)
@@ -80,7 +80,7 @@ At this time, most of the video tutorials are too out of date to be the first do
 
 # Physics and Propagation
 **Explanations of the methods and implementations of our physics and propagation (dynamics integration) systems.**
-01.  ✅ `2025/12/08` [Entity Propagation](Entity-Propagation) ⭐
+01.  ☑️ `2025/12/08` [Entity Propagation](Entity-Propagation) ⭐
 01.  🚧 `2024/03/18` [Timekeeping](Timekeeping)
 01.  ☑️ `2023/10/19` [ReferenceFrames](ReferenceFrames) ⭐
 
@@ -110,7 +110,7 @@ At this time, most of the video tutorials are too out of date to be the first do
 **Documentation and links to publications which explain the accuracy of our modeling and our methods for verification/validation.**
 01. ❌ `2025/00/00` [Rigid-Body Propagation](V&V-Rigid-Body-Propagation)
 01. ❌ `2025/00/00` [High Fidelity Gravity Anomaly](V&V-Gravity-Anomaly)
-01. ✅ `2025/10/10` [GMRAD Planet Rendering](V&V-GMRAD-Planet-Render)
+01. ☑️ `2025/10/10` [GMRAD Planet Rendering](V&V-GMRAD-Planet-Render)
 
 # Publications / Theses
 **Various papers that describe or use Space Teams presented at technical conferences by ASTRO Lab & SimDynamX employees.** Ordered most to least recent. Up to date as of `2025/02/01`.
