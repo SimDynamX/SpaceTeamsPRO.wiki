@@ -49,7 +49,7 @@ Also available in video form (OUTDATED): https://youtu.be/l_yKOjeK99c?si=HsZtgHI
 01. You should now be presented with a login screen; follow instructions on screen.
 
 ## Updating Space Teams PRO
-Note that as of v0.49.2, our Update function on Launchpad is currently broken. Installing a fresh version and deleting the old version is recommended.
+> Note that as of v0.49.2, our Update function on Launchpad is currently broken. Installing a fresh version and deleting the old version is recommended.
 01. If you made modifications to the files in the installation directory (as opposed to the Local Assets directory), consider NOT deleting the old version until you are sure your modifications have been copied over and work on a fresh version.
 01. Follow the `Install a version of Space Teams PRO` instructions above to install another version of STP.
 01. Optionally delete the old STP
