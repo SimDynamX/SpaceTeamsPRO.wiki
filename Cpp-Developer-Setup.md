@@ -173,7 +173,8 @@ Run these commands in Terminal:
     * More details for command line args in [the How To Start a Sim wiki page](How-To-Start-a-Sim#3-starting-the-compute_server-by-itself).
 
 ## b) (WHEN NOT USING VISUAL STUDIO)
-> NOTE: non-Visual-Studio user release compiling is not as regularly tested as the Visual Studio approach. Please make an Issue if you encounter problems with the setup and build with this alternative approach.
+> [!WARNING]
+> Non-Visual-Studio user release compiling is not as regularly tested as the Visual Studio approach. Please make an Issue if you encounter problems with the setup and build with this alternative approach.
 
 1. Run CMake configuration
 
