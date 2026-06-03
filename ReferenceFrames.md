@@ -108,7 +108,8 @@ These are the main way one should be interfacing with Entity dynamics. Using the
 
 The return value of the `get_` functions are of type `FramedLoc`, `FramedLocVel`, `FramedLocVelAcc`, `FramedRot`, `FramedAngVel`, or `FramedAngAcc`. These classes contain a meaningful "state value" (from the dynamics term State Vector) for the body by storing a vector value and a "with-respect-to" frame. To _express_ a state value as a 3-vector (or DCM), you need to use the `.WRT(some_frame)` to specify a which frame to transform the state value to. This transformation within `WRT()` is where the actual frame transformations happen, which take into account transport theorem (which is why for Acceleration we require a known Location and Velocity as well). The output of `.WRT()` is a `FramedVector`, which holds a vector quantity and a frame which has no remaining physical significance other than the orientation of its coordinate basis. To get a vector quantity out of a `FramedVector`, use the `ExprIn(some_frame)` function. This function only rotates the vector quantity to use a different coordinate basis (the directions of the x,y,z unit vectors).
 
-> TODO: 
+> [!WARNING]
+> Documentation TODO: 
 > - describe differences between `.WRT()`, `.loc_WRT()`/`.vel_WRT()`/`.acc_WRT()`, and how angular forms of this don't need Transport Theorem.
 > - Python API
 
