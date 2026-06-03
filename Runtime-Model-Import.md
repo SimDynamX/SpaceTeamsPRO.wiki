@@ -11,8 +11,8 @@ Written by Connor Jakubik and Alex Sein
 ---
 # Importing 3D Models
 Space Teams provides a 3D Model and Texture import functionality to allow users to use their own CAD and graphics work in their sims. The entity type `Object_Loaded` is used to create an entity with an imported mesh as its body. As of v0.28.0, only the GLTF format is supported (both .glb and .gltf).
-
-> NOTE: The previous method of model import was the `Entity_Loaded_BP` `BP`-type entity. `Object_Loaded` is an improved replacement that takes in the same models, with somewhat different parameter layout.
+> [!NOTE]
+> The previous method of model import was the `Entity_Loaded_BP` `BP`-type entity. `Object_Loaded` is an improved replacement that takes in the same models, with somewhat different parameter layout.
 
 ## Core library of materials
 | Name | 
@@ -47,7 +47,8 @@ An example is provided below. The Space Teams material setup for this mesh is al
 ![image](https://github.com/user-attachments/assets/b2b8a87c-df65-45ed-b15c-e68172048ca7)
 
 2. The recommended export settings are: 
-> WARNING: As of v0.30.0, the rotation of imported meshes seems to act like this:
+> [!WARNING]
+> As of v0.30.0, the rotation of imported meshes seems to act like this:
 > - `+Y Up` true: Mesh is rotated 90 degrees around X axis compared to expected pose based on Blender view.
 > - `+Y Up` false: Mesh is rotated 180 degrees around X axis compared to expected pose based on Blender view. From this, you can use the `RotateX` parameter to add an additional rotation to the mesh to compensate.
 > Further testing, fixes, and documentation will be done soon.
@@ -61,7 +62,8 @@ An example is provided below. The Space Teams material setup for this mesh is al
 
 # Using the interactive _Import 3D Model_ design tool
 Working as of v0.44.2.
-> NOTE: Written instructions are WIP.
+> [!WARNING]
+> Written instructions are WIP.
 
 ---
 
