@@ -243,8 +243,8 @@ General process for adding or modifying C++ behavior in a Space Teams simulation
 > WORK IN PROGRESS
 
 1. Modify C++ code in a System in the `/packages` dir.
-    > [!NOTE]
-    > We are still (as of v0.49.2) working on support for C++ Systems whose source code is kept in the user assets dir.
+> [!NOTE]
+> We are still (as of v0.49.2) working on support for C++ Systems whose source code is kept in the user assets dir.
 
 2. If any Systems were added or removed, `Project`->`Configure SC_Server` to refresh the CMake.
 3. `Build`->`Build All`
