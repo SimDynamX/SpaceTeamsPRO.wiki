@@ -88,10 +88,11 @@ For example, here is how to reference a Python System that is in a user-assets r
 ## Referencing files here from code
 You can access it with `spaceteams::path_utils::GetLocalAssetsDir()`/`st.path_utils.GetLocalAssetsDir()` (c++/python).
 
-### Note: The other folders in /STPro have these purposes:
-- Config: Configuration files for user-specific settings
-  - `GetLocalConfigDir()`
-- Output: Default folder for sim output files
-  - `GetLocalOutputDir()`
-- Versions: ST-version-specific install cache directory, which holds a separate Python venv and other files
-  - `GetVersionInstallCacheDir()`
+> [!NOTE]
+> ### The other folders in /STPro have these purposes:
+> - Config: Configuration files for user-specific settings
+>   - `GetLocalConfigDir()`
+> - Output: Default folder for sim output files
+>   - `GetLocalOutputDir()`
+> - Versions: ST-version-specific install cache directory, which holds a separate Python venv and other files
+>   - `GetVersionInstallCacheDir()`
