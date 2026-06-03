@@ -26,6 +26,7 @@ Also available in video form: https://youtu.be/l_yKOjeK99c?si=HsZtgHIrrev3sozX
         01. The default Users/Public folder will typically not require Admin permissions to install or run STP.
     01. Click `Install`
         01. If you close the installer program without having cancelled or completed the install, there is a risk of leaving the program part-installed. Please contact support@simdynamx.com if you find yourself unable to install a STP release.
+        01. Progress information should show on-screen.
 01. Alternative .zip download
     > 01. Download the `.zip` file of the latest version of SpaceTeamsPRO.
     >     01. This is available on [spaceteamspro.com](https://www.spaceteamspro.com/) after making an account.
@@ -46,6 +47,16 @@ Also available in video form: https://youtu.be/l_yKOjeK99c?si=HsZtgHIrrev3sozX
     01. If you get a Windows Defender SmartScreen "Windows protected your PC" popup, click `More Info`, then `Run anyway`.
     01. If you get a "Windows Firewall has blocked some features of this program" alert for letting Space Teams' connection to our servers through your firewall, press `Allow access`.
 01. You should now be presented with a login screen; follow instructions on screen.
+
+## Updating Space Teams PRO
+Note that as of v0.49.2, our Update function on Launchpad is currently broken. Installing a fresh version and deleting the old version is recommended.
+01. If you made modifications to the files in the installation directory (as opposed to the Local Assets directory), consider NOT deleting the old version until you are sure your modifications have been copied over and work on a fresh version.
+01. Follow the `Install a version of Space Teams PRO` instructions above to install another version of STP.
+01. Optionally delete the old STP
+    01. Click the gear (settings) icon on the Installed Profile you would like to delete.
+    01. Click `Delete Installation` and confirm.
+    01. Wait for a few seconds to a few minutes depending on your disk speed.
+
 
 ## Next Steps
 - Do the [Starting your First Sim](Starting-your-First-Sim) tutorial.
