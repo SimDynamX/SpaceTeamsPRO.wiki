@@ -24,7 +24,7 @@ We hope to support Linux and MacOS for the full STPro application at some point,
 
 |     Component    |       Size       |
 |------------------|:------------------:|
-| Space Teams Pro Downloaded .zip | 32 GB |
+| Space Teams Pro Downloaded .zip (or temp download Launchpad files) | 32 GB |
 | STPro Core Assets | 13 GB |
 | Planet Data | 55 GB |
 | Compiler/Development Tools for Systems | ~5 GB |
