@@ -16,10 +16,27 @@ This page provides design discussion about how a user can most effectively make 
 
 # 1. Time control and sim evolution through time
 - Interfacing with start process in C++ Systems and Python Systems
+  - There is a structured startup process during a Space Teams simulation. Each process goes through a set of SimStates.
+  - Loading
+    - C++ System::load() (each System in sequence)
+  - Lobby
+  - Sync
+    - Python BeforeInit()
+  - Init
+    - C++ init() (each System in sequence)
+    - Python BeforeRuntime()
+  - Runtime
+    - C++ update() (asynchronous when applicable)
+    - Python continues on from `st.connect_to_sim()`
+  - Stopping
+    - **WARNING: As of v0.50.0, sim stopping is not yet guaranteed to run the various on-stop functions**
+    - C++ end() (asynchronous when applicable)
+    - Python program is _terminated immediately_, usually with a message in the log that says the sim stopped. As of v0.50.0, sometimes this stop process is mistaken by the error-handling code as a crash.
 - C++ Init and update functions and their time guarantees
   - Taskflow
 - How to use context sim-time
 - Python time considerations
+  - At the moment (v0.50.0), there is no scheduler available for Python Systems.
 - Purposes of Async vs Deterministic scheduler
 - Custom sim time control (Runtime_ForTime)
 > WIP
