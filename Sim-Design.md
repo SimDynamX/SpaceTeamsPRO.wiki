@@ -1,7 +1,7 @@
 | [The Fundamentals](Home#the-fundamentals) → Simulation Design |
 |------------------------------------|
 
-### Up to date for Platform 0.41.1
+### Up to date for Platform 0.50.0
 
 Written by Connor Jakubik
 
