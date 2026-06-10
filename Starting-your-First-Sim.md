@@ -1,7 +1,7 @@
 | [Installing Space Teams](Home#installing-space-teams) → Starting your First Sim |
 |------------------------------------|
 
-### Up to date for Platform 0.35.1
+### Up to date for Platform 0.50.0
 
 Written by Connor Jakubik
 
@@ -68,6 +68,7 @@ Post screenshots in the [Discussions section](https://github.com/SimDynamX/Space
   - Hawaii
   - San Francisco
   - Big Bend
+  - Kennedy Space Center
 - Look at the Earth city lights at nighttime 
   - The EV button with the crescent moon icon sets proper Earth nighttime exposure
 - Watch the sun set over the mountains
