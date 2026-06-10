@@ -23,6 +23,7 @@ This guide will take you through the process to start the Solar System Explorer 
 01. Click `Demos` on the left panel.
 01. Click on `Solar System Explorer`.
 01. Click `Start Demo` in the bottom right.
+01. Select the `Start in Earth Orbit` role, and start the sim
 
 After some loading time, you should see the Earth from above, exactly how it should look if you were in space right now (besides the cloud coverage). The screen may be black if the sun is on the other side of the Earth. The entire solar system is explorable in this demo.
 
