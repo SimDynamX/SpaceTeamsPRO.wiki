@@ -39,7 +39,6 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 <!-- Adding Pawns -->
 <!-- Configuring Physics -->
 
-<!-- May re-label Programming Fundamentals -->
 <a name="the-fundamentals"></a>
 # Programming Fundamentals
 **Explanation of the building blocks of a Space Teams Platform simulation.**
