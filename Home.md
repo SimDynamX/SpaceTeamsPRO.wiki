@@ -33,9 +33,17 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01.  ✅ `2026/06/03` [Installation & Setup](Installation-Setup) ⭐
 01.  ✅ `2026/06/10` [Starting your First Sim](Starting-your-First-Sim) ⭐
 
-# The Fundamentals
+<!-- Add section Sim Creation Fundamentals -->
+<!-- Making a New Sim - New Sim Wizard -->
+<!-- Adding Entities -->
+<!-- Adding Pawns -->
+<!-- Configuring Physics -->
+
+<!-- May re-label Programming Fundamentals -->
+<a name="the-fundamentals"></a>
+# Programming Fundamentals
 **Explanation of the building blocks of a Space Teams Platform simulation.**
-01.  ☑️ `2024/11/11` [How to Start a Sim](How-To-Start-a-Sim) ⭐
+01.  ☑️ `2024/11/11` [Ways to Start a Sim](How-To-Start-a-Sim) ⭐
 01.  ☑️ `2025/12/11` [Space Teams Platform Simulation Structure](Sim-Structure) ⭐
 01.  ☑️ `2024/12/25` [The Parameter](The-Parameter) ⭐
 01.  ☑️ `2025/08/19` [The Entity / Entity Common Parameters](The-Entity) ⭐
