@@ -28,14 +28,6 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 - **Pages with** ☑️ **next to them are likely to be in a good state, at least for the time of writing.**
 - **Pages with** ✅ **next to them have been recently updated (~2 months).**
 
-# Video Tutorials
-
-At this time, most of the video tutorials are too out of date to be the first documentation you see on a topic. Please continue to the written documentation, and maybe come back and see the videos later.
-
-~~Note that almost always, the videos will be less up-to-date than the written documentation here. Also, take a look at [errata notes here](https://github.com/SimDynamX/SpaceTeamsPro/wiki/STU-Lunar-SAR-Competitor-Setup-&-Learning#-lesson-1-space-teams-setup-).~~
-
-### ~~[Link to Video Tutorials](https://youtube.com/playlist?list=PLV9n3IHgy_dSeCxDTIylxtgIZdH4Ybdsu&si=RT1WyOikx9cuVDvj)~~
-
 # Installing Space Teams
 01.  ☑️ `2025/10/14` [System Requirements](System-Requirements)
 01.  ✅ `2026/06/03` [Installation & Setup](Installation-Setup) ⭐
