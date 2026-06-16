@@ -18,7 +18,11 @@ Written by Connor Jakubik
 | GPU / Driver | DirectX 12 |
 | Internet Access | Authentication / login required on each application start. |
 
-We hope to support Linux and MacOS for the full STPro application at some point, but that is not currently in active development.
+> [!NOTE]
+> **Full Linux support is in progress.** Please let us know at support@simdynamx.com if any of these specific requirements are important for your use case:
+> - Native Linux support
+> - Native MacOS support
+> - Native ARM CPU support
 
 ## Approximate Storage Needs (as of v0.39.3)
 
