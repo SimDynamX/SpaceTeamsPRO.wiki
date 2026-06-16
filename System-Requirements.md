@@ -65,7 +65,7 @@ Arbitrarily chose 2021 time-of-release for listed hardware to match a majority o
 |     Component    |    Requirement      |
 |------------------|------------------|
 | CPU | Ryzen 7 5700G, i5-11600K, or equivalent (6+ cores) |
-| RAM | 16 GB (32 is better) |
+| RAM | 32 GB |
 | GPU | RTX 4070, or equivalent |
 | GPU VRAM | 8GB+ |
 | Network | 50Mbps, <200ms latency to other users |
