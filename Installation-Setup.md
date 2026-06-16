@@ -1,7 +1,7 @@
 | [Installing Space Teams](Home#installing-space-teams) → Installation & Setup |
 |------------------------------------|
 
-### Up to date for Platform 0.49.2
+### Up to date for Platform 0.50.0
 
 Written by Connor Jakubik
 
