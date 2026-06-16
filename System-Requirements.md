@@ -19,7 +19,7 @@ Written by Connor Jakubik
 | Internet Access | Authentication / login required on each application start. |
 
 > [!NOTE]
-> **Full Linux support is in progress.** Please let us know at support@simdynamx.com if any of these specific requirements are important for your use case:
+> **Full Linux support is in progress.** Please let us know at contact@simdynamx.com if any of these specific requirements are important for your use case:
 > - Native Linux support
 > - Native MacOS support
 > - Native ARM CPU support
