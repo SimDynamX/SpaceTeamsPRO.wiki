@@ -158,6 +158,7 @@ Run these commands in Terminal:
             * Try generating CMake Cache again one more time. If issue persists, Delete CMake Cache then Generate.
 5. Click `Build`->`Build All` (Ctrl-Shift-B) to attempt to compile.
     * If `Build` doesn't have that option, you need to do `Project`->`Configure SC_Server` then try again.
+    * If `Build` STILL doesn't have that option, you need to do `Project`->`Delete Cache and Reconfigure` then try again.
 6. Do these steps to test-run the Compute_Server executable through the VS debugger.
     * In Solution Explorer, right click `run_Server.exe`.
     ![Screenshot 2025-03-29 214644](https://github.com/user-attachments/assets/2c13d709-853b-4e1f-9219-87d66b36cf3f)
