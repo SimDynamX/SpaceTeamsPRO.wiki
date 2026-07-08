@@ -8,7 +8,7 @@ Written by Connor Jakubik
 ---
 
 > [!NOTE]
-> We are in the testing phase of our Launchpad installer application. There are several non-breaking issues that a user will probably encounter when using Launchpad at the moment. The .zip download will continue to work but may be set to an outdated version of STP.
+> We are in the testing phase of our Launchpad installer application. There are a few issues that a user may probably encounter when using Launchpad at the moment. The .zip download will continue to work but may be set to an outdated version of STP.
 
 01. Ensure you've made an account on [spaceteamspro.com](https://www.spaceteamspro.com/).
 01. Install the `Launchpad` installer program.
