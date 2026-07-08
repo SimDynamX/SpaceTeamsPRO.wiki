@@ -24,12 +24,13 @@ Written by Connor Jakubik
     01. Tweak settings if you wish. Most important is the `Profile Path`. This is where the installation of STP will go on your computer. Ensure you have available storage space larger than the size of the version you are installing on that disk.
         01. The default Users/Public folder will typically not require Admin permissions to install or run STP.
     01. Click `Install`
-        01. If you close the installer program without having cancelled or completed the install, there is a risk of leaving the program part-installed. Please contact support@simdynamx.com if you find yourself unable to install a STP release.
+        01. If you close the installer program or allow your computer to sleep without having cancelled or completed the install, there is a risk of leaving the program part-installed. 
+            01. Please contact support@simdynamx.com if you find yourself unable to install a STP release.
         01. Progress information should show on-screen.
 01. Alternative .zip download
     > 01. Download the `.zip` file of the latest version of SpaceTeamsPRO.
     >     01. This is available on [spaceteamspro.com](https://www.spaceteamspro.com/) after making an account.
-    >     01. If the download fails, follow workaround steps here: https://github.com/SimDynamX/SpaceTeamsPRO/issues/171#issuecomment-3947858994
+    >     01. Users will typically require this specialized script to reliably download: https://github.com/SimDynamX/SpaceTeamsPRO/issues/171#issuecomment-3947858994
     >     01. Some customers working directly with SimDynamX may be given access to special versions, which will differ from the version on [spaceteamspro.com](https://www.spaceteamspro.com/).
     > 01. Extract the contents of the `.zip` file inside your `Downloads` folder (or another folder where you can modify files).
     >     01. If your `Downloads` or `Documents` folder is hosted on a network, or you use OneDrive, don't extract the `.zip` there! You may instead extract the `.zip` into `C:\Users\Public\` in order to make sure the Space Teams application files exist locally on your computer.
