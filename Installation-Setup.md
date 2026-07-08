@@ -50,10 +50,10 @@ Written by Connor Jakubik
 
 ## Updating Space Teams PRO
 
-> [!WARNING]
-> As of v0.49.2, our Update function on Launchpad is currently broken. Installing a fresh version and deleting the old version is recommended.
 01. If you made modifications to the files in the installation directory (as opposed to the Local Assets directory), consider NOT deleting the old version until you are sure your modifications have been copied over and work on a fresh version.
-01. Follow the `Install a version of Space Teams PRO` instructions above to install another version of STP.
+01. If you are updating an install to the latest version, use the `Update` button in Launchpad.
+    01. FirstTimeSetup.bat will be required again after the update.
+01. Otherwise, follow the `Install a version of Space Teams PRO` instructions above to install another version of STP.
 01. Optionally delete the old STP
     01. Click the gear (settings) icon on the Installed Profile you would like to delete.
     01. Click `Delete Installation` and confirm.
