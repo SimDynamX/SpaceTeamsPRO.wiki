@@ -97,13 +97,11 @@ Here's an example of a dictionary (in this case, a JSON object):
 `GenParamMap` ([ParamMap.h](https://github.com/SimDynamX/SC_Platform/blob/master/Compute_Server/server/CoreTypes/ParamMap.h)) is pretty much a C++ `map<string, GenParam>` with a bunch of extra functionality. On top of mapping string keys to `GenParam` values, `GenParamMap` provides an interface of `HasParam`/`GetParam`/`SetParam`/`AddParam`/`DeleteParam` functions that handle the "hard parts" of error-handling, thread-safety, change-tracking, and more. Using a `GenParamMap` or one of its subclasses, you can read and modify parameter values as well as handle the "extra work" required to implement higher-level features such as replicating changes to all other computers in a simulation.
 
 Most of the time, you'll be using `GenParamMap`s subclasses (like `Entity` or `System`), but all of them have the same Param interface. Here is an example of this interface in action. We assume here that there is an already constructed `GenParamMap` "`pmap`" that we can access with the pointer `GenParamMap* pmap`.
+
+> Typically in C++ we actually use `std::shared_ptr<GenParamMap>` instead of `GenParamMap*`
+
 ```c++
 // C++
-using namespace spaceteams;
-
-// Create a param map
-auto my_params = std::make_shared<GenParamMap>();
-
 // Get (a copy of) the value of the Mass param, and
 // save that to an intermediate variable.
 double mass = pmap->GetParam<double>("Mass");
@@ -122,10 +120,6 @@ if(pmap->HasParam<SC_DoubleV3>("SomeVector"))
 ```
 ```python
 # Python
-
-# Create a param map
-my_params = st.ParamMap()
-
 # Get (a copy of) the value of the Mass param, and
 # save that to an intermediate variable.
 mass = pmap.GetParam(st.VarType.double, "Mass")
@@ -141,6 +135,17 @@ pmap.AddParam(st.VarType.bool, "IsHeavy", is_heavy)
 # Use a parameter if it's there
 if pmap.HasParam(st.VarType.doubleV3, "SomeVector"):
     doSomething(pmap.GetParam(st.VarType.doubleV3, "SomeVector"))
+```
+
+## Creating an empty Param Map
+Creating a fresh Param Map is necessary for a few tasks such as generating a `payload` for the global `st.SimGlobals.Publish()` function. Note that this is not the same as manipulating parameters on an Entity, as the standalone Param Map does not replicate changes to anything in a Space Teams sim.
+```c++
+// C++
+auto my_pmap = std::make_shared<GenParamMap>();
+```
+```python
+# Python
+my_pmap = st.ParamMap()
 ```
 
 ---
@@ -333,20 +338,4 @@ pmap.SetParamArray(st.VarType.double, "MyArray", my_array)
 new_array = [ True, False, False, True ]
 pmap.AddParamArray(st.VarType.bool, "NewArray", new_array)
 # pmap now has an array at key "NewArray" with value [ true, false, false, true ]
-```
-
----
----
-
-# Advanced
-
-## Creating an empty Param Map
-Creating a fresh Param Map is necessary for a few tasks such as generating a `payload` for the global `DispatchEvent()` function. Note that this is not the same as manipulating parameters on an Entity, as the standalone Param Map does not replicate changes to anything in a Space Teams sim.
-```c++
-// C++
-auto my_pmap = std::make_shared<GenParamMap>();
-```
-```python
-# Python
-my_pmap = st.ParamMap()
 ```
