@@ -99,6 +99,11 @@ Here's an example of a dictionary (in this case, a JSON object):
 Most of the time, you'll be using `GenParamMap`s subclasses (like `Entity` or `System`), but all of them have the same Param interface. Here is an example of this interface in action. We assume here that there is an already constructed `GenParamMap` "`pmap`" that we can access with the pointer `GenParamMap* pmap`.
 ```c++
 // C++
+using namespace spaceteams;
+
+// Create a param map
+auto my_params = std::make_shared<GenParamMap>();
+
 // Get (a copy of) the value of the Mass param, and
 // save that to an intermediate variable.
 double mass = pmap->GetParam<double>("Mass");
@@ -117,6 +122,10 @@ if(pmap->HasParam<SC_DoubleV3>("SomeVector"))
 ```
 ```python
 # Python
+
+# Create a param map
+my_params = st.ParamMap()
+
 # Get (a copy of) the value of the Mass param, and
 # save that to an intermediate variable.
 mass = pmap.GetParam(st.VarType.double, "Mass")
