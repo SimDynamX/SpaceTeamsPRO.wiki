@@ -14,11 +14,11 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
+01. `2026/07/17` [The Parameter](The-Parameter)
 01. `2026/06/10` [Starting your First Sim](Starting-your-First-Sim)
 01. `2026/06/03` [Installation & Setup](Installation-Setup)
 01. `2026/05/25` [C++ Developer Setup](Cpp-Developer-Setup)
 01. `2026/03/26` [Curve Drawing](Curve-Drawing)
-01. `2026/03/26` [Primitives](Primitives)
 
 ***
 
@@ -44,7 +44,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 **Explanation of the building blocks of a Space Teams Platform simulation.**
 01.  ☑️ `2024/11/11` [Ways to Start a Sim](How-To-Start-a-Sim) ⭐
 01.  ☑️ `2025/12/11` [Space Teams Platform Simulation Structure](Sim-Structure) ⭐
-01.  ☑️ `2024/12/25` [The Parameter](The-Parameter) ⭐
+01.  ✅ `2026/07/17` [The Parameter](The-Parameter) ⭐
 01.  ☑️ `2025/08/19` [The Entity / Entity Common Parameters](The-Entity) ⭐
 01.  ☑️ `2025/11/20` [Entity Types](Entity-Types) ⭐
 01.  ☑️ `2025/12/12` [The System](The-System) ⭐
