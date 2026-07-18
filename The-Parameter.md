@@ -1,7 +1,7 @@
 | [The Fundamentals](Home#the-fundamentals) → The Parameter |
 |------------------------------------|
 
-### Up to date for Platform 0.28.0
+### Up to date for Platform 0.52.0
 
 Written by Connor Jakubik.
 
@@ -39,7 +39,7 @@ This is the list of Space Teams valid Parameter types:
   * microsecond (1E-6 s) precision
   * Using the TAI time zone, which is like UTC but without leapseconds (ahead by 37 seconds as of 2023/01/25).
 * `uuid` (Universally Unique ID)
-* `EntityID` (not commonly used)
+* `EntityID` (Currently, an alias for UUID)
 * `EntityRef`
   * Explained lower on this page.
 * `float` (32-bit fractional number)
