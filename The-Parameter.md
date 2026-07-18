@@ -7,6 +7,9 @@ Written by Connor Jakubik.
 
 ---
 
+> [!NOTE]
+> The .h links in here won't work for typical users because they are links to the internal source code copy. These C++ header files are however available inside the install directory of STP.
+
 # Param Basics
 
 ## What is a Param?
