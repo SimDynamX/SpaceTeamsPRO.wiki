@@ -68,6 +68,17 @@ After cloning using the method above, you can also add the repository to your Gi
 
 # Using assets from Local Asset Git Repos
 
+## Running a sim
+In the `Sim` section of the main menu, switch to the `User-Made Sims` to see sim configs in the Local Assets directory:
+
+<img width="720" height="348" alt="image" src="https://github.com/user-attachments/assets/b4baccc4-c10f-49aa-ae8a-774233dcc84e" />
+
+
+When running from command line, prefixing `Local` refers to the Local Assets folder (in AppData). Examples:
+- `run_Server.exe --sim=Local/...path from STPro/Assets....simconf`
+- `run_Server.exe --sim=Local/Repos/Repo-Name/...path inside repo....simconf`
+
+
 ## Referencing files here from EntityConfig, SimConfig, etc files
 Path references starting with `Local` refer to the `/Assets` folder.
 
