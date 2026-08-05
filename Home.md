@@ -47,7 +47,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01.  ✅ `2026/07/17` [The Parameter](The-Parameter) ⭐
 01.  ☑️ `2025/08/19` [The Entity / Entity Common Parameters](The-Entity) ⭐
 01.  ☑️ `2025/11/20` [Entity Types](Entity-Types) ⭐
-01.  ☑️ `2025/12/12` [The System](The-System) ⭐
+01.  🚧 `2025/12/12` [The System](The-System) ⭐
 01.  ☑️ `2024/08/03` [The Sim Config](The-Sim-Config) ⭐
 01.  🚧 `2021/10/18` [The Entity Config](The-Entity-Config) ⭐
 01.  🚧 `2025/12/11` [Simulation Design](Sim-Design)
