@@ -11,7 +11,6 @@ With the rise in commercial and government space flight, more humans are expandi
 
 ### Link to PDF
 > TODO
-[IEEE_2024_Aerospace___Asynchronous_Multiphysics.pdf](https://github.com/SimDynamX/SpaceTeamsPro/blob/main/readmeFiles/IEEE_2024_Aerospace___Asynchronous_Multiphysics.pdf)
 
 ### Link to online listing
 https://iafastro.directory/iac/archive/browse/IAC-22/B3/IPB/72676/
