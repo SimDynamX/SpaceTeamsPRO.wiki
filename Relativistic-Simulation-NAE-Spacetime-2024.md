@@ -11,7 +11,6 @@ A. Sein, W. Lee, C. Jakubik, N. McHenry, O. Mohmand, N. Vanous, G. Chamitoff
 
 ### Link to PDF
 > TODO
-[IEEE_2024_Aerospace___Asynchronous_Multiphysics.pdf](https://github.com/SimDynamX/SpaceTeamsPro/blob/main/readmeFiles/IEEE_2024_Aerospace___Asynchronous_Multiphysics.pdf)
 
 ### Link to online listing
 > TODO
