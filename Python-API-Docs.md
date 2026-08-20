@@ -1,7 +1,7 @@
 | [Simulation Development Workflow](Home#simulation-development-workflow) → Python API Docs |
 |------------------------------------|
 
-### Up to date for Platform 0.44.0
+### Up to date for Platform 0.53.0
 
 Written by Connor Jakubik
 
@@ -25,6 +25,4 @@ We took most of the functionality that is available to sim developers in C++ and
 | duration | sc_duration | datetime.timedelta |
 
 
-> [!Warning]
-> # The Python API docs currently do not include functions from the submodules such as `file_io`, `SimGlobals`, etc. We are working on a fix to our documentation generator. https://github.com/SimDynamX/SpaceTeamsPRO/issues/103
-# Link to Python API Documentation: https://simdynamx.github.io/SC_PythonAPI_documentation/spaceteams/SC_Compute_Server.html
+# Link to Python API Documentation: https://simdynamx.github.io/stp-python-api-docs/
