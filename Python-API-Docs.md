@@ -25,6 +25,7 @@ We took most of the functionality that is available to sim developers in C++ and
 | duration | sc_duration | datetime.timedelta |
 | uuid | uuid::UUID_t | uuid.UUID |
 | entityID | EntityID_t | uuid.UUID |
+| ParamArray of type | std::vector<type> | list[type] |
 
 
 # Link to Python API Documentation: https://simdynamx.github.io/stp-python-api-docs/
