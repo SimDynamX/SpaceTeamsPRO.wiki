@@ -1,7 +1,7 @@
 | [Simulation Development Workflow](Home#simulation-development-workflow) → Python API Docs |
 |------------------------------------|
 
-### Up to date for Platform 0.53.0
+### Up to date for Platform 0.53.1
 
 Written by Connor Jakubik
 
@@ -23,6 +23,8 @@ We took most of the functionality that is available to sim developers in C++ and
 | doubleM2x2, doubleM3x3, doubleM4x4, doubleM5x5, doubleM6x6 | SC_DoubleM2x2, SC_DoubleM3x3, SC_DoubleM4x4, SC_DoubleM5x5, SC_DoubleM6x6 | (numpy matrix) np.ndarray |
 | timestamp | sc_tai_time | st.timestamp (has `.as_datetime()` function) |
 | duration | sc_duration | datetime.timedelta |
+| uuid | uuid::UUID_t | uuid.UUID |
+| entityID | EntityID_t | uuid.UUID |
 
 
 # Link to Python API Documentation: https://simdynamx.github.io/stp-python-api-docs/
