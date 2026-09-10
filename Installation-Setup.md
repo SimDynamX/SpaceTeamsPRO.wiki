@@ -18,7 +18,8 @@ Written by Connor Jakubik
     01. Run and complete the downloaded `Space Teams Launchpad...` `.msi` installer for Launchpad.
 01. Install a version of Space Teams PRO
     01. Open the `Space Teams Launchpad` application.
-         01. Space Teams Launchpad may auto-update itself on startup.
+        01. Space Teams Launchpad may auto-update itself on startup.
+        <img width="798" height="624" alt="Screenshot 2026-09-09 223157" src="https://github.com/user-attachments/assets/cef57916-db07-44f6-80c2-8eb5441026e1"/>
     01. Choose a version out of the `Available Versions`
     01. Click `Install`
     01. Tweak settings if you wish. Most important is the `Profile Path`. This is where the installation of STP will go on your computer. Ensure you have available storage space larger than the size of the version you are installing on that disk.
