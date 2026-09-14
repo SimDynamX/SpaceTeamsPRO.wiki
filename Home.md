@@ -30,8 +30,8 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 
 # Installing Space Teams
 01.  ☑️ `2025/10/14` [System Requirements](System-Requirements)
-01.  ✅ `2026/06/03` [Installation & Setup](Installation-Setup) ⭐
-01.  ✅ `2026/06/10` [Starting your First Sim](Starting-your-First-Sim) ⭐
+01.  ☑️ `2026/06/03` [Installation & Setup](Installation-Setup) ⭐
+01.  ☑️ `2026/06/10` [Starting your First Sim](Starting-your-First-Sim) ⭐
 
 <!-- Add section Sim Creation Fundamentals -->
 <!-- Making a New Sim - New Sim Wizard -->
@@ -71,7 +71,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01.  ☑️ `2026/02/13` [Python System Debugging](Python-System-Debugging)
 
 ### C++
-01.  ✅ `2026/05/25` [C++ Developer Setup](Cpp-Developer-Setup)
+01.  ☑️ `2026/05/25` [C++ Developer Setup](Cpp-Developer-Setup)
 01.  ❌ `2024/00/00` [C++ API Docs](Cpp-API-Docs)
 
 ### Dataset APIs
@@ -85,8 +85,8 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 
 # Visualization
 **Information and explanation on various visualizers present to users of Space Teams PRO's graphical client.**
-01.  ✅ `2026/03/26` [Curve Drawing](Curve-Drawing)
-01.  ✅ `2026/03/26` [Primitives](Primitives)
+01.  ☑️ `2026/03/26` [Curve Drawing](Curve-Drawing)
+01.  ☑️ `2026/03/26` [Primitives](Primitives)
 
 # Use Cases
 **Explaining STP's capabilities and template projects for specific use cases.**
