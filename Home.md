@@ -14,6 +14,7 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
+01. `2026/09/21` [The System](The-System)
 01. `2026/09/21` [The Entity / Entity Common Parameters](The-Entity)
 01. `2026/09/21` [The Parameter](The-Parameter)
 01. `2026/09/21` [Space Teams Platform Simulation Structure](Sim-Structure)
@@ -34,6 +35,8 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01.  ✅ `2026/09/21` [Starting your First Sim](Starting-your-First-Sim) ⭐
 
 <!-- Add section Sim Creation Fundamentals -->
+# Sim Creation Fundamentals
+01.  ☑️ `2024/11/11` [Making a New Sim - New-Sim Wizard](New-Sim-Wizard) ⭐
 <!-- Making a New Sim - New Sim Wizard -->
 <!-- Adding Entities -->
 <!-- Adding Pawns -->
@@ -47,7 +50,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01.  ✅ `2026/09/21` [The Parameter](The-Parameter) ⭐
 01.  ✅ `2026/09/21` [The Entity / Entity Common Parameters](The-Entity) ⭐
 01.  🚧 `2025/11/20` [Entity Types](Entity-Types) ⭐
-01.  🚧 `2025/12/12` [The System](The-System) ⭐
+01.  ✅ `2026/09/21` [The System](The-System) ⭐
 01.  ☑️ `2024/08/03` [The Sim Config](The-Sim-Config) ⭐
 01.  🚧 `2021/10/18` [The Entity Config](The-Entity-Config) ⭐
 01.  🚧 `2025/12/11` [Simulation Design](Sim-Design)
