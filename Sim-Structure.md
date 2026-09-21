@@ -25,6 +25,35 @@ _Parameters_ can hold values of all variable types, including numbers, arrays, n
 
 Space Teams [_Systems_](The-System) are pieces of code that hold all of the **behavior** of the simulation. _Systems_ are applied to _Entities_, and during simulation execution they affect the _Parameters_ of the entities to evolve the simulation over time. _Systems_ typically have zero or very few dependencies on other _Systems_, meaning they can be specialized to a certain environmental effect (e.g. gravity), physical process (e.g. heat transfer), analysis computation (e.g. logging telemetry), or autonomous logic (e.g. path-planning) which can be applied on any _Entity_.
 
+Space Teams _Field Effects_ are a standardized way to program spatial or volumetric math models such as gravity, and be able to sample a cumulative effect from all contributing models for a point in space from anywhere in the simulation.
+
+_Entities_ each have a chosen _Propagator_, which is code in charge of dynamic movement. The `ST_Rigid_Body` propagator applies forces, torques, and the `Gravity` _Field Effects_ to move an entity. The `SPICE` propagator uses NASA's NAIF SPICE library to apply ephemeris data (a pre-recorded trajectory) to an entity.
+
+As a basic example, a docking simulation in low Earth orbit may have the following components:
+- Entities
+  - Crew Capsule
+    - Propagator: ST_Rigid_Body
+  - Space Station
+    - Propagator: ST_Rigid_Body
+  - Earth
+    - Propagator: SPICE
+  - Moon
+    - Propagator: SPICE
+  - Sun
+    - Propagator: SPICE
+- Systems
+  - Thruster Control, which creates and sends thruster commands
+  - Thruster Actuators, which applies thruster commands as forces and torques on the Crew Capsule
+  - Docking Sequence, which is tracking relative state of the capsule and station, and ends the sim when the docking is complete
+  - Docking Telemetry, which is recording telemetry data to a csv
+- Field Effects
+  - Earth Spherical Harmonic Gravity (a higher order model incorporating perturbations)
+  - SphericalGravity
+    - Gravitator: Sun
+  - SphericalGravity
+    - Gravitator: Moon
+
+
 # Simulation Software Components
 
 The _Space Teams Platform_ simulation environment is structured as a distributed system of programs, where the simulation data is replicated on all programs, and modifications to simulation state are transmitted to other programs to be eventually consistent. The _Compute_Server_ is where all C++-defined simulation behaviors (C++ Systems) are executed. _SpaceCRAFT_, the Unreal Engine client program, is where any 3D graphics and sim interaction happens, including flat-screen and VR. Additional programs are started for things such as Python Systems. In all programs in the Platform, a copy of all of the Entities / Parameters exists. The general assumption for programs is that they can treat their copy of the simulation Entities and Parameters as the up-to-date current state of the simulation, as the change-replication happens in the background.
