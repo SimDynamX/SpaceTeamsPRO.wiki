@@ -101,11 +101,55 @@ If the program is terminated by other means such as a `Ctrl-C` in the terminal o
 
 ---
 
-# Events
+# Publish / Subscribe
 
-Space Teams has an Event feature to fill the gap of modeling individual events such as a button being pushed instead of constantly-updating effects such as gravity. An Event Listener can be added with an ID it's listening for from anywhere in the program, and Events that were dispatched from anywhere in the sim with that ID execute a lambda function "delegate" that was supplied when adding the Listener. Events are dispatched with a ParamMap "payload", which is supplied to any delegates it executes.
+Space Teams has an Publish-Subscribe messages feature to fill the gap of modeling individual events such as a button-push instead of continuously-updating effects such as gravity. This is similar to ROS messages. A Subscribe "delegate function" can be added in code for a certain topic, optionally filtering by an entity ID. On reception of a published message, all Subscribes are checked for a topic/ID match, and all matching Subscribe delegates are executed in their own thread\*. Messages are Published with a ParamMap "payload", which is supplied to any delegates it executes.
 
-The user must be careful when using Events to implement complex behavior, as they violate the design constraint of each C++ and Python System Instance having its own single thread. Event Listener delegate functions are ran immediately upon reception of the dispatched Event, and that code may cause multithreading issues if the data that is accessed by the delegate is also being accessed by the code that registered the delegate. In event listener delegates, using parameter data structures and features built on top of that like entity body-fixed frames are not going to cause exceptions or crashes, but they still might introduce issues like race conditions.
+> [!NOTE]
+> \* There are options for how the delegate is ran. By default, a fresh thread is spun up to run the delegate. On Subscribe, the code can specify the delegate should run immediately, which blocks other delegates from running (among other things) but does not incur thread-creation overhead (can be >1ms delay in some scenarios). This functionality may change in a future (> v0.54.2) version.
 
-## Code Examples
-> Work in progress
+The user must be careful when using Publish/Subscribe to implement complex behavior, as these async delegate functions violate the design constraint of each C++ and Python System Instance having its own single thread. Subscribe delegate functions are ran immediately upon reception of the Published message on a topic, and that code may cause multithreading issues if the data that is accessed by the delegate is also being accessed by the code that registered the delegate. In event listener delegates, using parameter data structures and features built on top of that like entity body-fixed frames are not going to cause exceptions or crashes, but they still might introduce issues like race conditions.
+
+- Publish/Subscribe New Functionality
+  - An optional `entityId` argument is available to make your Publish/Subscribe more specific. If unspecified, the entityId is the SimEntity's entityId. This should be used to make messages on a topic specific to a certain entity in cases where multiple entities in the simulation are doing a similar thing and may otherwise receive each others messages when subscribing.
+  - To avoid most issues with deadlocking, all Publishes only enqueue a Message, and all Subscriber delegates are only ran asynchronously in one of two modes:
+    - If argument `independentThread` is true, the delegate is ran in its own thread. This is a suitable default.
+    - Else, the delegate is ran in either its own thread or some program-dependent threadpool that has lower overhead. This is a better option if your delegate is expected to be called many times per second, should take less than 10 milliseconds to run, and does NOT wait for other conditions to be met before returning. Without `independentThread`, there is more risk of a deadlock situation due to the structure of your simulation code.
+
+# Request / Response
+One level more complicated than Publish/Subscribe is Request/Response. As opposed to the multicast fire-and-forget behavior of Publish/Subscribe, Request/Response is meant for more HTTP-like requests that expect 1 response with a payload, have a timeout, and can fail.
+
+- Use Request / Respond in situations where you want to get data or request an action that you do not have access to in the current System or thread you are programming in. The behavior can be treated somewhat similarly to HTTP requests.
+- Only one Response is expected for a single Request. Any more responses than one are treated as an error. So, don't set up `Respond()` on the same topic/entity twice, or include code that takes in more data to decide whether to respond.
+- A `Respond` call sets up a delegate function that takes a Request's payload as input and returns a "Response" payload as output. A `Request` call sends a payload along with a unique request ID to the entire STP sim and waits for the first Response that it receives on the same request ID. When the response is received, the `Request` returns the response payload.
+- `Respond` is a blocking call, and has a `timeout` argument
+  - `timeout` defaults to 10 (real-world) seconds
+  - The timeout happens if a response isn't received in time, no matter if a responder exists somewhere in the sim.
+  - This timeout will end the blocking call and return an invalid object
+    - In C++, this is an invalid `std::optional` value
+    - In Python, this is a `None` object
+  - Always check the output of the `Request` 
+    - C++: 
+      ```c++
+      auto response = SimGlobals::Request(...);
+      if(!response)
+      {
+          //Do something to handle failure, log an error, or fatal-log and stop the sim.
+      }
+      ```
+    - Python: 
+      ```python
+      response = st.SimGlobals.Request(...)
+      if response is None:
+          #Do something to handle failure, log an error, or fatal-log and stop the sim.
+      ```
+  - `RequestAsync` is an alternative function available in C++ where the `std::future` object is returned for the user to implement their own waiting scheme.
+  - `RequestAsyncWithDelegate` is suitable for situations when you want to wrap some Request/Response code with a delegate function that will be ran with the received response payload to transform it into a more structured form. A good example of this is for `CaptureImageAsync`, where we have a recv-delegate that rearranges the parameter response into a `CapturedImage` object which fulfills the future the `CaptureImageAsync` returns.
+- `Respond` and `RequestAsyncWithDelegate` also have optional `independentThread`, with the same behavior as described above.
+- Request/Respond also allow setting a more specific `entityId` to filter which Responders will respond.
+
+## CaptureImage
+> TODO move to camera wiki page
+- Making use of Request/Response, we have the `CaptureImageAsync` and `CaptureImageBlocking` functions available as an alternative to `CaptureImage`/`OnImageReceived`.
+- `CaptureImageBlocking` allows the user to make much more simple usage of the Camera entity type Unreal rendering. Instead of registering an `OnImageReceived` delegate function, the C++ or Python code will blocking-wait until the image is captured and received before continuing.
+  - A `timeout` argument is required, and should probably be set to at least 1 second if not 10 to handle lag spikes.
