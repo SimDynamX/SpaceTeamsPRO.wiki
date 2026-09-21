@@ -3,12 +3,13 @@
 
 ### Up to date for Platform 0.28.0
 
+### Related Videos:
+- https://youtu.be/pP4o9NXJlWA?si=s5I4E-m6iNjLWH4t Lesson 1.2: Main Menu Overview - Introduction to Space Teams PRO
+
 Written by Connor Jakubik
 
 ---
 
-### Related Videos:
-- https://youtu.be/pP4o9NXJlWA?si=s5I4E-m6iNjLWH4t Lesson 1.2: Main Menu Overview - Introduction to Space Teams PRO
 
 This guide will take you through the ways that you can start a Space Teams sim. Space Teams has many varied usage methods which vary in the amount of navigating menus or scripting command line arguments required.
 
