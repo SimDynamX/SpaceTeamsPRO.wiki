@@ -4,7 +4,7 @@
 ### Up to date for Platform 0.28.0
 
 ### Related Videos:
-- https://youtu.be/pP4o9NXJlWA?si=s5I4E-m6iNjLWH4t Lesson 1.2: Main Menu Overview - Introduction to Space Teams PRO
+- [Lesson 1.2: Main Menu Overview - Introduction to Space Teams PRO](https://youtu.be/pP4o9NXJlWA?si=s5I4E-m6iNjLWH4t)
 
 Written by Connor Jakubik
 
