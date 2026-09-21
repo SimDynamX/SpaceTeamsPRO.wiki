@@ -3,11 +3,14 @@
 
 ### Up to date for Platform 0.54.2
 
+### Related Videos:
+- [Lesson 1.1: Account Setup and Installation - Introduction to Space Teams PRO](https://youtu.be/piZG6EavkQY?si=bweCnk3R5k_MeRIu)
+
 Written by Connor Jakubik
 
 ---
 
-### Also available in video form (up to date for v0.54.2): https://youtu.be/piZG6EavkQY?si=bweCnk3R5k_MeRIu
+### Also available in video form (up to date for v0.54.2): 
 
 01. Ensure you've made an account on [spaceteamspro.com](https://www.spaceteamspro.com/) and filled out your account registration information. You can test this by logging in again on [spaceteamspro.com](https://www.spaceteamspro.com/).
 01. Install the `Launchpad` installer program.
