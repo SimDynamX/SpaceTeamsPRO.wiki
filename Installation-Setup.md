@@ -31,11 +31,10 @@ Written by Connor Jakubik
 01. Alternative .zip download
     > 01. Download the `.zip` file of the latest version of SpaceTeamsPRO.
     >     01. This is available on [spaceteamspro.com](https://www.spaceteamspro.com/) after making an account.
-    >     01. Users will typically require this specialized script to reliably download: https://github.com/SimDynamX/SpaceTeamsPRO/issues/171#issuecomment-3947858994
-    >     01. Some customers working directly with SimDynamX may be given access to special versions, which will differ from the version on [spaceteamspro.com](https://www.spaceteamspro.com/).
+    >     01. If the .zip download fails, you can use these instructions for a restartable download: https://github.com/SimDynamX/SpaceTeamsPRO/issues/171#issuecomment-3947858994
     > 01. Extract the contents of the `.zip` file inside your `Downloads` folder (or another folder where you can modify files).
-    >     01. If your `Downloads` or `Documents` folder is hosted on a network, or you use OneDrive, don't extract the `.zip` there! You may instead extract the `.zip` into `C:\Users\Public\` in order to make sure the Space Teams application files exist locally on your computer.
-    >     01. The folder must not be too deep; long file paths will break Windows zip extraction and the FirstTimeSetup script. You might need to move the extracted SpaceTeamsPro folder up in the file hierarchy to avoid this.
+    >     01. If your `Downloads` or `Documents` folder is hosted on a network, or synced with OneDrive, don't extract the `.zip` there! You may instead extract the `.zip` into `C:\Users\Public\` in order to make sure the Space Teams application files exist _only_ locally on your computer.
+    >     01. The folder must not be too deep; long file paths will break Windows zip extraction and the FirstTimeSetup script. You might need to move the extracted SpaceTeamsPRO folder up in the file hierarchy to avoid this.
 01. Run the Prerequisites Installer for your OS
     01. From Launchpad, click the folder icon on an Installed Profile to open the installation folder.
     01. Double Click on `SpaceCRAFT/FirstTimeSetup.bat`.
