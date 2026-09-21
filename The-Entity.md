@@ -36,6 +36,7 @@ The below lists of Common parameters are not the only parameters that can be use
 - Consider whether the param should go on an Entity, on a System Instance, or on the SimEntity. Typically, if the param describes some property that is different per Entity, put it on each Entity. If the param changes some details that should be kept consistent across the sim AND does not need to be accessible across multiple programs, put that param in the System Instance that uses it. If the param needs to be globally accessible for convenience and code design reasons, put it in the SimEntity.
 - Use nested param maps to group added params into neat sections.
 - Maintain a consistent naming pattern through the use of capitalization and underscores.
+- Avoid adding custom user parameters to the `#Required` and `#TypeName` nested maps. These should be reserved for core feature implementation details.
 
 # Entity Common Parameters
 
@@ -49,7 +50,7 @@ The below lists of Common parameters are not the only parameters that can be use
   - See [Entity Types documentation](Entity-Types) for more info.
 - `#Required`/`Systems` (JSON array of string)
   - Not parsed as a parameter; used only in the Sim Config. Assigns Systems on this Entity.
-  - Unused in an `EntityConfig` (as of v0.28.0)
+  - Unused in an `EntityConfig` (as of v0.54.2)
 
 ## Dynamics & Propagators
 The `Propagator` of an entity controls how the entity 3D graphics representation moves with respect to its parameters.
