@@ -5,7 +5,7 @@
 
 Written by Connor Jakubik
 
-Also available in video form: 
+Also available in video form (though a bit outdated): 
 - Flat Screen: https://youtu.be/zjh_AYmq3A0?si=eDAx6Bqx1lztdGW_
 - VR: https://youtu.be/KmV7PsColAs?si=e6GNTSXDhOUgyX6j
 
