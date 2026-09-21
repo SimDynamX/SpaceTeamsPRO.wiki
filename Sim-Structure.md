@@ -89,7 +89,9 @@ To make a simulation in Space Teams, one makes a Simulation Configuration (sim c
 
 Main wiki page: [Logging & Error Handling](Logging-Error-Handling)
 
-On the Compute_Server or any Python System, console output as well as logging to a file are all handled by our custom-made _Atomic Logger_ feature. 
+On the Compute_Server or any Python System, console output as well as logging to a file are all handled by our custom-made _Atomic Logger_ feature. The Logger functions output to a per-simulation or per-Python-System .log files. To alert the user, there are On-Screen Alerts and On-Screen Log Messages, which are broadcast across the platform, and show up in all log files and UIs.
+
+In Python Systems, standard output such as `print()` will also route to that Python System's .log file in almost all cases.
 
 > Details: This is a threadsafe logging framework that has configurable console and file outputs, does colored text output with ANSI escape sequences, and allows many separately-configured Logger objects to write to overlapping sets of output files / pipes with proper mutual-exclusion locking.
 
