@@ -14,7 +14,7 @@ Written by Connor Jakubik
 1. Design & Tools
 1. New Sim Wizard
 
-    <img width="1902" height="1078" alt="image" src="https://github.com/user-attachments/assets/212bfe15-5f12-457a-a6b3-a73018ddd448" />
+<img width="1902" height="1078" alt="image" src="https://github.com/user-attachments/assets/212bfe15-5f12-457a-a6b3-a73018ddd448" />
 You are now in the New-Sim Wizard interface. 
 
 The visuals on-screen are a live view of the solar system, and you are picking a starting position for your simulation. You can right-click-and-hold to adjust your view relative to the body surface, and you can scroll to adjust zoom. In some situations, the body you select may appear very small and hidden under the body coordinate axes indicator in the center of the screen.
