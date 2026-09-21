@@ -77,11 +77,10 @@ The `Propagator` of an entity controls how the entity 3D graphics representation
   - Default: Sim Base Frame
     - Highly recommended to always use a ResidentFrame that is not defaulted.
 - `Location`, `Rotation`, `Velocity`, `AngVelocity`, `Acceleration`, `AngAcceleration`
-  - All of type `doubleV3` besides `Rotation` which is `doubleV4` (xyzw passive quaternion, normalized w-positive)
+  - All of type `doubleV3` besides `Rotation` which is `doubleV4`
   - These are the state parameters of an Entity. They are used in combination with their sim timestamp to extrapolate the state of an Entity.
   - These parameters will be added if they are missing.
-  - **Almost always, these are not directly get/set; use Reference Frame-aware Entity `getLocation()`, `getRotation()`, `setLocation()`, `setRotation()`, etc functions instead.**
-    - TODO explain lapse in functionality of `setVelocity()`, etc.
+  - **Almost always, these are not directly get/set; use Reference Frame-aware Entity `getLocation()`, `getLocVelAcc()`, `getRotation()`, `setLocation()`, `setLocVelAcc()`, `setRotation()`, etc functions instead.**
   - The parameter values are expressed in the Resident Frame.
   - `Rotation` is a `x,y,z,w` Hamilton quaternion, corresponding to the passive Transformation matrix (as opposed to active Rotation matrix) from the ResidentFrame to the body frame of this Entity.
   - `Rotation` `w` value is the scalar term, and our core code typically normalizes the quaternion to have a positive `w` term when getting/setting a quaternion in Space Teams.
