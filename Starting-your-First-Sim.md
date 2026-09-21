@@ -16,7 +16,14 @@ Also available in video form:
 
 This guide will take you through the process to start the Solar System Explorer demo, which is a good first sim to try out in Space Teams.
 
-01. Open `SpaceCRAFT/SpaceCRAFT.exe`.
+### Open STP SpaceCRAFT.exe
+01. In Launchpad, once you have installed a version, you can click the folder icon to open its install folder.
+    <img width="940" height="523" alt="image" src="https://github.com/user-attachments/assets/0223a3c7-89d2-498d-ac2e-986058b4a59b" />
+01. Inside the `SpaceCRAFT` folder, open `SpaceCRAFT.exe`.
+
+    <img width="754" height="365" alt="image" src="https://github.com/user-attachments/assets/509766f4-9fec-4450-988c-c02072d54e71" />
+    
+    > If you have an HDR monitor, you can open `SpaceCRAFT_HDR.bat` to launch in HDR mode for better rendering of highlights.
 01. Press `F11` to toggle fullscreen.
 01. Log in to your account
     01. Create new accounts on https://www.spaceteamspro.com/.
