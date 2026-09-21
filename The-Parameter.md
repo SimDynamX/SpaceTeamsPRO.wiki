@@ -1,7 +1,7 @@
 | [The Fundamentals](Home#the-fundamentals) → The Parameter |
 |------------------------------------|
 
-### Up to date for Platform 0.52.0
+### Up to date for Platform 0.54.2
 
 Written by Connor Jakubik.
 
@@ -14,7 +14,24 @@ Written by Connor Jakubik.
 
 ## What is a Param?
 
-A Param (short for Parameter) is a general holder of data that can be any of the Space Teams compatible types. The Space Teams Platform uses the Param at the core of pretty much everything dealing with simulation data that changes through time. In order to build out a highly performant multiuser simulation platform, we've built out our own data structures around Params that handle thread-safety and communicate Param value changes in real time to all connected computers.
+A Param (short for Parameter) is a general holder of data that can be any of the Space Teams compatible types. The Space Teams Platform uses the Param for almost all simulation data that changes through time. In a Space Teams simulation, the code behind Params handles thread-safety and network replication of value changes to all connected programs. As a result, the user can program Space Teams functionality across multiple programs without implementing synchronization code themselves. Outside of a simulation, Params can be used as a type-safe data structure for various purposes including editing Config files.
+
+> [!TIP]
+> Type safety means the formatting and contents of a value are checked and assured to conform to a certain "type" standard. This is important for simulation data, where code that saves high precision data to a file without specialized settings could result in loss of precision or data corruption.
+
+## Param Maps
+We define a way to organize Param values with names and groupings. The data structure suitable for this task is a **dictionary** (C++: `map`, Python: `dict`, JSON: `object`). A dictionary maps `key`-values to `value`-values, often with unique `key`s. The values are heterogenous types to enable more natural and type-safe programming of functionality.
+
+Here's an example of a dictionary (in this case, a JSON object):
+```json
+{
+  "name": "John", 
+  "age": 30, 
+  "single": true
+}
+```
+
+In Space Teams code, we represent both sim initial conditions data and live sim state through several maps of keys to parameters. The ParamMap class (C++ `spaceteams::GenParamMap`, Python `st.ParamMap`) is our implementation of this map. Each key is a unique string made up of alphanumeric characters and `#` and `_`, and is at most 31 characters long. Each value is a Param value, and may be of one of the below listed types.
 
 ## Param Types
 
@@ -65,43 +82,14 @@ This is the list of Space Teams valid Parameter types:
   * `SCVarTypeToName` shows the mapping between `SCVarType` enum values and their corresponding labels (which are what is used to define a param type on the human-facing parts of the Platform)
   * `SCVarTypeToName_CppFormat` shows the mapping between `SCVarType` enum values and their corresponding C++ class (which is what you use for the C++ template argument)
 
-## `GenParam`
+---
 
-Params are implemented in C++ through the `GenParam` class ([GenParam.h](https://github.com/SimDynamX/SC_Platform/blob/master/Compute_Server/server/CoreTypes/GenParam.h)). `GenParam` objects use polymorphism to cleanly handle holding a "generic" value. All `GenParam` objects have a common set of shared functionality, which means they can be handled in a common way externally.
-
-> A few of the features `GenParam` ensures exist for all param types:
-> * Store and check assumed param type when accessed.
-> * Store a timestamp for the simulation-time when the param was last modified.
-> * Lots of raw memory manipulation stuff necessary for network socket communication.
-> * Print a string showing the value of the parameter.
-
-`GenParam`s use C++ template (`function<something>(....)`) functions, which means the programmer specifies the exact param type using the corresponding C++ class for any use of a Param function. This can be done as follows.
-```c++
-GenParam<double>* my_param = new GenParam<double>(7.8);
-```
-It is possible to construct a param without specifying the initial value, but it's always best to pass in an initial value when possible. Once a `GenParam` has been constructed, you can retrieve its data as follows.
-```c++
-double x = my_param->Get();
-```
-### You can forget the above `GenParam` syntax; it is HIGHLY likely that you won't ever run into it again. This is because the Platform presents Params only through accessor functions on the objects that hold params: `GenParamMap` and its subclasses like `Entity` and `System`.
-
-## `GenParamMap`
-So far we've made a fancy way to tack on extra functionality to a normal C++ class. To start making structured data with real-world significance, we need a way to organize Param values with names and groupings. The data structure suitable for this task is a **dictionary** (C++: `map`, Python: `dict`, JSON: `object`). A dictionary maps `key`-values to `value`-values, often with unique `key`s. 
-
-Here's an example of a dictionary (in this case, a JSON object):
-```json
-{
-  "name": "John", 
-  "age": 30, 
-  "single": true
-}
-```
-
-`GenParamMap` ([ParamMap.h](https://github.com/SimDynamX/SC_Platform/blob/master/Compute_Server/server/CoreTypes/ParamMap.h)) is pretty much a C++ `map<string, GenParam>` with a bunch of extra functionality. On top of mapping string keys to `GenParam` values, `GenParamMap` provides an interface of `HasParam`/`GetParam`/`SetParam`/`AddParam`/`DeleteParam` functions that handle the "hard parts" of error-handling, thread-safety, change-tracking, and more. Using a `GenParamMap` or one of its subclasses, you can read and modify parameter values as well as handle the "extra work" required to implement higher-level features such as replicating changes to all other computers in a simulation.
+Besides storing a mapping of keys to Param values, ParamMap provides an interface of `HasParam`/`GetParam`/`SetParam`/`AddParam`/`DeleteParam` functions that handle the "hard parts" of error-handling, thread-safety, change-tracking, and more. Using a ParamMap or one of its subclasses, you can read and modify parameter values and disregard the "extra work" required to implement higher-level features such as replicating changes to all other computers in a simulation.
 
 Most of the time, you'll be using `GenParamMap`s subclasses (like `Entity` or `System`), but all of them have the same Param interface. Here is an example of this interface in action. We assume here that there is an already constructed `GenParamMap` "`pmap`" that we can access with the pointer `GenParamMap* pmap`.
 
-> Typically in C++ we actually use `std::shared_ptr<GenParamMap>` instead of `GenParamMap*`
+> [!TIP]
+> Typically in C++ we actually use `std::shared_ptr<GenParamMap>` instead of `GenParamMap*`. In Python this is transparent to the user; the `st.ParamMap` object always represents a reference-counted pointer.
 
 ```c++
 // C++
@@ -160,7 +148,7 @@ my_pmap = st.ParamMap()
   - **Object in the running simulation, represented by Param values.**
   - There is significance to certain parameter values that is automatically handled by some Platform applications to render or interact with the Entity in a certain way.
     - For example, the `Location` parameter is used to communication the location of the entity relative to some reference frame. This is used to update the graphical representation of that entity.
-  - Entities use the change-tracking functionality of `GenParamMap` to detect changes, additions, and deletions of Params, and 
+  - Entities use the change-tracking functionality of `GenParamMap` to detect changes, additions, and deletions of Params, and replicate those changes to other 
 - `EntityConfig`
   - **A ParamMap that represents the "initial values" of an Entity's parameters.**
   - An `EntityConfig` object can be used to spawn an `Entity` with matching initial Param values during a running simulation.
@@ -173,6 +161,9 @@ my_pmap = st.ParamMap()
   - Further explained in another wiki doc.
 - `SystemConfig`
   - **A ParamMap that represents the "initial values" of a System's parameters.**
+
+> [!IMPORTANT]
+> _Only_ Entities have automatic replication of param changes across the simulation. Systems on-purpose do not have their per-instance parameters replicate to discourage the user from using them to store data that should exist on an Entity. \_Config objects are meant to be used as a format for sim data that is not currently representing a live object inside a running sim.
 
 ## Entity Params
 
@@ -220,14 +211,17 @@ At this point, the Platform's ParamMap-based data structures are starting to res
 
 ## System Instance Params
 
-Systems have parameters too! Their Param functions prefix `Inst` in front of `Param` in order to better distinguish them from the Entity ones. **This may change, though; param functions without `Inst` already work the same.**
+Systems have parameters too! 
+
+> [!NOTE]
+> Some C++ Systems use functions with `Inst` in front of `Param`. This is deprecated functionality. It will likely still work, but avoid using this for new code.
 ```c++
 // C++
 void SomeSystem::init()
 {
-    if(GetInstParam<bool>("WaitDuringInit"))
+    if(GetParam<bool>("WaitDuringInit"))
     {
-        sc_sleep_microsec(1000000);
+        std::this_thread::sleep_for(100ms);
     }
 }
 ```
@@ -237,17 +231,19 @@ void SomeSystem::init()
 this = st.GetThisSystem()
 
 if this.GetParam(st.VarType.bool, "WaitDuringInit"):
-    time.sleep(1.0)
+    time.sleep(0.1)
 
 ```
 
-Notably, Systems do NOT have their param changes replicated to any other computers. This is because Systems are each only supposed to run on one computer in the multiuser simulation.
+Notably, Systems do NOT have their per-instance param changes replicated to any other computers. This is because Systems are each only supposed to run on one computer in the multiuser simulation.
 
-## Nested Param
+---
+
+# Nested Param
 
 For organization purposes and other reasons, `GenParamMap` supports nesting. It does this by itself being another `GenParam` subclass.
 
-In order to access parameters that aren't at the top level of the ParamMap, use Nested param accessors, which just change out the single `key` argument (`param_key_t`) for a `keys` list (`nested_param_key_t`), which is easy to create with [List Initialization](https://en.cppreference.com/w/cpp/language/list_initialization) as demonstrated below.
+In order to access parameters that aren't at the top level of the ParamMap, use Nested param accessors, which just change out the single `key` argument (C++ `param_key_t`, Python `str`) for a `keys` list (C++ `nested_param_key_t`, Python `list[str]`), which is easy to create with [List Initialization](https://en.cppreference.com/w/cpp/language/list_initialization) as demonstrated below.
 ```c++
 // C++
 // Get the mass
@@ -279,7 +275,7 @@ if entity.HasParam(st.VarType.doubleV3, ["This","That","TheOther","SomeVector"])
 ```
 
 # EntityRef
-An EntityRef parameter is basically a wrapper around a pointer to an `Entity`, which can be used across the network like any other parameter. Use the `SC_EntityRef` type as the type for param Get/Set/Add. `SC_EntityRef` wraps a non-owning `Entity::ref` (`std::weak_ptr`), so you'll need to `.lock()` it to get an owning `Entity::owned` (`std::shared_ptr`). Setting or Adding an EntityRef requires passing a `SC_EntityRef` as input. You can construct a `SC_EntityRef` by passing an `Entity::owned` or `Entity::ref` value into a `SC_EntityRef` constructor.
+An EntityRef parameter is a wrapper around a pointer to an `Entity`, which can be used across the network like any other parameter. Use the (C++ `SC_EntityRef`, Python `st.Entity`) type as the type for param Get/Set/Add. In C++ code, `SC_EntityRef` wraps a non-owning `Entity::ref` (`std::weak_ptr`), so you'll need to `.lock()` it to get an owning `Entity::owned` (`std::shared_ptr`). Setting or Adding an EntityRef in C++ code requires passing a `SC_EntityRef` as input. You can construct a `SC_EntityRef` by passing an `Entity::owned` or `Entity::ref` value into a `SC_EntityRef` constructor.
 
 Usage example:
 ```c++
@@ -297,7 +293,7 @@ double mass = other_en->GetParam<double>("Mass");
 # Python
 # "SomeOtherEntity" is the key for an EntityRef param holding a reference to the "other" entity.
 # Notice how the key of the param does not necessarily correspond with the "other" entity's name.
-other_en = entity->GetParam(st.VarType.EntityRef, "SomeOtherEntity")
+other_en = entity->GetParam(st.VarType.entityRef, "SomeOtherEntity")
 #NOTE: No need to .lock() in python; we have manipulated the Python API functions to do .lock() internally.
 # This could result in an exception if the referenced entity has been deleted from the sim.
 
@@ -309,7 +305,7 @@ mass = other_en.GetParam(st.VarType.double, "Mass")
 # ParamArrays
 
 ## Creating Dynamic Arrays
-You can create dynamically-sized arrays of `GenParam`s using the special `GenParamArray` class. The C++ type for these ParamArrays is a `std::vector<T>` where `T` is the corresponding C++ type of the array element objects. These arrays must be of a homogenous param type, and support static- or dynamic-sized types. Some Param types may be unsupported for ParamArrays, especially soon after a new param type is added.
+You can create dynamically-sized arrays of `GenParam`s using the special `GenParamArray` class. The C++ type for these ParamArrays is a `std::vector<T>` where `T` is the corresponding C++ type of the array element objects. In Python, `list` is used. These arrays must be of a homogenous param type, and support static- or dynamic-sized types (as in memory-size, where a string would be dynamic).
 
 ## Getting a ParamArray from a `GenParamMap`
 
@@ -342,3 +338,27 @@ new_array = [ True, False, False, True ]
 pmap.AddParamArray(st.VarType.bool, "NewArray", new_array)
 # pmap now has an array at key "NewArray" with value [ true, false, false, true ]
 ```
+
+---
+
+# Advanced Info - Param C++ Implementation Details
+
+## `GenParam`
+
+Params are implemented in C++ through the `GenParam` class ([GenParam.h](https://github.com/SimDynamX/SC_Platform/blob/master/Compute_Server/server/CoreTypes/GenParam.h)). `GenParam` objects use polymorphism to cleanly handle holding a "generic" value. All `GenParam` objects have a common set of shared functionality, which means they can be handled in a common way externally.
+
+> A few of the features `GenParam` ensures exist for all param types:
+> * Store and check assumed param type when accessed.
+> * Store a timestamp for the simulation-time when the param was last modified.
+> * Lots of raw memory manipulation stuff necessary for network socket communication.
+> * Print a string showing the value of the parameter.
+
+`GenParam`s use C++ template (`function<something>(....)`) functions, which means the programmer specifies the exact param type using the corresponding C++ class for any use of a Param function. This can be done as follows.
+```c++
+GenParam<double>* my_param = new GenParam<double>(7.8);
+```
+It is possible to construct a param without specifying the initial value, but it's always best to pass in an initial value when possible. Once a `GenParam` has been constructed, you can retrieve its data as follows.
+```c++
+double x = my_param->Get();
+```
+### You can forget the above `GenParam` syntax; it is HIGHLY likely that you won't ever run into it again. This is because the Platform presents Params only through accessor functions on the objects that hold params: `GenParamMap` and its subclasses like `Entity` and `System`.
