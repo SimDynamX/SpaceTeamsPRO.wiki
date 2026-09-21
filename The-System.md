@@ -143,6 +143,12 @@ One level more complicated than Publish/Subscribe is Request/Response. As oppose
       if response is None:
           #Do something to handle failure, log an error, or fatal-log and stop the sim.
       ```
+      or
+      ```python
+      response = st.SimGlobals.Request(...)
+      if response is not None:
+          #Continue inside this indented scope
+      ```
   - `RequestAsync` is an alternative function available in C++ where the `std::future` object is returned for the user to implement their own waiting scheme.
   - `RequestAsyncWithDelegate` is suitable for situations when you want to wrap some Request/Response code with a delegate function that will be ran with the received response payload to transform it into a more structured form. A good example of this is for `CaptureImageAsync`, where we have a recv-delegate that rearranges the parameter response into a `CapturedImage` object which fulfills the future the `CaptureImageAsync` returns.
 - `Respond` and `RequestAsyncWithDelegate` also have optional `independentThread`, with the same behavior as described above.
