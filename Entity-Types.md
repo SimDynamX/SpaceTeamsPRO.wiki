@@ -182,4 +182,16 @@ Place a Gadget as a 2D panel within the simulation, instead of as part of a Pawn
 			},
     ```
 
+
+### Widget Panel Example - Camera Display
+
+> WIP
+
+### Widget Panel Example - Text Display
+
+> WIP
+
+### VR-Interactable Entities
+- Joysticks (rotational hand controllers), translational hand controllers, throttles, buttons
+
 > WIP
