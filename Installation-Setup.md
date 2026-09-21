@@ -10,8 +10,6 @@ Written by Connor Jakubik
 
 ---
 
-### Also available in video form (up to date for v0.54.2): 
-
 01. Ensure you've made an account on [spaceteamspro.com](https://www.spaceteamspro.com/) and filled out your account registration information. You can test this by logging in again on [spaceteamspro.com](https://www.spaceteamspro.com/).
 01. Install the `Launchpad` installer program.
     01. This is available on [spaceteamspro.com](https://www.spaceteamspro.com/) after making an account.
