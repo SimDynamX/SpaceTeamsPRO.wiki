@@ -14,10 +14,10 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
+01. `2026/09/21` [Installation & Setup](Installation-Setup)
+01. `2026/09/21` [Starting your First Sim](Starting-your-First-Sim)
 01. `2026/08/26` [Python API Docs](Python-API-Docs)
 01. `2026/07/17` [The Parameter](The-Parameter)
-01. `2026/06/10` [Starting your First Sim](Starting-your-First-Sim)
-01. `2026/06/03` [Installation & Setup](Installation-Setup)
 01. `2026/05/25` [C++ Developer Setup](Cpp-Developer-Setup)
 
 ***
@@ -30,8 +30,8 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 
 # Installing Space Teams
 01.  ☑️ `2025/10/14` [System Requirements](System-Requirements)
-01.  ☑️ `2026/06/03` [Installation & Setup](Installation-Setup) ⭐
-01.  ☑️ `2026/06/10` [Starting your First Sim](Starting-your-First-Sim) ⭐
+01.  ✅ `2026/09/21` [Installation & Setup](Installation-Setup) ⭐
+01.  ✅ `2026/09/21` [Starting your First Sim](Starting-your-First-Sim) ⭐
 
 <!-- Add section Sim Creation Fundamentals -->
 <!-- Making a New Sim - New Sim Wizard -->
