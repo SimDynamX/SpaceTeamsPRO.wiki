@@ -30,7 +30,7 @@ Space Teams _Field Effects_ are a standardized way to program spatial or volumet
 _Entities_ each have a chosen _Propagator_, which is code in charge of dynamic movement. The `ST_Rigid_Body` propagator applies forces, torques, and the `Gravity` _Field Effects_ to move an entity. The `SPICE` propagator uses NASA's NAIF SPICE library to apply ephemeris data (a pre-recorded trajectory) to an entity.
 
 As a basic example, a docking simulation in low Earth orbit may have the following components:
-- Entities
+- **Entities**
   - Crew Capsule
     - Propagator: ST_Rigid_Body
   - Space Station
@@ -41,12 +41,12 @@ As a basic example, a docking simulation in low Earth orbit may have the followi
     - Propagator: SPICE
   - Sun
     - Propagator: SPICE
-- Systems
+- **Systems**
   - Thruster Control, which creates and sends thruster commands
   - Thruster Actuators, which applies thruster commands as forces and torques on the Crew Capsule
   - Docking Sequence, which is tracking relative state of the capsule and station, and ends the sim when the docking is complete
-  - Docking Telemetry, which is recording telemetry data to a csv
-- Field Effects
+  - Docking Telemetry, which is recording telemetry data to a .csv file
+- **Field Effects**
   - Earth Spherical Harmonic Gravity (a higher order model incorporating perturbations)
   - SphericalGravity
     - Gravitator: Sun
