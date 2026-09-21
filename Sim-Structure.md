@@ -29,8 +29,6 @@ Space Teams [_Systems_](The-System) are pieces of code that hold all of the **be
 
 The _Space Teams Platform_ simulation environment is structured as a distributed system of programs, where the simulation data is replicated on all programs, and modifications to simulation state are transmitted to other programs to be eventually consistent. The _Compute_Server_ is where all C++-defined simulation behaviors (C++ Systems) are executed. _SpaceCRAFT_, the Unreal Engine client program, is where any 3D graphics and sim interaction happens, including flat-screen and VR. Additional programs are started for things such as Python Systems. In all programs in the Platform, a copy of all of the Entities / Parameters exists. The general assumption for programs is that they can treat their copy of the simulation Entities and Parameters as the up-to-date current state of the simulation, as the change-replication happens in the background.
 
-Any number of programs can join a simulation. All programs are treated as equal contributors to the simulation. This means all Space Teams simulations are multiuser simulations with zero modifications required to scale to many additional users. The network configuration of one Unreal client and a Compute_Server is basically the same as an arbitrary number of Unreal clients being connected.
-
 Space Teams provides web services to authenticate users, manage Orgs, and provide easy methods for hosting multiuser simulations. Org access controls permissions for uploaded files, multiuser session joining, and other online details.
 
 ## Non-Programmer User interfaces
@@ -39,13 +37,15 @@ The user can create and edit simulations, import and configure sim assets such a
 
 ## Programmer User interfaces
 
-To write simulation behavior in C++, a user duplicates our template System subclass through a tool to establish all the boilerplate code, then writes code inside the `load()`, `init()`, `update()` and other System member functions that will be called by the Compute_Server in a thread specific to that System during the simulation. The build system for Systems is CMake, and we compile to the C++20 standard. The user is free to link external libraries that are already present in Space Teams or that they include inside their self-contained packages.
+To write simulation behavior in C++, a user can modify or create a C++ subclass of the System class. The code they write inside of the `load()`, `init()`, `update()` and other System member functions is compiled into a binary library file (DLL/SO), and a Simulation Configuration file can reference that System library to create an instance of it to run inside of a simulation. Each System is in its own thread, and uses a typical C++20/CMake build system, so the user is free to link external libraries and manage their own timing as they choose.
 
-For writing simulation behavior in Python instead of C++, Space Teams includes a Python API library. This library encapsulates most of the functionality of the Compute_Server. The Python scripts that use it are 100% "normal" Python, as opposed to "embedded" python scripting where you can't install pip packages. To write simulation behavior in C++, a user includes a small section at the top of a Python script which sets up the connection to the simulation and initializes global Space Teams objects. When running a sim with Python Systems, a separate python process is started per Python System instance from a STP-specific virtual environment. Those python processes load the sim then connect to the Compute_Server instance that started them to join the sim.
+> Details: To write simulation behavior in C++, a user duplicates our template System code files through a tool to establish all the boilerplate code, then writes code inside the `load()`, `init()`, `update()` and other System member functions that will be called by the Compute_Server in a thread specific to that System during the simulation. While the calls to init and update are scheduled by the Compute_Server according to the frequency on a System instance, the System code is free to ignore this scheduled update behavior and operate its own loop, take extra time for updates, etc.
+
+For writing simulation behavior in Python instead of C++, Space Teams includes a Python API library. This library makes most of the sim interface functionality available in C++ also available in Python. The Python scripts that use it are 100% "normal" Python, as opposed to "embedded" python scripting where you can't install pip packages. To write a Python System that will join a sim properly, a user includes a small section at the top of a Python script which sets up the connection to the simulation and initializes global Space Teams objects. When running a sim with Python Systems, a separate python process is started per Python System instance from a STP-specific virtual environment. Those python processes load the sim then connect to the Compute_Server instance that started them to join the sim.
 
 > Details: We include the installer for a particular version of Python alongside our application because we can't easily build Python API versions for more than that one version. Our install/setup scripts create a python Virtual Environment in your `AppData/Local/SimDynamX/STPro/Versions/.../py` folder, which is set up with our baseline set of python packages like `numpy`. 
 > 
-> Python System script processes are spun off from the Compute_Server process using `.\sc_python.bat` (for Windows) with special configuration options in order to connect to the running sim. The user can install more pip packages through `.\sc_python_pip.bat install ____`.
+> Python System script processes are spun off from the Compute_Server process using `.\st_python.bat` (for Windows) with special configuration options in order to connect to the running sim. The user can install more pip packages through `.\st_pip.bat install ____`.
 
 # Timekeeping
 Main wiki page: [Timekeeping](Timekeeping)
@@ -59,7 +59,7 @@ The Space Teams Platform has special requirements for timekeeping. During a mult
 01. Provide threadsafe async access to read the time and write timescale and time-jump clock modifications.
 01. Synchronize clock modifications across a network to for a multiuser sim.
 
-To fulfill these requirements, we implemented an eventual-consistency system which accumulates clock modifications over real-world "wall" time from all clients in the network, then recomputes the sim time from those modifications every time the clock is read. This means, with the assumption that all clients have a synchronized real-world "wall" time, they will have a synchronized sim-time (after clock modification messages have been received through the network). This functionality is available through the `SimClock` functions in `SimGlobals`.
+To fulfill these requirements, we implemented an eventual-consistency system which receives clock modifications over real-world "wall" time from all clients in the network, then recomputes the sim time from those modifications every time the clock is read. This means, with the assumption that all clients have a synchronized real-world "wall" time, they will have a synchronized sim-time. This functionality is available through the `SimClock` functions in `SimGlobals`.
 
 # Time-based Extrapolation
 
@@ -89,10 +89,12 @@ To make a simulation in Space Teams, one makes a Simulation Configuration (sim c
 
 Main wiki page: [Logging & Error Handling](Logging-Error-Handling)
 
-On the Compute_Server or any Python System, console output as well as logging to a file are all handled by our custom-made _Atomic Logger_ feature. This is a threadsafe logging framework that has configurable console and file outputs, does colored text output with ANSI escape sequences, and allows many separately-configured Logger objects to write to overlapping sets of output files / pipes with proper mutual-exclusion locking.
+On the Compute_Server or any Python System, console output as well as logging to a file are all handled by our custom-made _Atomic Logger_ feature. 
+
+> Details: This is a threadsafe logging framework that has configurable console and file outputs, does colored text output with ANSI escape sequences, and allows many separately-configured Logger objects to write to overlapping sets of output files / pipes with proper mutual-exclusion locking.
 
 When an unhandled exception or other internal error occurs in either a C++ System or a Python System, unless a particular option is changed, the exception is caught and printed by the Fatal log function.
 
-In the SpaceCRAFT Unreal Engine client, fatal errors are typically handled by popping up a modal window with the error message and asking if the user wants to quit or return to the menu. SpaceCRAFT itself doesn't have logging enabled in the User Release at this time (v0.28.0); Unreal logging is limited to development builds.
+In the SpaceCRAFT Unreal Engine client, fatal errors are typically handled by popping up a modal window with the error message and asking if the user wants to quit or return to the menu. SpaceCRAFT.exe itself doesn't have logging enabled in the User Release at this time (v0.28.0); Unreal logging is limited to development builds.
 
-### While it is very out-of-date, the [AIAA 2021 paper about the Platform](Platform-Paper-AIAA-SciTech-2021) also treats this topic.
+# While it is very out-of-date, the [AIAA 2021 paper about the Platform](Platform-Paper-AIAA-SciTech-2021) also describes our approach to simulation structure.
