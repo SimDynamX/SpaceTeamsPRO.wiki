@@ -1,7 +1,7 @@
 | [The Fundamentals](Home#the-fundamentals) → The Entity / Entity Common Parameters |
 |------------------------------------|
 
-### Up to date for Platform 0.37.0
+### Up to date for Platform 0.54.2
 
 Written by Connor Jakubik.
 
@@ -70,13 +70,14 @@ The `Propagator` of an entity controls how the entity 3D graphics representation
 
 ### Necessary for all Propagators besides `No_Body`
 - `Dynamics`/`ResidentFrame` (`EntityRef`)
+  - Also called `ParentFrame` in some functions and UI.
   - Chooses a body-fixed frame of an Entity to be the coordinate basis to express all dynamics parameters on this Entity.
   - For example, if you set a ResidentFrame of Mars for an entity, and set its location to [1.1 * Mars Radius, 0, 0], the Entity will start at 0,0 Latitude/Longitude above the surface.
-  - Functions: `getResidentFrame()`, `setResidentFrame()`
+  - Functions: `getResidentFrame()`, `setResidentFrame()`, `getParentFrame()`, `setParentFrame()`
   - Default: Sim Base Frame
     - Highly recommended to always use a ResidentFrame that is not defaulted.
 - `Location`, `Rotation`, `Velocity`, `AngVelocity`, `Acceleration`, `AngAcceleration`
-  - All of type `doubleV3` besides `Rotation` which is `doubleV4`
+  - All of type `doubleV3` besides `Rotation` which is `doubleV4` (xyzw passive quaternion, normalized w-positive)
   - These are the state parameters of an Entity. They are used in combination with their sim timestamp to extrapolate the state of an Entity.
   - These parameters will be added if they are missing.
   - **Almost always, these are not directly get/set; use Reference Frame-aware Entity `getLocation()`, `getRotation()`, `setLocation()`, `setRotation()`, etc functions instead.**
