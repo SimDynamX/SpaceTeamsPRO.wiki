@@ -5,13 +5,11 @@
 
 Written by Connor Jakubik
 
-Also available in video form: 
-- Flat Screen: 
-    - Menus https://youtu.be/pP4o9NXJlWA?si=nRBY8cU18R2LWa7m
-    - Solar System Tour demo https://youtu.be/gkGeSkD8emM?si=GPFCweLZkQDW5PAG
-- VR: 
-    - (Outdated) VR Menus: https://youtu.be/KmV7PsColAs?si=e6GNTSXDhOUgyX6j
-    - VR Solar System Tour demo https://youtu.be/CGDEgua3b7Y?si=t_XnxWs0tytQ_g1s
+### Related Videos:
+- [Lesson 1.2: Main Menu Overview - Introduction to Space Teams PRO](https://youtu.be/pP4o9NXJlWA?si=-gWlnOfxGN-zHZXo)
+- [Tutorial 1.5 - Solar System Tour Demo](https://youtu.be/gkGeSkD8emM?si=GPFCweLZkQDW5PAG)
+- [(Outdated) VR Menu & Solar System Explorer](https://youtu.be/KmV7PsColAs?si=e6GNTSXDhOUgyX6j)
+- [Tutorial 1.5 - Solar System Tour VR Demo](https://youtu.be/CGDEgua3b7Y?si=mL8-wIK3MNt-P00H)
 
 > Prerequisites:
 > - https://github.com/SimDynamX/SpaceTeamsPro/wiki/Installation-Setup
