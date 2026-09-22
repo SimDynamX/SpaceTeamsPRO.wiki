@@ -14,6 +14,7 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
+01. `2026/09/21` [Making a New Sim - New-Sim Wizard](New-Sim-Wizard)
 01. `2026/09/21` [The System](The-System)
 01. `2026/09/21` [The Entity / Entity Common Parameters](The-Entity)
 01. `2026/09/21` [The Parameter](The-Parameter)
@@ -34,9 +35,9 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01.  ✅ `2026/09/21` [Installation & Setup](Installation-Setup) ⭐
 01.  ✅ `2026/09/21` [Starting your First Sim](Starting-your-First-Sim) ⭐
 
-<!-- Add section Sim Creation Fundamentals -->
 # Sim Creation Fundamentals
-01.  ☑️ `2024/11/11` [Making a New Sim - New-Sim Wizard](New-Sim-Wizard) ⭐
+**Basic simulation editing without needing to understand Space Teams internals.**
+01.  🚧 `2026/09/21` [Making a New Sim - New-Sim Wizard](New-Sim-Wizard) ⭐
 <!-- Making a New Sim - New Sim Wizard -->
 <!-- Adding Entities -->
 <!-- Adding Pawns -->
