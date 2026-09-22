@@ -36,12 +36,10 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01.  ✅ `2026/09/21` [Starting your First Sim](Starting-your-First-Sim) ⭐
 
 # Sim Creation Fundamentals
-**Basic simulation editing without needing to understand Space Teams internals.**
+**Basic simulation editing without needing to understand Space Teams sim structure.**
 01.  🚧 `2026/09/21` [Making a New Sim - New-Sim Wizard](New-Sim-Wizard) ⭐
-<!-- Making a New Sim - New Sim Wizard -->
-<!-- Adding Entities -->
-<!-- Adding Pawns -->
-<!-- Configuring Physics -->
+01.  ❌ `2026/00/00` [In-Sim User Interface](In-Sim-User-Interface) ⭐
+<!-- Basic Param Editing on top of presets? -->
 
 <a name="the-fundamentals"></a>
 # Programming Fundamentals
@@ -53,7 +51,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 01.  🚧 `2025/11/20` [Entity Types](Entity-Types) ⭐
 01.  ✅ `2026/09/21` [The System](The-System) ⭐
 01.  ☑️ `2024/08/03` [The Sim Config](The-Sim-Config) ⭐
-01.  🚧 `2021/10/18` [The Entity Config](The-Entity-Config) ⭐
+01.  🚧 `2021/10/18` [The Entity Config](The-Entity-Config)
 01.  🚧 `2025/12/11` [Simulation Design](Sim-Design)
 
 # Simulation Development Workflow
@@ -63,7 +61,7 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 
 ### General
 01.  ☑️ `2026/02/13` [Logging & Error Handling](Logging-Error-Handling) ⭐
-01.  ❌ `2023/00/00` [Making Sim Configs](Making-Sim-Configs) ⭐
+01.  ❌ `2026/00/00` [Making Sim Configs](Making-Sim-Configs) ⭐
 01.  🚧 `2024/03/27` [Sim Config Editor](Sim-Config-Editor) ⭐
 01.  ☑️ `2025/08/01` [Importing 3D Models](Runtime-Model-Import)
 01.  ❌ `2025/01/03` [Catalog of Core Assets](Asset-Catalog)
