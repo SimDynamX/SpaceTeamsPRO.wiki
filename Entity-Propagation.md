@@ -85,12 +85,12 @@ Each Entity is assigned a Propagator, which is responsible for handling Field Ef
   - Automatically applies `Spicy` system, which uses NAIF SPICE to drive entity state from ephemerides.
   - Does not take into account PhysEffects or FieldEffects.
   - Entity not blocked by collisions.
-- `Unreal_Chaos`: (PARTIALLY IMPLEMENTED)
+- `Unreal_Chaos`:
   - Automatically sets up Unreal's Chaos physics engine for this entity, which propagates based on PhysEffects and the Gravity FieldEffect.
   - The program that "possesses" (takes responsibility for controlling) this Entity feeds its physics state back into parameters.
-  - Handles all PhysEffects.
+  - Handles all PhysEffects besides (WIP) Delta and Override effects.
   - Entity collides with objects in the sim.
-- `Unreal_Pawn`: (PARTIALLY IMPLEMENTED)
+- `Unreal_Pawn`:
   - Retrieves entity state from Unreal client pawn, which is controlled by a user.
   - The program that "possesses" (takes responsibility for controlling) this Entity feeds its physics state back into parameters.
   - Does not take into account PhysEffects or FieldEffects.
@@ -110,5 +110,7 @@ There are two methods to directly affect an Entity’s motion: state setting fun
 Using FieldEffects and PhysEffects, many varied parts of a simulation can affect the dynamics of an Entity without typical distributed-systems issues with synchronization and timing.
 
 ## Changing Propagator Mid-Sim
+
+This can have unexpected consequences if changing between fundamentally different propagators, such as Custom / ST_Rigid_Body. Changing between ST_Rigid_Body and Unreal_Chaos should work ok. Your mileage may vary depending on sim propagator configs, graphics frame, etc.
 
 > WIP
