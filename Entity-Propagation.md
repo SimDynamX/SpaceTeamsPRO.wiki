@@ -1,7 +1,7 @@
 | [Physics and Propagation](Home#physics-and-propagation) → Entity Propagation |
 |------------------------------------|
 
-### Up to date for Platform 0.41.1
+### Up to date for Platform 0.54.2
 
 Written by Connor Jakubik.
 
