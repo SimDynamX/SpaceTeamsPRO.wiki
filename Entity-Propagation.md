@@ -110,5 +110,5 @@ There are two methods to directly affect an Entity’s motion: state setting fun
 Using FieldEffects and PhysEffects, many varied parts of a simulation can affect the dynamics of an Entity without typical distributed-systems issues with synchronization and timing.
 
 ## Changing Propagator Mid-Sim
-Not yet a stable feature.
+
 > WIP
