@@ -38,6 +38,11 @@ After some loading time, you should see the Earth from above, exactly how it sho
 
 <!-- This section is replicated in the In-Sim User Interface section -->
 ## Controls & Tips (`UIP2D_Spectator` pawn)
+- Right-click-and-drag to change view direction.
+- Use `WASD`, `Space`, and `Ctrl` keys for movement, respectively forward/left/back/right, up, and down.
+  - Some of these commands may not do anything for, for example, the surface walking pawn type.
+  - In unconstrained-Z-axis mode (sometimes when not near a planet), use `Q` and `E` to roll the camera view.
+  - Gamepad controller input also works.
 - Press `Tab` to cycle between view modes.
 - Click the `Help` button on the top bar to display controls for the spectator pawn (the entity you are inhabiting).
 - Many of the UI elements have tooltips that explain more when hovered.
