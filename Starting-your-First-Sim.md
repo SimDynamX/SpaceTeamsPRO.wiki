@@ -59,7 +59,7 @@ After some loading time, you should see the Earth from above, exactly how it sho
   - If timescale is `0.0x`, pressing `,` will change timescale to `0.001x`, and pressing `.` will change timescale to `1.0x`.
   - If sim time matches real-life time within ~2 seconds of margin, `Realtime` will show in place of the timescale.
   - Pressing `RAlt`-`,` will force time to flow negative, and `RAlt`-`.` will force time to flow positive.
-- You can bring up more UIs from the Gadgets button; drag and drop them into the left or right tab.
+- More information in the [In-Sim User Interface page](In-Sim-User-Interface).
 
 
 ## Also try the sim in VR
