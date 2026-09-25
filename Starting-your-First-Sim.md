@@ -36,6 +36,7 @@ This guide will take you through the process to start the Solar System Explorer 
 
 After some loading time, you should see the Earth from above, exactly how it should look if you were in space right now (besides the cloud coverage). The screen may be black if the sun is on the other side of the Earth. The entire solar system is explorable in this demo.
 
+<!-- This section is replicated in the In-Sim User Interface section -->
 ## Controls & Tips (`UIP2D_Spectator` pawn)
 - Press `Tab` to cycle between view modes.
 - Click the `Help` button on the top bar to display controls for the spectator pawn (the entity you are inhabiting).
