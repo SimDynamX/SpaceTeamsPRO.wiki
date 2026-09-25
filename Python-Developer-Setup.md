@@ -35,8 +35,8 @@ Written by Connor Jakubik
 
 There are several ways to do python development; here is one way that is the typical way we at SimDynamX set it up.
 01. Install Visual Studio Code <https://code.visualstudio.com/> and open it
-01. Do `Open Folder` to `C:\Users\YOUR WINDOWS USERNAME\AppData\Local\SimDynamX\STPro\Assets`
-01. Open one of the .py files in `Repos/`, or create one yourself and open it.
+01. Do `Open Folder` to `C:\Users\YOUR WINDOWS USERNAME\AppData\Local\SimDynamX\STPro`
+01. Open one of the .py files in `/Assets/Repos/`, or create one yourself in `/Assets` and open it.
 01. If prompted, install the recommended python extensions, and wait for those installs to complete
 01. Set your Python interpreter to the one that was installed during setup
     01. While having a python file open, click the python version number in the bottom right of the screen
