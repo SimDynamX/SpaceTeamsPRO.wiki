@@ -27,7 +27,7 @@ Space Teams [_Systems_](The-System) are pieces of code that hold all of the **be
 
 Space Teams _Field Effects_ are a standardized way to program spatial or volumetric math models such as gravity, and be able to sample a cumulative effect from all contributing models for a point in space from anywhere in the simulation.
 
-_Entities_ each have a chosen _Propagator_, which is code in charge of dynamic movement. The `ST_Rigid_Body` propagator applies forces, torques, and the `Gravity` _Field Effect_ to move an entity. The `SPICE` propagator uses NASA's NAIF SPICE library to apply ephemeris data (a pre-recorded trajectory) to an entity.
+_Entities_ each have a chosen _Propagator_, which is code in charge of dynamic movement. The `ST_Rigid_Body` propagator applies forces, torques, and the `Gravity` _Field Effect_ to move an entity. The `SPICE` propagator uses NASA's NAIF SPICE library to apply ephemeris data (a pre-recorded trajectory) to an entity. Other standardized or user-created propagators can be used as well.
 
 As a basic example, a docking simulation in low Earth orbit may have the following components:
 - **Entities**
