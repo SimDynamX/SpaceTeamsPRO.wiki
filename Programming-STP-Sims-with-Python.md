@@ -6,10 +6,14 @@
 
 Written by Neil McHenry. 
 
+> Prerequisites:
+> - https://github.com/SimDynamX/SpaceTeamsPro/wiki/Sim-Structure
+> - https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Parameter
+
 ---
 
 > [!NOTE]
-> This page explains how to author and run custom Python systems that interact with live simulations. For initial state configuration and JSON syntax, review [The Sim Config](https://www.google.com/search?q=The-Sim-Config). For parameter typing details, review [The Parameter](https://www.google.com/search?q=The-Parameter).
+> This page explains how to author and run custom Python systems that interact with live simulations. For initial state configuration and JSON syntax, review [The Sim Config](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/The-Sim-Config). For parameter typing details, review [The Parameter](https://github.com/SimDynamX/SpaceTeamsPro/wiki/The-Parameter).
 
 # Programming STP Sims with Python
 
