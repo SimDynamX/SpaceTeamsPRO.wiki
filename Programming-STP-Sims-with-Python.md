@@ -1,4 +1,4 @@
-| [The Fundamentals](https://www.google.com/search?q=Home%23the-fundamentals) → [Programming Behaviors](https://www.google.com/search?q=Home%23programming-behaviors) → Programming STP Sims with Python |
+| [The Fundamentals](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Home#the-fundamentals) → Programming STP Sims with Python |
 | --- |
 
 
