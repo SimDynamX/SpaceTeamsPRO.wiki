@@ -14,13 +14,11 @@ The date next to the page is the last-edited date in `YYYY/MM/DD` format.
 
 ### Most Recent Additions/Changes
 You can see the exact content of the change by clicking the `__ revisions` link next to the title on any page, and comparing the latest iteration with an earlier copy.
+01. `2026/10/14` [Programming STP Sims with Python](Programming-STP-Sims-with-Python)
+01. `2026/10/14` [Make a New Python System](Make-New-Python-System)
 01. `2026/09/21` [Making a New Sim - New-Sim Wizard](New-Sim-Wizard)
 01. `2026/09/21` [The System](The-System)
 01. `2026/09/21` [The Entity / Entity Common Parameters](The-Entity)
-01. `2026/09/21` [The Parameter](The-Parameter)
-01. `2026/09/21` [Space Teams Platform Simulation Structure](Sim-Structure)
-01. `2026/09/21` [Installation & Setup](Installation-Setup)
-01. `2026/09/21` [Starting your First Sim](Starting-your-First-Sim)
 
 ***
 
@@ -68,8 +66,9 @@ You can see the exact content of the change by clicking the `__ revisions` link 
 
 ### Python
 01.  ☑️ `2024/11/11` [Python Developer Setup](Python-Developer-Setup)
-01.  ☑️ `2024/06/18` [Make a New Python System](Make-New-Python-System)
-01.  ✅ `2026/08/26` [Python API Docs](Python-API-Docs)
+01.  ✅ `2026/10/14` [Make a New Python System](Make-New-Python-System)
+01.  ✅ `2026/10/14` [Programming STP Sims with Python](Programming-STP-Sims-with-Python)
+01.  ✅ `2026/10/14` [Python API Docs](Python-API-Docs)
 01.  ☑️ `2026/02/13` [Python System Debugging](Python-System-Debugging)
 
 ### C++
