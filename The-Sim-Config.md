@@ -542,7 +542,7 @@ For both Entities and Systems, initial parameter values are defined in Sim Confi
 ```
 
 ## Parameter Keys
-For high performance in the core code of Space Teams, we have decided to set limitations on parameter keys that allow us to encode them into 64-bit hash values. The first 6 characters, each with 6 bits, are reproducible from the 64-bit hash. 
+For high performance in the core code of Space Teams, we have decided to set limitations on parameter keys that allow us to encode them into 64-bit hash values. Keys are also limited to 31 characters in length.
 
 Valid characters for param keys are limited to (in sorting order):
 - `#`
@@ -551,7 +551,8 @@ Valid characters for param keys are limited to (in sorting order):
   - interleaved to alphabetize without case sensitivity (AaBbCc...)
 - `_`
 
-The remaining 28 bits after the 36-bit reversible section are taken up by a rolling polynomial hash of the rest of the letters in the string, which provides deterministic and mostly-unique values. This means that only the first 6 characters of a param key are guaranteed to sort properly and be unique, but typical use of Space Teams where key length is under ~16 characters is likely to never run into an issue with two different key strings hashing to the same value.
+> Key Hash Details:
+> The first 6 characters, each with 6 bits, are reproducible from the 64-bit hash. The remaining 28 bits after the 36-bit reversible section are taken up by a rolling polynomial hash of the rest of the letters in the string, which provides deterministic and mostly-unique values. This means that only the first 6 characters of a param key are guaranteed to sort properly and be unique, but typical use of Space Teams where key length is under ~16 characters is likely to never run into an issue with two different key strings hashing to the same value.
 
 ## Parameter Values
 
