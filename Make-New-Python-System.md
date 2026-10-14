@@ -14,29 +14,42 @@ Written by Connor Jakubik
 
 01. Copy `Compute_Server/packages/Template_Python/Template_Python.py` (in the STPro install directory) and paste the copy somewhere.
 01. Rename the file.
-01. The boilerplate code that is at the top of the template python script needs to be retained exactly as-is. This is what it might look like:
+01. The boilerplate code that is at the top of the template python script needs to be retained. This is what it might look like:
 ```python
-# THIS COMMENT LINE SHOULD BE THE FIRST LINE OF THE FILE!
-# DON'T CHANGE ANY OF THE BELOW; NECESSARY FOR JOINING SIMULATION
 import os, sys, time, datetime, traceback
 import spaceteams as st
+import numpy as np
+# Can import other modules here, but any code that actually executes before st.connect_to_sim() 
+# will have less helpful logging and error handling. SimGlobals and logger functions are not yet available.
+
+def before_init():
+    pass # Replace this to run code during the Sync state that needs to finish before Init starts anywhere in the sim.
+    # Sync state is where Sim Editing is done, so code in here shouldn't change parameters that would
+    # make saving and reloading the sim problematic.
+
+def before_runtime():
+    pass # Replace this to run code during the Init state that needs to finish before Runtime starts anywhere in the sim.
+
+#################################################################
+# DON'T CHANGE ANY OF THE BELOW; NECESSARY FOR JOINING SIMULATION
 def custom_exception_handler(exctype, value, tb):
     error_message = "".join(traceback.format_exception(exctype, value, tb))
     st.logger_fatal(error_message)
     exit(1)
 sys.excepthook = custom_exception_handler
+st.BeforeInit(before_init)
+st.BeforeRuntime(before_runtime)
 st.connect_to_sim(sys.argv)
-import numpy as np
 # DON'T CHANGE ANY OF THE ABOVE; NECESSARY FOR JOINING SIMULATION
-################################################################
+#################################################################
 ```
 04. Explanation of boilerplate code here:
-    - It's very important that this code stays intact and unmodified, and that it's the first non-comment lines of code in your file. Otherwise, hard-to-debug issues may happen.
+    - It's very important that this code stays intact, and that no non-function lines of python code exist before it in your file. Otherwise, hard-to-debug issues may happen due to code executing before the exception handler has a chance to pass the exception to the log file.
     - `import spaceteams as st` imports the Space Teams Python API module. This will only work with the python interpreter we bundle with Space Teams, or exactly matching versions.
     - `custom_exception_handler` - Because the python scripts are started in a new process, in order to see console output in the event of an error, we need to replace the default `sys.excepthook` error-reaction with our own version that uses the `spaceteams` module `logger_fatal()` function which properly outputs to the space teams logs for this python system instance. `logger` functions are, however, only functional while a sim is running / connected-to.
-    - `st.connect_to_sim` connects the python process to the STPro sim.
-    - `import numpy as np` tries importing numpy. If this fails, there is likely an issue in python setup, and the exception is logged to the log file.
+    - `st.connect_to_sim` connects the python process to the STP sim.
 01. You can modify any lines below this boilerplate.
 
 # Next Steps
-01. Consult the [Python API Docs](Python-API-Docs) for further functionality.
+01. See the [Programming STP Sims with Python tutorial](Programming-STP-Sims-with-Python).
+01. Consult the [Python API Docs](Python-API-Docs) for functionality details.
