@@ -46,8 +46,8 @@ st.connect_to_sim(sys.argv)
 04. Explanation of boilerplate code here:
     - It's very important that this code stays intact, and that no non-function lines of python code exist before it in your file. Otherwise, hard-to-debug issues may happen due to code executing before the exception handler has a chance to pass the exception to the log file.
     - `import spaceteams as st` imports the Space Teams Python API module. This will only work with the python interpreter we bundle with Space Teams, or exactly matching versions.
-    - The `before_init()` code is waited-on before the sim is allowed to continue to `Init` SimState.
-    - The `before_runtime()` code is waited-on before the sim is allowed to continue to `Runtime` SimState.
+    - The `before_init()` code is waited-on before the sim is allowed to continue to `Init` SimState. This code is ran "during" the `st.connect_to_sim` call.
+    - The `before_runtime()` code is waited-on before the sim is allowed to continue to `Runtime` SimState. This code is ran "during" the `st.connect_to_sim` call.
     - `custom_exception_handler` - Hooks unhandled exceptions to `st.logger_fatal()`. When code crashes, the full Python traceback is routed into the active session log in `/AppData/Local/SimDynamX/STPro/Logs/` as a synchronized log message. Without this, python print and exception outputs are still routed to their respective log files, but may have bad behavior causing them to be interleaved with other output, or other sim backend issues.
     - `st.connect_to_sim` connects the python process to the STP sim.
 01. You can modify any lines below this boilerplate.
