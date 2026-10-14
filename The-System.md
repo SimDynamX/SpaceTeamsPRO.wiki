@@ -64,9 +64,7 @@ Python Systems have their `.py` file specified as `Source` instead of their DLL,
 
 The Python API is as close as possible to the C++ API syntax. Instead of templates on param functions to identify the variable type of the param value, the first argument is `st.VarType.something`.
 
-## Code Examples
-Take a look at how we make `packages/TestingTools/ParamWrangler.py`.
-> Work in progress
+See ["Programming STP Sims with Python"](Programming-STP-Sims-with-Python) for more on this topic.
 
 # Order of Ops Guarantees
 
