@@ -27,5 +27,6 @@ We took most of the functionality that is available to sim developers in C++ and
 | entityID | `EntityID_t` | `uuid.UUID` |
 | ParamArray of type | `std::vector<type>` | `list[type]` |
 
+See parameter variable type descriptions in [the Parameter wiki page](The-Parameter).
 
 # Link to Python API Documentation: https://simdynamx.github.io/stp-python-api-docs/
