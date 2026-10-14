@@ -49,7 +49,7 @@ In Space Teams PRO, simulation tasks are organized cleanly into **State** and **
 Systems can be written as compiled C++ shared libraries (`.dll` or `.so`) or as standalone Python scripts (`.py`). When a simulation starts, `Compute_Server` launches configured Python systems as separate processes and connects them directly to the simulation runtime.
 
 > [!IMPORTANT]
-> **Replication Rule:** *Only* Entities have automatic parameter replication across the network. System instance parameters do not replicate. Systems are designed to execute locally, updating entity parameters that the platform core then synchronizes across all users. So, don't use System instance parameters to store information that needs to be saved or that may be required by another portion of the sim.
+> **Replication Rule:** *Only* Entities have automatic parameter replication across the network. System instance parameters do not replicate. Systems are designed to execute locally, updating entity parameters that the platform core then synchronizes across all users. So, don't use System instance parameters to store information that needs to be saved mid-sim or that may be required by another portion of the sim.
 
 ---
 
