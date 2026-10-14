@@ -144,7 +144,7 @@ We are using microseconds (1E-6 second) as our unit for timekeeping for time-poi
 ## Python
 
 ```python
-import SC_Compute_Server as st
+import spaceteams as st
 
 # These are wrappers of the corresponding C++ functions above.
 st.SimGlobals_SimClock_Freeze()
