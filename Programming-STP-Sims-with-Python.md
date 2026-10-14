@@ -55,47 +55,57 @@ Systems can be written as compiled C++ shared libraries (`.dll` or `.so`) or as 
 
 ## 2. Python System Lifecycle and Boilerplate
 
-Every Space Teams Python system must open with the standard connection boilerplate. Place this at the top of your script:
+Every Space Teams Python system must open with the standard connection and sim start boilerplate. Follow the instructions here on [making a new Python System](Make-New-Python-System) then come back.
+
+Here is the top section of Python Template boilerplate code from v0.54.2:
 
 ```python
-# DON'T CHANGE ANY OF THE BELOW; NECESSARY FOR JOINING SIMULATION
 import os, sys, time, datetime, traceback
 import spaceteams as st
 import numpy as np
+# Can import other modules here, but any code that actually executes before st.connect_to_sim() 
+# will have less helpful logging and error handling. SimGlobals and logger functions are not yet available.
 
+def before_init():
+    pass # Replace this to run code during the Sync state that needs to finish before Init starts anywhere in the sim.
+    # Sync state is where Sim Editing is done, so code in here shouldn't change parameters that would
+    # make saving and reloading the sim problematic.
+
+def before_runtime():
+    pass # Replace this to run code during the Init state that needs to finish before Runtime starts anywhere in the sim.
+
+#################################################################
+# DON'T CHANGE ANY OF THE BELOW; NECESSARY FOR JOINING SIMULATION
 def custom_exception_handler(exctype, value, tb):
     error_message = "".join(traceback.format_exception(exctype, value, tb))
     st.logger_fatal(error_message)
-    sys.exit(1)
-
+    exit(1)
 sys.excepthook = custom_exception_handler
+st.BeforeInit(before_init)
+st.BeforeRuntime(before_runtime)
 st.connect_to_sim(sys.argv)
-# DON'T CHANGE ANY OF THE BELOW; NECESSARY FOR JOINING SIMULATION
-################################################################
+# DON'T CHANGE ANY OF THE ABOVE; NECESSARY FOR JOINING SIMULATION
+#################################################################
 
 ```
 
-### Key Components
-
-1. **`sys.excepthook`:** Hooks unhandled exceptions to `st.logger_fatal()`. When code crashes, the full Python traceback is routed into the active session log in `/AppData/Local/SimDynamX/STPro/Logs/` rather than failing without diagnostic info.
-2. **`st.connect_to_sim(sys.argv)`:** Connects the script process to the simulation server, passing command-line tokens provided by `Compute_Server`.
-3. **`st.leave_sim()`:** When your script exits gracefully, call `st.leave_sim()` to disconnect cleanly without closing the simulation for other users.
+This boilerplate code is explained in the [Make New Python System](Make-New-Python-System) wiki page. Once the code has passed the `st.connect_to_sim` line, it is part of the running simulation.
 
 ---
 
 ## 3. Querying System Parameters and Entity References
 
-A Python system accesses its own configuration settings and references to other entities using `st.GetThisSystem()`.
+A Python system accesses its own configuration settings and references to specific entities using `st.GetThisSystem()`.
 
 ```python
 this = st.GetThisSystem()
 
-# Read primitive parameters configured in the SimConfig
+# Read per-system-instance parameters configured in the SimConfig
 loop_rate = this.GetParam(st.VarType.double, "LoopFreqHz")
 drive_speed = this.GetParam(st.VarType.double, "DriveSpeed")
 enable_feature = this.GetParam(st.VarType.bool, "EnableFeature")
 
-# Retrieve Entity references
+# Retrieve Entity references from instance parameters in the SimConfig
 rover_entity: st.Entity = this.GetParam(st.VarType.entityRef, "TargetEntity")
 planet_entity: st.Entity = this.GetParam(st.VarType.entityRef, "PlanetRef")
 
@@ -113,8 +123,9 @@ planet_entity: st.Entity = this.GetParam(st.VarType.entityRef, "PlanetRef")
 | `st.VarType.doubleV4` | `np.ndarray` (4,) | 4D vector or quaternion `[x, y, z, w]` |
 | `st.VarType.entityRef` | `st.Entity` | Reference pointer to a simulation entity |
 
+
 > [!TIP]
-> In C++, `EntityRef` parameters return a weak pointer (`std::weak_ptr`) that must be explicitly `.lock()`ed. In the Python API, `this.GetParam(st.VarType.entityRef, ...)` handles reference locking internally, returning an active `st.Entity` instance.
+> In C++, `EntityRef` parameters return a `SC_EntityRef` object that must be `.lock()`ed to access the Entity inside it. In the Python API, `this.GetParam(st.VarType.entityRef, ...)` handles reference locking internally, returning an owning `st.Entity` reference. This has special significance when entities are deleted, but their owning references keep their data alive.
 
 ---
 
@@ -295,9 +306,14 @@ To run your Python script within a simulation, register it inside your `.simconf
 
 * **Always Include Loop Sleeping:** Ensure your update loop includes `time.sleep(1.0 / frequency)`. Without pacing, Python will consume 100% of a CPU core.
 * **Throttle Screen Messages:** Do not call `st.OnScreenAlert()` or `st.OnScreenLogMessage()` every frame in high-frequency loops; rate-limit notifications to avoid filling HUD message queues.
-* **Installing Third-Party Libraries:** If your system imports external packages (like `scipy` or `pandas`), install them into Space Teams PRO's bundled Python distribution using `Compute_Server/sc_python_pip.bat`:
-```cmd
-cd <STP_INSTALL_DIR>\Compute_Server
-.\sc_python_pip.bat install package_name
+* **Installing Third-Party Libraries:** If your system imports external packages (like `scipy` or `pandas`), install them into Space Teams PRO's automatically generated virtual environment.
+    * On Windows: `Compute_Server/st_pip.bat`:
+        ```cmd
+        cd <STP_INSTALL_DIR>\Compute_Server
+        .\st_pip.bat install package_name
+        ```
 
-```
+
+# Next Steps
+01. See the [Programming STP Sims with Python tutorial](Programming-STP-Sims-with-Python).
+01. Consult the [Python API Docs](Python-API-Docs) for functionality details.
