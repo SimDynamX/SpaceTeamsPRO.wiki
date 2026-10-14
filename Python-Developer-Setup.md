@@ -16,7 +16,7 @@ Written by Connor Jakubik
 
 ---
 # Changelog
-- `2024/11/11` Transferred newer setuo instructions from Lunar SAR API docs.
+- `2024/11/11` Transferred newer setup instructions from Lunar SAR API docs.
 - `2023/09/14` Initial copy from internal developer documentation.
 
 ---
