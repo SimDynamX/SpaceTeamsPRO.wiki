@@ -324,6 +324,8 @@ To run your Python script within a simulation, register it inside your `.simconf
 
 ```
 
+All EntityRef parameters must reference an actual entity in the sim, or its included sims.
+
 * **`Nametag`:** Unique system identifier.
 * **`Source`:** Path to your Python file (relative to your installation or local assets directory).
 * **`Type`:** Must be set to `"Python"`.
