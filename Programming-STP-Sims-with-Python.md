@@ -108,14 +108,20 @@ enable_feature = this.GetParam(st.VarType.bool, "EnableFeature")
 # Retrieve Entity references from instance parameters in the SimConfig
 rover_entity: st.Entity = this.GetParam(st.VarType.entityRef, "TargetEntity")
 planet_entity: st.Entity = this.GetParam(st.VarType.entityRef, "PlanetRef")
-
 ```
 
-### Common `st.VarType` Parameter Enums
+If entities have the Python System applied to them, instead of being individually referenced by an EntityRef parameter, they can be retrieved with `st.get_entities()`.
+```python
+entities = st.get_entities()
+for en in entities:
+    st.logger_info(en.getName())
+```
+
+### Common `st.VarType` Parameter Types
 
 | Enum | Python Type | Description |
 | --- | --- | --- |
-| `st.VarType.bool` | `bool` | Boolean flag (`True` or `False`) |
+| `st.VarType.bool` | `bool` | Boolean value (`True` or `False`) |
 | `st.VarType.int32` | `int` | 32-bit signed integer |
 | `st.VarType.double` | `float` | Standard 64-bit floating point number |
 | `st.VarType.string` | `str` | Text string |
@@ -123,6 +129,7 @@ planet_entity: st.Entity = this.GetParam(st.VarType.entityRef, "PlanetRef")
 | `st.VarType.doubleV4` | `np.ndarray` (4,) | 4D vector or quaternion `[x, y, z, w]` |
 | `st.VarType.entityRef` | `st.Entity` | Reference pointer to a simulation entity |
 
+See the full set of Python parameter types on the [Python API wiki page](Python-API-Docs).
 
 > [!TIP]
 > In C++, `EntityRef` parameters return a `SC_EntityRef` object that must be `.lock()`ed to access the Entity inside it. In the Python API, `this.GetParam(st.VarType.entityRef, ...)` handles reference locking internally, returning an owning `st.Entity` reference. This has special significance when entities are deleted, but their owning references keep their data alive.
@@ -131,20 +138,20 @@ planet_entity: st.Entity = this.GetParam(st.VarType.entityRef, "PlanetRef")
 
 ## 4. Entity Positioning and Spatial Motion
 
-Space Teams uses coordinate reference frames to manage parent-child spatial relationships. To position an entity, you work relative to a target entity's body-fixed frame.
+Space Teams uses a hierarchy of reference frames to manage parent-child spatial relationships. Input or output of entity 3D state is always relative to a frame. Commonly, one uses a Body-Fixed Frame of another entity as the frame.
 
 ### Reading Entity Location
 
 ```python
 # Obtain reference frames
 planet_frame = planet_entity.GetBodyFixedFrame()
-rover_frame = rover_entity.GetBodyFixedFrame()
 
 # Retrieve location expressed in the planet's coordinate frame
 current_loc = rover_entity.getLocation().WRT_ExprIn(planet_frame)
+# WRT_ExprIn means "With Respect To, and Expressed in"
 print(f"Current coordinates (m): X={current_loc[0]}, Y={current_loc[1]}, Z={current_loc[2]}")
-
 ```
+This code means: "current_loc is the location of the rover entity with respect to the planet body fixed frame, expressed as a vector with x,y,z components in the planet body fixed frame."
 
 ### Updating Entity Position and Kinematics
 
@@ -155,7 +162,7 @@ To translate an entity through space, compute the target coordinates and apply t
 new_loc = current_loc + np.array([5.0, 0.0, 0.0])
 rover_entity.setLocation(st.frames.FramedLoc(new_loc, planet_frame))
 
-# Option B: Set Location with Zero Residual Velocity
+# Option B: Set Location and Zero-out Velocity and Acceleration in the given frame
 rover_entity.setLocation_ZeroVel(st.frames.FramedLoc(new_loc, planet_frame))
 
 # Option C: Set Location, Velocity, and Acceleration Simultaneously
@@ -163,19 +170,19 @@ vel_vector = np.array([2.5, 0.0, 0.0])
 acc_vector = np.array([0.0, 0.0, 0.0])
 rva_data = st.frames.rva_struct(new_loc, vel_vector, acc_vector)
 rover_entity.setLocVelAcc(st.frames.FramedLocVelAcc(rva_data, planet_frame))
-
 ```
 
 ### Updating Entity Orientation (Rotation)
 
-Orientations are applied using `FramedRot` objects constructed from quaternions or Direction Cosine Matrices (DCM):
+Orientations are applied using `FramedRot` objects constructed from Direction Cosine Matrices (DCM):
 
 ```python
 # Construct a rotation matrix (3x3 DCM) or quaternion
 dcm_matrix = np.identity(3)
 rover_entity.setRotation(st.frames.FramedRot(dcm_matrix, planet_frame))
-
 ```
+
+We have a set of rotation formalism conversion functions in the `st.math` namespace, such as `st.math.Quat_to_DCM()`, `st.math.DCM_to_Euler321()`, and the other combinations.
 
 ---
 
@@ -203,7 +210,7 @@ st.logger_info("Step completed successfully.")
 
 ```
 
-Severity levels are controlled by the `st.Severity` enum: `Info`, `Warning`, `Error`, `Fatal`, and `Chat`.
+Severity levels are controlled by the `st.Severity` enum: `Info`, `Warning`, `Error`, `Fatal`, and `Chat`. Fatal will, for some of the functions, immediately stop the sim with the output as the error message.
 
 ---
 
@@ -212,20 +219,33 @@ Severity levels are controlled by the `st.Severity` enum: `Info`, `Warning`, `Er
 Below is a complete, standalone Python system that moves an entity in a horizontal circle around an origin point while logging progress:
 
 ```python
-# DON'T CHANGE ANY OF THE BELOW; NECESSARY FOR JOINING SIMULATION
 import os, sys, time, datetime, traceback
 import spaceteams as st
 import numpy as np
+# Can import other modules here, but any code that actually executes before st.connect_to_sim() 
+# will have less helpful logging and error handling. SimGlobals and logger functions are not yet available.
 
+def before_init():
+    pass # Replace this to run code during the Sync state that needs to finish before Init starts anywhere in the sim.
+    # Sync state is where Sim Editing is done, so code in here shouldn't change parameters that would
+    # make saving and reloading the sim problematic.
+
+def before_runtime():
+    pass # Replace this to run code during the Init state that needs to finish before Runtime starts anywhere in the sim.
+
+#################################################################
+# DON'T CHANGE ANY OF THE BELOW; NECESSARY FOR JOINING SIMULATION
 def custom_exception_handler(exctype, value, tb):
     error_message = "".join(traceback.format_exception(exctype, value, tb))
     st.logger_fatal(error_message)
-    sys.exit(1)
-
+    exit(1)
 sys.excepthook = custom_exception_handler
+st.BeforeInit(before_init)
+st.BeforeRuntime(before_runtime)
 st.connect_to_sim(sys.argv)
-# DON'T CHANGE ANY OF THE BELOW; NECESSARY FOR JOINING SIMULATION
-################################################################
+# DON'T CHANGE ANY OF THE ABOVE; NECESSARY FOR JOINING SIMULATION
+#################################################################
+
 
 st.OnScreenLogMessage("CircularMotionSystem starting...", "Navigation", st.Severity.Info)
 
@@ -239,13 +259,21 @@ reference_frame = center_ref.GetBodyFixedFrame()
 # Motion parameters
 radius = 25.0         # Orbit radius (meters)
 angular_speed = 0.2   # Yaw rotation speed (rad/s)
-loop_freq = 50.0      # Target frequency (Hz)
+loop_freq = this.GetParam(st.VarType.double, "LoopFreqHz")      # Target frequency (Hz)
 dt = 1.0 / loop_freq
 
 st.OnScreenAlert("Entity autonomous movement engaged.", "Motion", st.Severity.Info)
 
+time_prev = st.SimGlobals.SimClock.GetTimeNow()
+time_now = time_prev
+
 theta = 0.0
 while True:
+    # Update sim timing
+    time_now = st.SimGlobals.SimClock.GetTimeNow()
+    dt = time_now - time_prev
+    time_prev = time_now
+
     # 2. Compute circular trajectory coordinates
     x = radius * np.cos(theta)
     y = radius * np.sin(theta)
@@ -258,7 +286,7 @@ while True:
 
     new_pos = np.array([x, y, z])
     vel_vec = np.array([vx, vy, vz])
-    acc_vec = np.array([0.0, 0.0, 0.0])
+    acc_vec = np.array([0.0, 0.0, 0.0]) # of course, real circular motion has acceleration, and that could be calculated
 
     # 4. Commit kinematic update to entity
     kinematic_state = st.frames.rva_struct(new_pos, vel_vec, acc_vec)
@@ -269,7 +297,8 @@ while True:
     if theta >= 2.0 * np.pi:
         theta -= 2.0 * np.pi
 
-    time.sleep(dt)
+    # Note that this loop frequency does not track with possible timescale in the sim
+    time.sleep(1.0 / loop_freq)
 
 ```
 
@@ -304,14 +333,20 @@ To run your Python script within a simulation, register it inside your `.simconf
 
 ## 8. Development Best Practices
 
-* **Always Include Loop Sleeping:** Ensure your update loop includes `time.sleep(1.0 / frequency)`. Without pacing, Python will consume 100% of a CPU core.
+* **Always Include Loop Sleeping:** Ensure your update loop includes `time.sleep(1.0 / frequency)`, or something else like a UI library is handling the update rate. Without pacing, Python will consume 100% of a CPU core.
 * **Throttle Screen Messages:** Do not call `st.OnScreenAlert()` or `st.OnScreenLogMessage()` every frame in high-frequency loops; rate-limit notifications to avoid filling HUD message queues.
-* **Installing Third-Party Libraries:** If your system imports external packages (like `scipy` or `pandas`), install them into Space Teams PRO's automatically generated virtual environment.
-    * On Windows: `Compute_Server/st_pip.bat`:
-        ```cmd
-        cd <STP_INSTALL_DIR>\Compute_Server
-        .\st_pip.bat install package_name
-        ```
+* **Installing Third-Party Libraries:** If your system imports external packages that we don't include by default (like `torch` or `rasterio`), install them into Space Teams PRO's automatically generated virtual environment. We have a standard way of doing this:
+    * On Windows:
+        * Open `Terminal` in the `<YOUR STP INSTALL DIR>\Compute_Server` folder, and run this command:
+            ```cmd
+            .\st_pip.bat install package_name
+            ```
+    * On Linux:
+        * `source` the python virtual environment at 
+            ```bash
+            ~/.local/share/SimDynamX/STPro/Versions/v<STP VERSION HERE>/py
+            ```
+        * `pip install package_name`
 
 
 # Next Steps
