@@ -1,10 +1,10 @@
-| [The Fundamentals](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Home#the-fundamentals) → Programming STP Sims with Python |
+| [Simulation Development Workflow](https://github.com/SimDynamX/SpaceTeamsPRO/wiki/Home#simulation-development-workflow) → Programming STP Sims with Python |
 | --- |
 
 
 ### Up to date for Platform 0.54.2
 
-Written by Neil McHenry. 
+Written by Neil McHenry and Connor Jakubik.
 
 > Prerequisites:
 > - https://github.com/SimDynamX/SpaceTeamsPro/wiki/Sim-Structure
@@ -352,5 +352,4 @@ All EntityRef parameters must reference an actual entity in the sim, or its incl
 
 
 # Next Steps
-01. See the [Programming STP Sims with Python tutorial](Programming-STP-Sims-with-Python).
 01. Consult the [Python API Docs](Python-API-Docs) for functionality details.
