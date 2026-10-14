@@ -49,6 +49,7 @@ st.connect_to_sim(sys.argv)
     - `custom_exception_handler` - Because the python scripts are started in a new process, in order to see console output in the event of an error, we need to replace the default `sys.excepthook` error-reaction with our own version that uses the `spaceteams` module `logger_fatal()` function which properly outputs to the space teams logs for this python system instance. `logger` functions are, however, only functional while a sim is running / connected-to.
     - `st.connect_to_sim` connects the python process to the STP sim.
 01. You can modify any lines below this boilerplate.
+01. Code can call `st.leave_sim()` to exit cleanly, or `st.stop_sim()` to stop all other portions of the sim as well.
 
 # Next Steps
 01. See the [Programming STP Sims with Python tutorial](Programming-STP-Sims-with-Python).
