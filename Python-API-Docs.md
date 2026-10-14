@@ -13,7 +13,7 @@ Written by Connor Jakubik
 # `spaceteams` Python Library
 We took most of the functionality that is available to sim developers in C++ and exposed it in a Python API as well. The sim developer can write a python script that is started as a Python System, where the script connects to a sim and interacts with it similarly to a C++ System.
 
-| Parameter type name | C++ typename | Python typename |
+| Parameter `st.VarType` name | C++ typename | Python typename |
 | -------- | -------- | -------- |
 | double | `double` | `float` or (numpy object) `np.float64` |
 | float | `float` | (numpy object) `np.float32` |
