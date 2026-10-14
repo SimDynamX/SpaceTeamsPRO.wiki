@@ -46,7 +46,7 @@ st.connect_to_sim(sys.argv)
 04. Explanation of boilerplate code here:
     - It's very important that this code stays intact, and that no non-function lines of python code exist before it in your file. Otherwise, hard-to-debug issues may happen due to code executing before the exception handler has a chance to pass the exception to the log file.
     - `import spaceteams as st` imports the Space Teams Python API module. This will only work with the python interpreter we bundle with Space Teams, or exactly matching versions.
-    - `custom_exception_handler` - Because the python scripts are started in a new process, in order to see console output in the event of an error, we need to replace the default `sys.excepthook` error-reaction with our own version that uses the `spaceteams` module `logger_fatal()` function which properly outputs to the space teams logs for this python system instance. `logger` functions are, however, only functional while a sim is running / connected-to.
+    - `custom_exception_handler` - Because the python scripts are started in a new process, in order to improve the print behavior in the event of an error, we need to replace the default `sys.excepthook` error-reaction with our own version that uses the `spaceteams` module `logger_fatal()` function which properly outputs to the space teams logs for this python system instance. `logger` functions are, however, only functional while a sim is running / connected-to.
     - `st.connect_to_sim` connects the python process to the STP sim.
 01. You can modify any lines below this boilerplate.
 01. Code can call `st.leave_sim()` to exit cleanly, or `st.stop_sim()` to stop all other portions of the sim as well.
