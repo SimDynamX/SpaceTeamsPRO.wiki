@@ -53,9 +53,7 @@ Each C++ System Instance gets its own thread, where the Compute_Server attempts 
 
 `Taskflow` Systems are declared in the `Taskflows` section of the Sim Config. `TaskflowTask` System Instances, instead of operating in their own thread, operate as part of the Taskflow executor, which runs the tasks in a concurrent environment while satisfying dependencies on the run-order of certain tasks. This is how you can enforce strict ordering between Systems if required. Typically, it will be possible to avoid bad behavior such as race conditions even without resorting to a Taskflow by designing your System code well and using Events where appropriate.
 
-## Sim Config Examples
-See [the Sim Config page](The-Sim-Config#systemmanager---systems-and-taskflows) for examples of setting up Systems and Taskflow in a Sim Config.
-
+See [the Sim Config page](The-Sim-Config#systemmanager---systems-and-taskflows) for examples of setting up Systems and Taskflows in a Sim Config.
 
 # Python Systems
 
