@@ -36,7 +36,7 @@ In Space Teams PRO, simulation tasks are organized cleanly into **State** and **
 │       Param Access                Frame Query          │
 │             │                           │              │
 │   ┌─────────┴───────────────────────────┴──────────┐   │
-│   │           Python System Process                │   │
+│   │       Example Python System Process            │   │
 │   │    - Reads Config Inputs                       │   │
 │   │    - Steps Kinematic Loop                      │   │
 │   │    - Updates Entity Location & Rotation        │   │
