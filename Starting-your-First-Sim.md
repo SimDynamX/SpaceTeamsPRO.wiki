@@ -19,17 +19,17 @@ Written by Connor Jakubik
 This guide will take you through the process to start the Solar System Explorer demo, which is a good first sim to try out in Space Teams.
 
 ### Open STP SpaceCRAFT.exe
-01. In Launchpad, once you have installed a version, you can click the folder icon to open its install folder.
-    <img width="940" height="523" alt="image" src="https://github.com/user-attachments/assets/0223a3c7-89d2-498d-ac2e-986058b4a59b" />
-01. Inside the `SpaceCRAFT` folder, open `SpaceCRAFT.exe`.
-
-    <img width="754" height="365" alt="image" src="https://github.com/user-attachments/assets/509766f4-9fec-4450-988c-c02072d54e71" />
+01. In Launchpad, once you have installed a version, you can click the play button icon to open Space Teams.
     
-    > If you have an HDR monitor, you can open `SpaceCRAFT_HDR.bat` to launch in HDR mode for better rendering of highlights.
+    <img width="792" alt="image" src="https://github.com/user-attachments/assets/ccf3bc7d-ac42-4279-b90d-5a55ef615fde" />
+
+    > If you have an HDR monitor, you can click the folder icon to open the install folder then open `/SpaceCRAFT/SpaceCRAFT_HDR.bat` to launch in HDR mode for better rendering of highlights.
 01. Press `F11` to toggle fullscreen.
 01. Log in to your account
     01. Create new accounts on https://www.spaceteamspro.com/.
 01. Click `Demos` on the left panel.
+01. **The remainder of these written instructions are for Solar System Explorer. See the video(s) above to see instructions for Solar System Tour.**
+    01. Currently (v0.55.0), those without a full license for Space Teams PRO cannot access Solar System Explorer.
 01. Click on `Solar System Explorer`.
 01. Click `Start Demo` in the bottom right.
 01. Select the `Start in Earth Orbit` role, and start the sim
@@ -63,7 +63,10 @@ After some loading time, you should see the Earth from above, exactly how it sho
 
 
 ## Also try the sim in VR
-Open the SpaceCRAFT app through `SpaceCRAFT_VR.bat`. From there, you are presented with the normal flat screen UI. Interact with this by pointing with your VR controller and clicking with the trigger.
+1. Set up your VR headset so that it is ready to load into an application.
+    - If you are using a standalone headset such as the Quest, you will need to ensure the link to your computer is active.
+2. Use the glasses/goggles icon on Launchpad to open in VR mode.
+3. You are presented with the normal flat screen UI on a floating window. Interact with this by pointing with your VR controller and clicking with the trigger.
 
 You may need to log in once in flat-screen mode once before starting in VR mode. The login UI is (as of 0.27.5) partially flat screen only.
 
