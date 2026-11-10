@@ -1,7 +1,7 @@
 | [Simulation Development Workflow](Home#simulation-development-workflow) → Importing 3D Models |
 |------------------------------------|
 
-### Up to date for Platform 0.40.2
+### Up to date for Platform 0.56.0
 
 Written by Connor Jakubik and Alex Sein
 
@@ -10,33 +10,35 @@ Written by Connor Jakubik and Alex Sein
 
 ---
 # Importing 3D Models
-Space Teams provides a 3D Model and Texture import functionality to allow users to use their own CAD and graphics work in their sims. The entity type `Object_Loaded` is used to create an entity with an imported mesh as its body. As of v0.28.0, only the GLTF format is supported (both .glb and .gltf).
+Space Teams provides a 3D Model and Texture import functionality to allow users to use their own CAD and graphics work in their sims. The entity type `Object_Loaded` is used to create an entity with an imported mesh as its body. As of v0.56.0, only the GLTF format is fully supported (both .glb and .gltf).
+<!--
 > [!NOTE]
 > The previous method of model import was the `Entity_Loaded_BP` `BP`-type entity. `Object_Loaded` is an improved replacement that takes in the same models, with somewhat different parameter layout.
+-->
 
 ## Core library of materials
-| Name | 
-| --- |
-| M_Metal_Aluminum         |
-| M_Metal_Aluminum_Brushed |
-| M_Metal_Aluminum_Coated  |
-| M_Metal_Dark			   |
-| M_PlasticWhite		   |
-| M_PlasticGray			   |
-| M_PlasticBlue			   |
-| M_Metal_Black			   |
-| M_Light				   |
-| M_Foil_Gold			   |
-| M_Metal_Brown			   |
-| M_Metal_Brass			   |
-| M_Radiator			   |
-| M_Solar_Panel			   |
-| M_Metal_Green			   |
-| M_Metal_Red			   |
-| M_Glass				   |
+| Name | Description |
+| --- | --- |
+| M_Metal_Aluminum | A metallic material that mimics the look of anodized aluminum. |
+| M_Metal_Aluminum_Brushed | A yellow metallic material that mimics the look of yellow Polyvinylidene Fluoride (PVDF) coated aluminum. |
+| M_Metal_Aluminum_Coated | A dark metallic material that mimics the look of black PVDF coated aluminum. |
+| M_Metal_Dark | A dark metallic material that mimics the look of anodized steel. |
+| M_PlasticWhite | A white, lightly scuffed reflective plastic material. |
+| M_PlasticGray | A gray-tinted and lightly scuffed reflective plastic material. |
+| M_PlasticBlue | A blue-tinted and lightly scuffed reflective plastic material. |
+| M_Metal_Black | A blackened metallic material that mimics the look of black anodized aluminum. |
+| M_Light | A generic white emissive material that can be used for spacecraft interior lights or exterior beacons. |
+| M_Foil_Gold | A gold-tinted, highly reflective metallic material modeled after spacecraft multi-layer insulation (MLI). |
+| M_Metal_Brown	| A copper-like, brown metallic material. |
+| M_Metal_Brass	| A brass-like, yellow-tinted metallic material. |
+| M_Radiator | A rough material that mimics the qualities of a spacecraft radiator panel. |
+| M_Solar_Panel | A generic solar panel material that resembles typical spacecraft solar panels. |
+| M_Metal_Green | A muted green metallic material that mimics the look of green anodized aluminum. |
+| M_Metal_Red | A muted red metallic material that mimics the look of red anodized aluminum. |
+| M_Glass | A translucent material that can be used for thin, non-reflective, non-refractive, see-through panels. |
 
 ## Blender Material Slot Setup
-This is discussed in greater detail in the `Materials` section. In general, material slots can have any name that is also a valid Space Teams PRO parameter name. Note that Space Teams PRO is more restrictive about parameter names than Blender&mdash;the only valid special characters for parameters are the hash and the underscore. If the material slot has the same name as one of the "Core" tiling materials listed above, that material slot will be assigned the corresponding tiling material on import. Any custom materials must _not_ share their names with any materials on that list. 
+This is discussed in greater detail in the `Materials` section. In general, material slots can have any name, but different slots cannot share the same name. If the material slot name matches one of the "Core" tiling materials listed above, that material slot will be assigned the corresponding tiling material on import. If you want to create a custom material within Space Teams PRO, that material slot must _not_ share its name with any materials on the list above.
 
 An example is provided below. The Space Teams material setup for this mesh is also shown in the `Materials` section.
 ![image](https://github.com/user-attachments/assets/9b192f12-05d6-45b8-a298-0c4132d38184)
